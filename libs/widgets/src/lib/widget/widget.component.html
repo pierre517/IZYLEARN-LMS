@@ -1,0 +1,9 @@
+<div>
+  <nb-card
+    [ngStyle]="{ 'border-top-color': '#' + color, 'border-top-width.px': '3' }"
+  >
+    <nb-card-header>{{ title }}</nb-card-header>
+    <nb-card-body><ng-template #dynamic></ng-template></nb-card-body>
+    <nb-card-footer> footer</nb-card-footer>
+  </nb-card>
+</div>

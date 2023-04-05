@@ -1,0 +1,76 @@
+pipeline {
+  agent any
+  stages {
+    stage('PREPARATION') {
+      steps {
+        httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"prepare deployment","author":{"name":"Jenkins"}}]}')
+        yarn 'install'
+        yarn 'add npx'
+      }
+    }
+    stage('CLEAN DOCKER') {
+      parallel{
+        stage('CLEAN API-ACCOUNTS'){
+          steps {
+            sh 'docker stop izy-api-accounts || true'
+            sh 'docker rm izy-api-accounts || true'
+            sh 'docker rmi izy-api-accounts:latest || true'
+          }
+        }
+        stage('CLEAN API-AUTH'){
+          steps {
+            sh 'docker stop izy-auth || true'
+            sh 'docker rm izy-auth || true'
+            sh 'docker rmi izy-auth:latest || true'
+          }
+        }
+        stage('CLEAN APP'){
+          steps {
+            sh 'docker stop izy-application || true'
+            sh 'docker rm izy-application || true'
+            sh 'docker rmi izy-application:latest || true'
+          }
+        }
+      }
+    }
+
+    stage('BUILD') {
+      steps {
+        httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"building apps","author":{"name":"Jenkins"}}]}')
+        yarn 'nx run-many --target=build --projects=api-accounts,auth,izylearn --configuration=production'
+      }
+    }
+
+    stage('DEPLOY') {
+      parallel{
+         stage('DEPLOY APPLICATION'){
+          steps {
+            sh 'docker build -t izy-application -f apps/izylearn/dockerfile .'
+            sh 'docker run -dti -p 3366:80 --name  izy-application izy-application'
+          }
+        }
+        stage('DEPLOY API-ACCOUNTS'){
+          steps {
+            sh 'docker build -t izy-api-accounts -f apps/api-accounts/dockerfile .'
+            sh 'docker run -dti -p 7000:7000 --name  izy-api-accounts izy-api-accounts'
+          }
+        }
+        stage('DEPLOY API-AUTH'){
+          steps {
+            sh 'docker build -t izy-auth -f apps/auth/dockerfile .'
+            sh 'docker run -dti -p 8888:8888 --name  izy-auth izy-auth'
+          }
+        }
+      }
+
+    }
+
+    stage('CLEAN'){
+      steps {
+        sh 'docker rmi $(docker images -f dangling=true -q) || true'
+        httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"building DONE","author":{"name":"Jenkins"}}]}')
+      }
+    }
+
+  }
+}

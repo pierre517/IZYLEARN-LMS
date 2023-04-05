@@ -1,0 +1,24 @@
+{
+  "name": "accounts",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/accounts/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/accounts"],
+      "options": {
+        "jestConfig": "libs/accounts/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": ["libs/accounts/**/*.ts", "libs/accounts/**/*.html"]
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "blockedBy": [],
+    "description": "Le HTML est la connaissance permettant de structure une document HTML, comme une page web ou l'interface d'une application web.\nCe langage de balise intègre la notion de méta données et de référencement. ",
+    "designation": "HTML",
+    "duration": 35,
+    "tags": ["HTML", "SEO", "W3C"],
+    "skills": [
+      "utilisation d'un outil de modèle page",
+      "coder une page WEB",
+      "test sur les normes W3C"
+    ],
+    "uuid": "688d1b60-0d27-4a3d-a134-87d797b84cea",
+    "aims": "L'auditeur doit être capable de \n- créer une page web a partir d'un modèle\n- créer un modèle avec un outil dédié (mockup)\n- connaître les balises dites sémantiques\n- comprendre l'interprétation des balises\n- connaître les principes du SEO",
+    "means": "- documentation MDN\n- documentation W3School\n- Exercice de création de CV\n- Exercice sur les listes\n- Test W3C d'un document HTML\n- auto correction d'un exercice\n",
+    "qualifications": "écrire du code HTML en utilisant les balises sémantiques\nutiliser un outil de modèle de page HTML (mockup)\n\n",
+    "createdAt": "2022-11-30T15:27:52.992Z",
+    "version": 1
+  },
+  {
+    "blockedBy": [{ "uuid": "688d1b60-0d27-4a3d-a134-87d797b84cea" }],
+    "description": "le module permet de mettre d'intégrer le design d'une page web et / ou d'une interface utilisateur en s'appuyant sur les mockups et / ou les maquettes de designers. \nL'interface doit être visualisable sur différent types de supports",
+    "designation": "CSS",
+    "duration": 35,
+    "tags": ["CSS", "medias queries", "mobile first", "maquettage"],
+    "skills": [],
+    "uuid": "7a70674e-380e-4684-8843-83f58b94529c",
+    "version": 1,
+    "aims": "Rendre autonome l'apprenant sur le design d'une interface utilisateur. \nProposer un apprentissage sur les technologies du moment\nmaitriser les medias queries \n",
+    "createdAt": "2022-11-30T20:31:51.736Z"
+  }
+]

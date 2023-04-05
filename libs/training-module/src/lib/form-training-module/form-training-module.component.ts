@@ -1,0 +1,51 @@
+import { Component } from '@angular/core'
+import { TrainingModules } from '@izylearn/models'
+import { NbTagComponent, NbTagInputAddEvent } from '@nebular/theme'
+import { TrainingModuleService } from '../training-module.service'
+
+@Component({
+  selector: 'izylearn-form-training-module',
+  templateUrl: './form-training-module.component.html',
+  styleUrls: ['./form-training-module.component.scss'],
+})
+export class FormTrainingModuleComponent {
+  module = this.s_module.clearModule()
+  modules$ = this.s_module.modules$
+
+  modules: TrainingModules = []
+  constructor(private s_module: TrainingModuleService) {}
+
+  create() {
+    this.s_module.add(this.module)
+    this.clear()
+  }
+  clear() {
+    this.module = this.s_module.clearModule()
+  }
+
+  removeSkill(skill: NbTagComponent) {
+    this.module.skills = this.module.skills?.filter((s) => s !== skill.text)
+  }
+  addSkill(skill: NbTagInputAddEvent) {
+    if (!this.module.skills?.find((s) => s === skill.value))
+      this.module.skills?.push(skill.value)
+    skill.input.nativeElement.value = ''
+  }
+  removeTag(tag: NbTagComponent) {
+    this.module.tags = this.module.tags?.filter((s) => s !== tag.text)
+  }
+  addTag(tag: NbTagInputAddEvent) {
+    if (!this.module.tags?.find((s) => s === tag.value))
+      this.module.tags?.push(tag.value)
+    tag.input.nativeElement.value = ''
+  }
+
+  isFormValid() {
+    return (
+      this.module.designation !== '' &&
+      this.module.duration !== undefined &&
+      this.module.duration > 0 &&
+      this.module.description !== ''
+    )
+  }
+}

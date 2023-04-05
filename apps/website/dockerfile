@@ -1,0 +1,2 @@
+FROM nginx:latest
+COPY dist/apps/website /usr/share/nginx/html

@@ -1,0 +1,42 @@
+.mask-lms {
+  box-shadow: 0 4px 20px 0 rgb(0 0 0 / 14%), 0 7px 10px -5px #43a04766 !important;
+  .front,
+  .back {
+    .card-body {
+    }
+    &:after {
+      background-image: linear-gradient(#43a047, #000000aa) !important;
+    }
+  }
+}
+.icon-lms {
+  background-image: linear-gradient(#43a047, #000000aa) !important;
+}
+.mask-crm {
+  box-shadow: 0 4px 20px 0 rgb(0 0 0 / 14%), 0 7px 10px -5px #1a73e866 !important;
+  .front,
+  .back {
+    .card-body {
+    }
+    &:after {
+      background-image: linear-gradient(#1a73e8, #000000aa) !important;
+    }
+  }
+}
+.icon-crm {
+  background-image: linear-gradient(#1a73e8, #000000aa) !important;
+}
+.mask-ged {
+  box-shadow: 0 4px 20px 0 rgb(0 0 0 / 14%), 0 7px 10px -5px #fb8c0066 !important;
+  .front,
+  .back {
+    .card-body {
+    }
+    &:after {
+      background-image: linear-gradient(#fb8c00, #000000aa) !important;
+    }
+  }
+}
+.icon-ged {
+  background-image: linear-gradient(#fb8c00, #000000aa) !important;
+}

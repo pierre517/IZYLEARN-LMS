@@ -1,0 +1,99 @@
+<nb-card>
+  <nb-card-header ngClass="container-fluid">
+    <div class="row">
+      <div class="col-10">
+        <nb-icon
+          icon="info-outline"
+          nbTooltip="Au format csv , permet de remplir les champs avec les informations d'un compte"
+        ></nb-icon
+        >ajouter un fichier de données
+        <button nbButton ngClass="mt-2 mb-2">
+          <nb-icon icon="file-outline"></nb-icon>
+        </button>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="d-flex justify-content-between">
+      <div class="col-10">
+        <nb-select
+          fullWidth
+          placeholder="Type de compte"
+          ngClass="mt-2 mb-2"
+          (selectedChange)="updateForm($event)"
+          [(ngModel)]="account.profiles[0]"
+          nbTooltip="Choisir un des profils de la liste pour creer un compte"
+        >
+          <nb-option *ngFor="let profile of profiles" [value]="profile">{{
+            profile.designation
+          }}</nb-option>
+        </nb-select>
+        <nb-checkbox
+          [(checked)]="isReviewer"
+          [disabled]="account.profiles[0] === undefined"
+          (checkedChange)="updateForm($event)"
+          ngClass="mt-2 mb-2"
+          nbTooltip="Par défaut un profil est relecteur pour les documents de son profil. Décocher la case pour que le compte ne beneficie pas de ce privilège"
+          >Relecteur</nb-checkbox
+        >
+      </div>
+      <div>
+        <izylearn-avatar [(avatar)]="account.avatar"></izylearn-avatar>
+      </div>
+    </div>
+
+    <input
+      type="text"
+      nbInput
+      fullWidth
+      placeholder="nom d'utilisateur"
+      [(ngModel)]="account.username"
+      name="username"
+      ngClass="mt-2 mb-2"
+    />
+    <input
+      type="text"
+      nbInput
+      fullWidth
+      placeholder="email"
+      [(ngModel)]="account.email"
+      name="email"
+      ngClass="mt-2 mb-2"
+    />
+    <input
+      type="password"
+      nbInput
+      fullWidth
+      placeholder="mot de passe"
+      [(ngModel)]="account.password"
+      name="password"
+      ngClass="mt-2 mb-2"
+    />
+  </nb-card-body>
+  <nb-card-footer>
+    <div class="row center">
+      <div class="col">
+        <button nbButton (click)="clear()">Annuler la création</button>
+      </div>
+      <div class="col">
+        <button
+          nbButton
+          (click)="addAccount(false)"
+          [disabled]="!isFormValid()"
+        >
+          sauvegarder le compte
+        </button>
+      </div>
+      <div class="col">
+        <button
+          nbButton
+          nbTooltip="ajoute ce compte et permet de créer le compte suivant"
+          (click)="addAccount(true)"
+          [disabled]="!isFormValid()"
+        >
+          ajouter un autre compte
+        </button>
+      </div>
+    </div>
+  </nb-card-footer>
+</nb-card>

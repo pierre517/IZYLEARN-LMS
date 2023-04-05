@@ -1,0 +1,8 @@
+<div id="avatar" (click)="reload()" nbTooltip="Cliquez pour changer d'avatar">
+  <ng-container *ngFor="let e of avatar?.values; let i = index">
+    <br *ngIf="i % 3 === 0 && i !== 0" />
+    <span [ngStyle]="{ 'font-size': size + 'px', color: avatar?.color }">{{
+      e | accountIcon
+    }}</span>
+  </ng-container>
+</div>

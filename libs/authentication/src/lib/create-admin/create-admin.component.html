@@ -1,0 +1,64 @@
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <nb-card class="col-4 mt-5">
+      <nb-card-header>
+        <div class="d-flex">
+          <div>Creez un compte administrateur...</div>
+          <div>
+            <izylearn-avatar [(avatar)]="avatar"></izylearn-avatar>
+          </div>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <input
+          type="text"
+          nbInput
+          fullWidth
+          placeholder="nom d'utilisateur"
+          [(ngModel)]="username"
+          ngClass="mt-2 mb-2"
+        />
+        <input
+          type="email"
+          nbInput
+          fullWidth
+          placeholder="email"
+          [(ngModel)]="email"
+          ngClass="mt-2 mb-2"
+        />
+        <input
+          type="password"
+          nbInput
+          fullWidth
+          placeholder="mot de passe"
+          [(ngModel)]="password"
+          ngClass="mt-2 mb-2"
+        />
+        <input
+          id="confirm"
+          type="password"
+          nbInput
+          fullWidth
+          placeholder="confirmez le mot de passe"
+          [(ngModel)]="confirmPassword"
+          ngClass="mt-2 mb-2"
+        />
+        <label for="confirm" *ngIf="!checkConfirm()">
+          les mots de passe ne correpondent pas</label
+        >
+      </nb-card-body>
+      <nb-card-footer>
+        <button
+          nbButton
+          fullWidth
+          (click)="createAccount()"
+          [disabled]="formControl()"
+        >
+          creer le compte
+        </button>
+      </nb-card-footer>
+    </nb-card>
+  </div>
+</div>
+
+<nb-list></nb-list>

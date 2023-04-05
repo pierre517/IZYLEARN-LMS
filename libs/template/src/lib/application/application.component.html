@@ -1,0 +1,28 @@
+<nb-layout windowMode>
+  <nb-layout-header fixed="true" ngClass="navbar"
+    ><izylearn-template-navigation
+      class="container-fluid"
+    ></izylearn-template-navigation
+  ></nb-layout-header>
+
+  <nb-layout-header subheader class="controls"
+    ><izylearn-template-page-controls
+      class="w-100"
+    ></izylearn-template-page-controls
+  ></nb-layout-header>
+
+  <nb-sidebar tag="controls">
+    <izylearn-template-sidebar-controls></izylearn-template-sidebar-controls>
+  </nb-sidebar>
+
+  <nb-layout-column>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  </nb-layout-column>
+
+  <nb-layout-footer
+    >dev with <nb-icon icon="heart-outline"></nb-icon> by TDO</nb-layout-footer
+  >
+</nb-layout>
+coucou

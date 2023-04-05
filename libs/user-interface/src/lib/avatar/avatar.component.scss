@@ -1,0 +1,8 @@
+#avatar {
+  background-color: #00000005;
+  padding: 5px;
+  :hover,
+  > *:hover {
+    cursor: pointer;
+  }
+}

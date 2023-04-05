@@ -14,7 +14,23 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@app/config": ["libs/app-config/index.ts"],
+      "@izy-lib": ["libs/pages/src/index.ts"],
+      "@izylearn-ws-pages": ["libs/website-pages/src/index.ts"],
+      "@izylearn/UI": ["libs/user-interface/src/index.ts"],
+      "@izylearn/accounts": ["libs/accounts/src/index.ts"],
+      "@izylearn/authentication": ["libs/authentication/src/index.ts"],
+      "@izylearn/models": ["libs/models/src/index.ts"],
+      "@izylearn/repository": ["libs/repository/src/index.ts"],
+      "@izylearn/reviewing": ["libs/reviewing/src/index.ts"],
+      "@izylearn/shared": ["libs/shared/src/index.ts"],
+      "@izylearn/template": ["libs/template/src/index.ts"],
+      "@izylearn/trainingModule": ["libs/training-module/src/index.ts"],
+      "@izylearn/website-sections": ["libs/website-sections/src/index.ts"],
+      "@izylearn/widgets": ["libs/widgets/src/index.ts"],
+      "@izyweb": ["libs/website/izyweb/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

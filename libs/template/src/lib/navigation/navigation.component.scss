@@ -1,0 +1,14 @@
+#cursor {
+  opacity: 1;
+  color: black;
+  animation: blink 900ms infinite ease-out;
+}
+
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
