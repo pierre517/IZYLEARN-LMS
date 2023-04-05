@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   HttpStatus,
+  Logger,
   Param,
   ParseArrayPipe,
   Post,
@@ -78,7 +79,7 @@ export class AppController {
           res.status(HttpStatus.CREATED).json(result)
         })
         .catch((err) => {
-          console.log(err)
+          Logger.warn(err, 'Account not created')
         })
     }
   }

@@ -151,8 +151,6 @@ export class AppService {
           }
       })
 
-      console.log(error, 'error')
-
       if (!error) {
         account.uuid = uuid()
         account.creation = new Date()

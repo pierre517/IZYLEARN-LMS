@@ -1,6 +1,6 @@
 import { Account, Profiles } from '@izylearn/models'
 import { HttpService } from '@nestjs/axios'
-import { Injectable, Logger } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'
 import { catchError, lastValueFrom, map, of } from 'rxjs'
 import { environment } from '../../environments/environment'
@@ -70,7 +70,6 @@ export class AuthClientAccountsService {
         })
         .pipe(
           map((res: AxiosResponse) => {
-            Logger.log(res.status, 'retour ok accounts : ')
             if (res.status === 201) {
               this.appService.persistUser({
                 uuid: res.data.uuid,
@@ -82,8 +81,7 @@ export class AuthClientAccountsService {
           })
         )
         .pipe(
-          catchError((err: any) => {
-            Logger.log(err, 'catch error auth :')
+          catchError(() => {
             return of(false)
           })
         )

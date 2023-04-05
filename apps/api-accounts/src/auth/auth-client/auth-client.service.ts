@@ -28,7 +28,7 @@ export class AuthClientService {
   async sendAccount(account: Account): Promise<boolean> {
     return lastValueFrom(
       this.httpClient
-        .post(environment.authBaseURL + 'user', {
+        .post(environment.guardAuthBaseUrl + 'user', {
           uuid: account.uuid,
           password: account.password,
           username: account.username,
