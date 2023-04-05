@@ -5,4 +5,5 @@ export const environment = {
   guardAuthBaseUrl: 'http://localhost:8888/api/',
   appBaseURL: 'http://localhost:6699/',
   cors: ['http://localhost:6699', 'http://localhost:8888'],
+  datasPath: '/root/izylearn/datas/',
 }

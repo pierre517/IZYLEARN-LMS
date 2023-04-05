@@ -10,18 +10,18 @@ import {
   Profiles,
 } from '@izylearn/models'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
+import { environment } from '../environments/environment'
 import { AbstractLoggedUser, AbstractUser } from './models'
 
 @Injectable()
 export class AppService {
   private SECRET = 'MySecretKey'
-  private PATH = './datas/'
+  private PATH = environment.datasPath
   private accounts: Accounts = []
   private profiles: Profiles = []
   private features: Features = []
   private users: AbstractLoggedUser[] = []
   constructor(private readonly jwt: JwtService) {
-    this.loadDatas()
     if (!existsSync(this.PATH)) {
       mkdirSync(this.PATH)
     }

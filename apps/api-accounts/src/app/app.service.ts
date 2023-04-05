@@ -16,17 +16,41 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import produce from 'immer'
 
 import { v4 as uuid } from 'uuid'
+import { environment } from '../environments/environment'
 
 @Injectable()
 export class AppService {
-  private PATH = './datas/'
+  private PATH = environment.datasPath
   private accounts: Accounts = []
   private profiles: Profiles = []
   private features: Features = []
   constructor() {
     if (!existsSync(this.PATH)) {
       mkdirSync(this.PATH)
+    }
+
+    if (!existsSync(this.PATH + 'accounts.json')) {
+      writeFileSync(
+        this.PATH + 'accounts.json',
+        JSON.stringify(this.accounts),
+        {
+          encoding: 'utf8',
+        }
+      )
+    }
+
+    if (!existsSync(this.PATH + 'features.json')) {
       this.features = generateDefaultFeatures()
+      writeFileSync(
+        this.PATH + 'features.json',
+        JSON.stringify(this.features),
+        {
+          encoding: 'utf8',
+        }
+      )
+    }
+
+    if (!existsSync(this.PATH + 'profiles.json')) {
       this.profiles = generateDefaultProfiles()
       this.profiles = this.profiles.map((profile) => {
         if (profile.designation === 'administrateur') {
@@ -37,44 +61,29 @@ export class AppService {
         return profile
       })
       writeFileSync(
-        this.PATH + 'accounts.json',
-        JSON.stringify(this.accounts),
-        {
-          encoding: 'utf8',
-        }
-      )
-      writeFileSync(
         this.PATH + 'profiles.json',
         JSON.stringify(this.profiles),
         {
           encoding: 'utf8',
         }
       )
-      writeFileSync(
-        this.PATH + 'features.json',
-        JSON.stringify(this.features),
-
-        {
-          encoding: 'utf8',
-        }
-      )
-    } else {
-      this.accounts = JSON.parse(
-        readFileSync(this.PATH + 'accounts.json', {
-          encoding: 'utf8',
-        })
-      )
-      this.profiles = JSON.parse(
-        readFileSync(this.PATH + 'profiles.json', {
-          encoding: 'utf8',
-        })
-      )
-      this.features = JSON.parse(
-        readFileSync(this.PATH + 'features.json', {
-          encoding: 'utf8',
-        })
-      )
     }
+
+    this.accounts = JSON.parse(
+      readFileSync(this.PATH + 'accounts.json', {
+        encoding: 'utf8',
+      })
+    )
+    this.profiles = JSON.parse(
+      readFileSync(this.PATH + 'profiles.json', {
+        encoding: 'utf8',
+      })
+    )
+    this.features = JSON.parse(
+      readFileSync(this.PATH + 'features.json', {
+        encoding: 'utf8',
+      })
+    )
   }
 
   isAccounts(): boolean {

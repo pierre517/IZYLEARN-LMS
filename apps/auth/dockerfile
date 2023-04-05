@@ -2,5 +2,6 @@ FROM node:18-alpine
 
 COPY ./dist/apps/auth /root/dist/apps/auth
 COPY ./node_modules /root/node_modules
+RUN mkdir /root/datas
 WORKDIR /root/dist/apps/auth
 CMD node main.js

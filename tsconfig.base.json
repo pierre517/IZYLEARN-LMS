@@ -22,6 +22,7 @@
       "@izylearn/accounts": ["libs/accounts/src/index.ts"],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
       "@izylearn/models": ["libs/models/src/index.ts"],
+      "@izylearn/notifications": ["libs/notifications/src/index.ts"],
       "@izylearn/repository": ["libs/repository/src/index.ts"],
       "@izylearn/reviewing": ["libs/reviewing/src/index.ts"],
       "@izylearn/shared": ["libs/shared/src/index.ts"],

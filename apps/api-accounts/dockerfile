@@ -2,5 +2,6 @@ FROM node:18-alpine
 
 COPY ./dist/apps/api-accounts /root/dist/apps/api-accounts
 COPY ./node_modules /root/node_modules
+RUN mkdir /root/datas
 WORKDIR /root/dist/apps/api-accounts
 CMD node main.js

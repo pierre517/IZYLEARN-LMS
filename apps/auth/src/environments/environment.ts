@@ -4,4 +4,5 @@ export const environment = {
   apiAccountsBaseURL: 'http://localhost:7000/api/',
   appBaseURL: 'http://localhost:6699/',
   cors: ['http://localhost:6699', 'http://localhost:7000'],
+  datasPath: '/root/izylearn/datas/',
 }

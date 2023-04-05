@@ -4,11 +4,8 @@ import { APP_CONFIG } from '@app/config'
 import {
   Account,
   Accounts,
-  DefaultProfile,
   Feature,
   Features,
-  getFeatures,
-  getProfiles,
   Profile,
   Profiles,
   TrainingModule,
@@ -79,40 +76,6 @@ export class IzyRepositoryService {
         this._features$.next(result)
       },
     })
-  }
-
-  /**
-   * Initialize l'application avec les informations de base de l'application
-   * les profils de base et les features de base affectées au compte administrateur
-   */
-  initApp() {
-    const profiles = getProfiles()
-    const features = getFeatures()
-    profiles.forEach((p) => {
-      if (p.uuid === DefaultProfile.ADMINISTRATOR) p.features = features
-    })
-
-    localStorage.setItem(
-      'profiles',
-      JSON.stringify(
-        profiles.map((p) => {
-          ;(p as StoreProfile).uuids = p.features.map((f) => f.uuid)
-          return p
-        })
-      )
-    )
-    localStorage.setItem('features', JSON.stringify(features))
-
-    this._profiles$.next(JSON.parse(localStorage.getItem('profiles') || '[]'))
-    this._features$.next(JSON.parse(localStorage.getItem('features') || '[]'))
-  }
-
-  private set(key: string, datas: any) {
-    localStorage.setItem(key, JSON.stringify(datas))
-  }
-
-  private get(key: string): any {
-    return JSON.parse(localStorage.getItem(key) || '[]')
   }
 
   upsertAccount(account: StoreAccount) {
@@ -191,18 +154,7 @@ export class IzyRepositoryService {
           },
         }
       )
-      .subscribe({
-        next: (result) => {
-          console.log(result)
-          this.http.get<Profiles>(this.API_ACCOUNTS + 'profiles').subscribe({
-            next: (result: Profiles) => {
-              console.log(result)
-
-              this._profiles$.next(result)
-            },
-          })
-        },
-      })
+      .subscribe()
   }
 
   removeProfile(profile: Profile) {
@@ -213,28 +165,13 @@ export class IzyRepositoryService {
         },
       })
       .subscribe({
-        next: (result) => {
-          console.log(result)
+        next: () => {
           this.http.get<Profiles>(this.API_ACCOUNTS + 'profiles').subscribe({
             next: (result: Profiles) => {
-              console.log(result)
-
               this._profiles$.next(result)
             },
           })
         },
       })
-    const profiles = this.get('profiles') as Profiles
-    const index = profiles.findIndex((p) => p.uuid === profile.uuid)
-    if (index !== -1) profiles.splice(index, 1)
-    this.set('profiles', profiles)
-    this._profiles$.next(profiles)
-    this.removeProfileAccounts(profile)
-  }
-
-  addFeature(feature: StoreFeature) {
-    const features = this.get('features') as Features
-    features.push(feature)
-    this._features$.next(features)
   }
 }
