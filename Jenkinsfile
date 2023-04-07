@@ -52,13 +52,13 @@ pipeline {
         stage('DEPLOY API-ACCOUNTS'){
           steps {
             sh 'docker build -t izy-api-accounts -f apps/api-accounts/dockerfile .'
-            sh 'docker run -dti -p 7000:7000 -v api-datas:/root/datas --name  izy-api-accounts izy-api-accounts'
+            sh 'docker run -dti -p 7000:7000 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-accounts izy-api-accounts'
           }
         }
         stage('DEPLOY API-AUTH'){
           steps {
             sh 'docker build -t izy-auth -f apps/auth/dockerfile .'
-            sh 'docker run -dti -p 8888:8888 -v api-datas:/root/datas --name  izy-auth izy-auth'
+            sh 'docker run -dti -p 8888:8888 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-auth izy-auth'
           }
         }
       }
