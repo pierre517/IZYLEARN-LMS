@@ -1,13 +1,13 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http'
+import { HttpClient } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import {
   Account,
-  getAvatar,
   LoggedUser,
   Profile,
   Profiles,
+  getAvatar,
 } from '@izylearn/models'
 import { Observable } from 'rxjs'
 
@@ -23,15 +23,12 @@ export class AuthStateService {
     private router: Router
   ) {
     http.get(this.AUTH_SERVICE + 'check').subscribe({
-      next: (result) => {
-        console.log('ok')
-      },
-      error: (err: HttpErrorResponse) => {
-        if (err.status === 428) {
+      next: (result: any) => {
+        if (result.redirectTo && result.redirectTo === '/firstLaunch')
           this.router.navigateByUrl('/create-admin')
-        } else {
-          this.router.navigateByUrl('/login')
-        }
+      },
+      error: (err: any) => {
+        this.router.navigateByUrl('/login')
       },
     })
   }

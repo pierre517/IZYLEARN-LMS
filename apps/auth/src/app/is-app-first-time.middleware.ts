@@ -14,7 +14,7 @@ export class IsAppFirstTimeMiddleware implements NestMiddleware {
       .then((result) => {
         if (result) next()
         else
-          res.status(HttpStatus.PRECONDITION_REQUIRED).json({
+          res.status(HttpStatus.OK).json({
             message: 'firstlaunchinitrequired',
             redirectTo: '/firstLaunch',
           })
