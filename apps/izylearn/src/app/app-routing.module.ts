@@ -6,7 +6,8 @@ const routes: Routes = [
   {
     path: '',
 
-    loadChildren: () => import('@izy-lib').then((m) => m.PagesModule),
+    loadChildren: () =>
+      import('@izylearn/webapp/pages').then((m) => m.PagesModule),
   },
 ]
 

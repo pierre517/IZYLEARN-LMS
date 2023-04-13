@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { UserInterfaceModule } from '@izylearn/UI'
+import { WebappUserInterfaceModule } from '@izylearn/webapp/user-interface'
 import {
   NbButtonModule,
   NbCardModule,
@@ -23,7 +23,7 @@ import { ProfileFormComponent } from './profile-form/profile-form.component'
     NbInputModule,
     NbSelectModule,
     NbTooltipModule,
-    UserInterfaceModule,
+    WebappUserInterfaceModule,
     FormsModule,
   ],
   declarations: [AccountFormComponent, ProfileFormComponent],

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common'
 import { HttpClientModule } from '@angular/common/http'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { UserInterfaceModule } from '@izylearn/UI'
+import { WebappUserInterfaceModule } from '@izylearn/webapp/user-interface'
 import {
   NbButtonModule,
   NbCardModule,
@@ -22,7 +22,7 @@ import { LoginComponent } from './login/login.component'
     NbSelectModule,
     FormsModule,
     HttpClientModule,
-    UserInterfaceModule,
+    WebappUserInterfaceModule,
   ],
   declarations: [LoginComponent, CreateAdminComponent],
   exports: [LoginComponent, CreateAdminComponent],

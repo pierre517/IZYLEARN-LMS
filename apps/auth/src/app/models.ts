@@ -1,4 +1,4 @@
-import { Avatar, Profile } from '@izylearn/models'
+import { Avatar, Profile } from '@izylearn/shared/models'
 
 export interface AbstractUser {
   uuid: string

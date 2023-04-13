@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core'
-import { Account, Avatar, getAvatar } from '@izylearn/models'
+import { Account, Avatar, getAvatar } from '@izylearn/shared/models'
 import { AuthStateService } from '../auth-state.service'
 
 @Component({

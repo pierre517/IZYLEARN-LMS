@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { TrainingModules } from '@izylearn/models'
+import { TrainingModules } from '@izylearn/shared/models'
 import { NbTagComponent, NbTagInputAddEvent } from '@nebular/theme'
 import { TrainingModuleService } from '../training-module.service'
 

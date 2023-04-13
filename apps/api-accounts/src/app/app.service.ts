@@ -10,7 +10,7 @@ import {
   isProfiles,
   Profile,
   Profiles,
-} from '@izylearn/models'
+} from '@izylearn/shared/models'
 import { Injectable } from '@nestjs/common'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import produce from 'immer'

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { TrainingModule, TrainingModules } from '@izylearn/models'
+import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
 import produce from 'immer'
 import { BehaviorSubject, Observable } from 'rxjs'
 import { v4 as uuid } from 'uuid'

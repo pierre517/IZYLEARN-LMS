@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
-import { Feature, Features, Profile } from '@izylearn/models'
-import { IzyRepositoryService } from '@izylearn/repository'
+import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { Feature, Features, Profile } from '@izylearn/shared/models'
 import { NbDialogRef } from '@nebular/theme'
 
 @Component({

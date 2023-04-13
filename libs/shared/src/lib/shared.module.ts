@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { NgModule } from '@angular/core';
-import { AccountIconPipe } from './account-icon.pipe';
+import { CommonModule } from '@angular/common'
+import { NgModule } from '@angular/core'
+import { AccountIconPipe } from './pipes/account-icon.pipe'
 
 @NgModule({
   imports: [CommonModule],

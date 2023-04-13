@@ -1,13 +1,13 @@
 import { Component, Input } from '@angular/core'
+import { IzyRepositoryService } from '@izylearn/webapp/repository'
 import {
   Account,
-  createClearAccount,
   DefaultProfile,
-  getProfile,
   Profile,
   Profiles,
-} from '@izylearn/models'
-import { IzyRepositoryService } from '@izylearn/repository'
+  createClearAccount,
+  getProfile,
+} from '@izylearn/shared/models'
 import { NbDialogRef } from '@nebular/theme'
 
 @Component({

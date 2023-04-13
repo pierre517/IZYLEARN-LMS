@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
-import { Account, Accounts, TrainingModule } from '@izylearn/models'
-import { BehaviorSubject, map, Observable } from 'rxjs'
+import { Account, Accounts, TrainingModule } from '@izylearn/shared/models'
+import { BehaviorSubject, Observable, map } from 'rxjs'
 
 export interface Reviewable {
   uuid: string

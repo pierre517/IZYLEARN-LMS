@@ -8,7 +8,7 @@ import {
   generateDefaultFeatures,
   generateDefaultProfiles,
   Profiles,
-} from '@izylearn/models'
+} from '@izylearn/shared/models'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { environment } from '../environments/environment'
 import { AbstractLoggedUser, AbstractUser } from './models'

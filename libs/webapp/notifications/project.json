@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "webapp-notifications",
+  "projectType": "library",
+  "sourceRoot": "libs/webapp/notifications/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/webapp/notifications"],
+      "options": {
+        "jestConfig": "libs/webapp/notifications/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/webapp/notifications/**/*.ts",
+          "libs/webapp/notifications/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}

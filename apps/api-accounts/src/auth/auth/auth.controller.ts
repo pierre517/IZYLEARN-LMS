@@ -4,7 +4,7 @@ import {
   isProfile,
   LoggedUser,
   Profiles,
-} from '@izylearn/models'
+} from '@izylearn/shared/models'
 import {
   Body,
   Controller,

@@ -8,7 +8,7 @@ import {
   Profile,
   Profiles,
   getAvatar,
-} from '@izylearn/models'
+} from '@izylearn/shared/models'
 import { Observable } from 'rxjs'
 
 @Injectable({

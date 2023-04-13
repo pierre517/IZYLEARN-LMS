@@ -1,4 +1,4 @@
-import { Account } from '@izylearn/models'
+import { Account } from '@izylearn/shared/models'
 import { HttpService } from '@nestjs/axios'
 import { Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'

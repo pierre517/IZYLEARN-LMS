@@ -1,4 +1,4 @@
-import { Account, Profile } from '@izylearn/models'
+import { Account, Profile } from '@izylearn/shared/models'
 import {
   Body,
   Controller,

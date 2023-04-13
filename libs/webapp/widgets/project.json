@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "webapp-widgets",
+  "projectType": "library",
+  "sourceRoot": "libs/webapp/widgets/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/webapp/widgets"],
+      "options": {
+        "jestConfig": "libs/webapp/widgets/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/webapp/widgets/**/*.ts",
+          "libs/webapp/widgets/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}

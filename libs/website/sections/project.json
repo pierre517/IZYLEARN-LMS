@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "website-sections",
+  "projectType": "library",
+  "sourceRoot": "libs/website/sections/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/website/sections"],
+      "options": {
+        "jestConfig": "libs/website/sections/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/website/sections/**/*.ts",
+          "libs/website/sections/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}

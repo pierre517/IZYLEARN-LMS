@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core'
-import { Profile, Profiles } from '@izylearn/models'
+import { Profile, Profiles } from '@izylearn/shared/models'
 import { NbSelectComponent } from '@nebular/theme'
 import { tap } from 'rxjs'
 import { AuthStateService } from '../auth-state.service'

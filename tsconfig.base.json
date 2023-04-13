@@ -15,21 +15,25 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@app/config": ["libs/app-config/index.ts"],
-      "@izy-lib": ["libs/pages/src/index.ts"],
-      "@izylearn-ws-pages": ["libs/website-pages/src/index.ts"],
-      "@izylearn/UI": ["libs/user-interface/src/index.ts"],
+      "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
       "@izylearn/accounts": ["libs/accounts/src/index.ts"],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
-      "@izylearn/models": ["libs/models/src/index.ts"],
-      "@izylearn/notifications": ["libs/notifications/src/index.ts"],
-      "@izylearn/repository": ["libs/repository/src/index.ts"],
       "@izylearn/reviewing": ["libs/reviewing/src/index.ts"],
       "@izylearn/shared": ["libs/shared/src/index.ts"],
-      "@izylearn/template": ["libs/template/src/index.ts"],
+      "@izylearn/shared/models": ["libs/shared/src/lib/models/src/index.ts"],
       "@izylearn/trainingModule": ["libs/training-module/src/index.ts"],
-      "@izylearn/website-sections": ["libs/website-sections/src/index.ts"],
-      "@izylearn/widgets": ["libs/widgets/src/index.ts"],
+      "@izylearn/webapp/notifications": [
+        "libs/webapp/notifications/src/index.ts"
+      ],
+      "@izylearn/webapp/pages": ["libs/webapp/pages/src/index.ts"],
+      "@izylearn/webapp/repository": ["libs/webapp/repository/src/index.ts"],
+      "@izylearn/webapp/template": ["libs/webapp/template/src/index.ts"],
+      "@izylearn/webapp/user-interface": [
+        "libs/webapp/user-interface/src/index.ts"
+      ],
+      "@izylearn/webapp/widgets": ["libs/webapp/widgets/src/index.ts"],
+      "@izylearn/website/pages": ["libs/website/pages/src/index.ts"],
+      "@izylearn/website/sections": ["libs/website/sections/src/index.ts"],
       "@izyweb": ["libs/website/izyweb/src/index.ts"]
     }
   },

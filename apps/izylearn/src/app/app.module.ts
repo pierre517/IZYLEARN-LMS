@@ -19,7 +19,7 @@ import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
 
 import { APP_CONFIG } from '@app/config'
-import { NotifToastInterceptor } from '@izylearn/notifications'
+import { NotifToastInterceptor } from '@izylearn/webapp/notifications'
 
 @NgModule({
   declarations: [AppComponent],

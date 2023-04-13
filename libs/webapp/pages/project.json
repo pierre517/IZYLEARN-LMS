@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "webapp-pages",
+  "projectType": "library",
+  "sourceRoot": "libs/webapp/pages/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/webapp/pages"],
+      "options": {
+        "jestConfig": "libs/webapp/pages/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/webapp/pages/**/*.ts",
+          "libs/webapp/pages/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}
