@@ -18,6 +18,7 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(IsAppFirstTimeMiddleware)
+
       .exclude('firstLaunch')
       .forRoutes(AppController)
   }

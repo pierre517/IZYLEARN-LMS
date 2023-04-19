@@ -20,3 +20,22 @@ describe('SidebarControlsComponent', () => {
     expect(component).toBeTruthy()
   })
 })
+
+describe('SidebarControlsComponent', () => {
+  let component: SidebarControlsComponent
+  let fixture: ComponentFixture<SidebarControlsComponent>
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [SidebarControlsComponent],
+    }).compileComponents()
+
+    fixture = TestBed.createComponent(SidebarControlsComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
+
+  it('should create', () => {
+    expect(component).toBeTruthy()
+  })
+})

@@ -1,5 +1,9 @@
 import { Injectable } from '@angular/core'
-import { Account, Accounts, TrainingModule } from '@izylearn/shared/models'
+import {
+  Account,
+  Accounts,
+  FormationsWebappTrainingModule,
+} from '@izylearn/shared/models'
 import { BehaviorSubject, Observable, map } from 'rxjs'
 
 export interface Reviewable {
@@ -101,7 +105,7 @@ export class ReviewingRepositoryService {
    * @param reviewers
    */
   setTrainingModule(
-    trainingModule: TrainingModule,
+    trainingModule: FormationsWebappTrainingModule,
     author: Account,
     reviewers: Accounts
   ) {

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "name": "formations-webapp-training-module",
+  "projectType": "library",
+  "sourceRoot": "libs/formations/webapp/training-module/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/formations/webapp/training-module"],
+      "options": {
+        "jestConfig": "libs/formations/webapp/training-module/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/formations/webapp/training-module/**/*.ts",
+          "libs/formations/webapp/training-module/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}
