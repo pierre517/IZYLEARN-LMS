@@ -10,6 +10,13 @@ pipeline {
     }
     stage('CLEAN DOCKER') {
       parallel{
+        stage('CLEAN FORMATIONS'){
+          steps {
+            sh 'docker stop izy-api-formations || true'
+            sh 'docker rm izy-api-formations || true'
+            sh 'docker rmi izy-api-formations:latest || true'
+          }
+        }
         stage('CLEAN API-ACCOUNTS'){
           steps {
             sh 'docker stop izy-api-accounts || true'
@@ -37,7 +44,7 @@ pipeline {
     stage('BUILD') {
       steps {
         httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"building apps","author":{"name":"Jenkins"}}]}')
-        yarn 'nx run-many --target=build --projects=api-accounts,auth,izylearn --configuration=production'
+        yarn 'nx run-many --target=build --projects=api-accounts,auth,izylearn,formations --configuration=production'
       }
     }
 
@@ -53,6 +60,12 @@ pipeline {
           steps {
             sh 'docker build -t izy-api-accounts -f apps/api-accounts/dockerfile .'
             sh 'docker run -dti -p 7000:7000 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-accounts izy-api-accounts'
+          }
+        }
+        stage('DEPLOY FORMATIONS'){
+          steps {
+            sh 'docker build -t izy-api-formations -f apps/formations/dockerfile .'
+            sh 'docker run -dti -p 7001:7001 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-formations izy-api-formations'
           }
         }
         stage('DEPLOY API-AUTH'){
