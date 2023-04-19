@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 
+import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
 import { v4 as uuid } from 'uuid'
 import { TrainingModule, TrainingModules } from '../lib/models/models'
 @Injectable()
 export class TrainingModuleRepositoryService {
-  private PATH = '/root/izylearn/datas/'
+  private PATH = ApiAuthConfigService.datasPath
 
   private _trainingModules: TrainingModules = []
 
