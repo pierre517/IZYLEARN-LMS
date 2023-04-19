@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
-import { TrainingModules } from '@izylearn/shared/models'
+import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 @Injectable({
