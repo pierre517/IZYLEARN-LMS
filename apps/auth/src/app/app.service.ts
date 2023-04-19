@@ -92,6 +92,7 @@ export class AppService {
       },
       {
         secret: this.SECRET,
+        expiresIn: '1h',
       }
     )
   }

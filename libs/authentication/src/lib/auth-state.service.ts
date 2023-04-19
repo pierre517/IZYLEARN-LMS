@@ -9,7 +9,7 @@ import {
   Profiles,
   getAvatar,
 } from '@izylearn/shared/models'
-import { Observable } from 'rxjs'
+import { Observable, lastValueFrom } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -22,15 +22,14 @@ export class AuthStateService {
     private http: HttpClient,
     private router: Router
   ) {
-    http.get(this.AUTH_SERVICE + 'check').subscribe({
-      next: (result: any) => {
+    lastValueFrom(http.get(this.AUTH_SERVICE + 'check'))
+      .then((result: any) => {
         if (result.redirectTo && result.redirectTo === '/firstLaunch')
           this.router.navigateByUrl('/create-admin')
-      },
-      error: (err: any) => {
+      })
+      .catch(() => {
         this.router.navigateByUrl('/login')
-      },
-    })
+      })
   }
 
   getLoggedUser(): LoggedUser {
