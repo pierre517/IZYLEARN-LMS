@@ -1,6 +1,6 @@
-import { Component } from '@angular/core'
+import { Component, Input } from '@angular/core'
 import { TrainingModules } from '@izylearn/shared/models'
-import { NbTagComponent, NbTagInputAddEvent } from '@nebular/theme'
+import { NbDialogRef, NbTagComponent, NbTagInputAddEvent } from '@nebular/theme'
 import { TrainingModuleService } from '../training-module.service'
 
 @Component({
@@ -9,15 +9,20 @@ import { TrainingModuleService } from '../training-module.service'
   styleUrls: ['./form-training-module.component.scss'],
 })
 export class FormTrainingModuleComponent {
-  module = this.s_module.clearModule()
+  @Input() module = this.s_module.clearModule()
   modules$ = this.s_module.modules$
 
   modules: TrainingModules = []
-  constructor(private s_module: TrainingModuleService) {}
+  constructor(
+    private s_module: TrainingModuleService,
+    protected dialogRef: NbDialogRef<any>
+  ) {}
 
   create() {
-    this.s_module.add(this.module)
-    this.clear()
+    this.s_module.add(this.module).then(() => {
+      this.clear()
+      this.dialogRef.close()
+    })
   }
   clear() {
     this.module = this.s_module.clearModule()

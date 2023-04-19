@@ -1,7 +1,10 @@
 import { Component } from '@angular/core'
-import { TrainingModuleService } from '@izylearn/formations/webapp/training-module'
+import {
+  FormTrainingModuleComponent,
+  TrainingModuleService,
+} from '@izylearn/formations/webapp/training-module'
 import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
-import { NbMenuService } from '@nebular/theme'
+import { NbDialogService, NbMenuService } from '@nebular/theme'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 @Component({
@@ -16,14 +19,19 @@ export class TrainingModulesComponent {
 
   constructor(
     private s_module: TrainingModuleService,
-    private menu: NbMenuService
+    private menu: NbMenuService,
+    private s_dialog: NbDialogService
   ) {}
 
   select(module: TrainingModule) {
     this.selected$.next(module)
   }
   edit(module: TrainingModule) {
-    console.log('edit')
+    this.s_dialog.open(FormTrainingModuleComponent, {
+      context: {
+        module,
+      },
+    })
   }
 
   switchVersion(module: TrainingModule) {
