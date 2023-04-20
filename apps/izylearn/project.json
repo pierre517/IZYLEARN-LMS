@@ -5,6 +5,14 @@
   "sourceRoot": "apps/izylearn/src",
   "prefix": "izylearn",
   "targets": {
+    "run-all": {
+      "executor": "nx:run-commands",
+      "outputs": [],
+      "options": {
+        "parallel": true,
+        "command": "nx run-many --target=serve --projects=api-accounts,auth,izylearn --configuration=development"
+      }
+    },
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
       "outputs": ["{options.outputPath}"],

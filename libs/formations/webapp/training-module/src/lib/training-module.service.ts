@@ -2,7 +2,14 @@ import { HttpClient } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
-import { BehaviorSubject, Observable } from 'rxjs'
+import {
+  BehaviorSubject,
+  Observable,
+  catchError,
+  lastValueFrom,
+  map,
+  of,
+} from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -25,6 +32,7 @@ export class TrainingModuleService {
     this.http.get(this.BASE_URL + 'training-modules').subscribe({
       next: (result: any) => {
         this._modules$.next(result)
+        console.log(result)
       },
     })
   }
@@ -42,20 +50,27 @@ export class TrainingModuleService {
     } as TrainingModule
   }
 
-  add(module: TrainingModule) {
+  add(module: TrainingModule): Promise<boolean> {
     if (
       this._modules.find((m) => m.designation === module.designation) ===
       undefined
     )
-      this.http.post(this.BASE_URL + 'training-modules', module).subscribe({
-        next: (res: any) => {
-          this.http.get(this.BASE_URL + 'training-modules').subscribe({
-            next: (result: any) => {
-              this._modules$.next(result)
-            },
+      return lastValueFrom(
+        this.http.post(this.BASE_URL + 'training-modules', module).pipe(
+          catchError(() => {
+            return of(false)
+          }),
+          map((res) => {
+            this.http.get(this.BASE_URL + 'training-modules').subscribe({
+              next: (result: any) => {
+                this._modules$.next(result)
+              },
+            })
+            return true
           })
-        },
-      })
+        )
+      )
+    return lastValueFrom(of(false))
   }
   remove(module: TrainingModule) {
     this._modules$.next(this._modules.filter((m) => m.uuid !== module.uuid))

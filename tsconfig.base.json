@@ -16,12 +16,8 @@
     "baseUrl": ".",
     "paths": {
       "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
-      "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
       "@izylearn/accounts": ["libs/accounts/src/index.ts"],
       "@izylearn/api/formation": [
-        "libs/formations/backend/training-module/src/index.ts"
-      ],
-      "@izylearn/api/formations": [
         "libs/formations/backend/training-module/src/index.ts"
       ],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
