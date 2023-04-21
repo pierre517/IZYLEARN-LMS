@@ -4,6 +4,7 @@ export interface TrainingModule {
   description: string
   version: number
   duration?: number
+  archive?: boolean
   createdAt?: Date
   reviewedAt?: Date
   blockedBy: TrainingModules
@@ -15,3 +16,25 @@ export interface TrainingModule {
 }
 
 export declare type TrainingModules = TrainingModule[]
+
+export function isDraftTrainingModule(
+  value: TrainingModule
+): value is TrainingModule {
+  return (
+    value.uuid &&
+    value.uuid !== '' &&
+    (!value.reviewedAt || value.reviewedAt === null) &&
+    value.createdAt &&
+    value.createdAt !== null
+  )
+}
+
+export function isNewTrainingModule(
+  value: TrainingModule
+): value is TrainingModule {
+  return (
+    (!value.uuid || value.uuid === '') &&
+    (!value.version || value.version === 0) &&
+    (!value.createdAt || value.createdAt === null)
+  )
+}

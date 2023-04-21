@@ -6,9 +6,11 @@ import { TrainingModule } from '@izylearn/shared/models'
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Logger,
   Post,
+  Query,
   Req,
   Res,
   UseGuards,
@@ -32,8 +34,18 @@ export class ApiTrainingModuleController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-    this.repo.createOrUpdate(trainingModule)
+    const message = this.repo.createOrUpdate(trainingModule)
 
-    res.json(trainingModule)
+    res.status(message.status).json(message)
+  }
+
+  @Delete()
+  removeTrainingModule(
+    @Query('uuid') uuid: string,
+    @Req() req: Request,
+    @Res() res: Response
+  ) {
+    const message = this.repo.remove(uuid)
+    res.status(message.status).json(message)
   }
 }

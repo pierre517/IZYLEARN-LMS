@@ -6,9 +6,10 @@ import {
   HttpResponse,
 } from '@angular/common/http'
 import { Injectable } from '@angular/core'
-import { Account, Profile, isAccount, isProfile } from '@izylearn/shared/models'
+import { Account, Profile } from '@izylearn/shared/models'
 import { NbToastrService } from '@nebular/theme'
 import { Observable, catchError, map, of } from 'rxjs'
+import { BackendMessage, isBackendMessage } from './models'
 
 @Injectable()
 export class NotifToastInterceptor implements HttpInterceptor {
@@ -20,31 +21,37 @@ export class NotifToastInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
       catchError((err) => {
-        this.show(request)
+        console.log(err)
+
+        this.toastr.danger('une erreur est survenue')
         return of(err)
       }),
       map((event) => {
         if (event instanceof HttpResponse) {
           const resp = event as HttpResponse<any>
-          this.show(request, resp)
+          if (isBackendMessage(resp.body)) {
+            this.show(resp.body)
+          }
         }
         return event
       })
     )
   }
 
-  show(request: HttpRequest<any>, response?: HttpResponse<any>) {
-    if (
-      (request.body && isAccount(request.body)) ||
-      (request.method === 'DELETE' && request.url.includes('accounts'))
-    ) {
-      this.showAccounts(request, response)
-    }
-    if (
-      (request.body && isProfile(request.body)) ||
-      (request.method === 'DELETE' && request.url.includes('profiles'))
-    ) {
-      this.showProfiles(request, response)
+  show(notification: BackendMessage) {
+    switch (notification.state) {
+      case 'SUCCESS':
+        this.toastr.success(notification.message)
+        break
+      case 'INFO':
+        this.toastr.info(notification.message)
+        break
+      case 'ERROR':
+        this.toastr.danger(notification.message)
+        break
+      case 'WARNING':
+        this.toastr.warning(notification.message)
+        break
     }
   }
 

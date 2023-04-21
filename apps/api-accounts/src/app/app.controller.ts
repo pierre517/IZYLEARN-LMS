@@ -30,6 +30,7 @@ export class AppController {
 
   @Get()
   getData() {
+    Logger.error('coucou')
     return [
       {
         designation: 'accounts',

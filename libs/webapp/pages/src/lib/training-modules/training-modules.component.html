@@ -54,6 +54,17 @@
               <button
                 nbButton
                 ghost
+                [hidden]="module.reviewedAt !== (undefined || null)"
+                size="tiny"
+                nbTooltip="supprimer le module "
+                (click)="remove(module)"
+              >
+                <nb-icon icon="trash-2-outline"></nb-icon>
+              </button>
+
+              <button
+                nbButton
+                ghost
                 [hidden]="module.reviewedAt === (undefined || null)"
                 size="tiny"
                 nbTooltip="créer une nouvelle version du module"
@@ -64,6 +75,7 @@
               <button
                 nbButton
                 ghost
+                [hidden]="module.reviewedAt === (undefined || null)"
                 size="tiny"
                 nbTooltip="archiver le module "
                 (click)="archive(module)"

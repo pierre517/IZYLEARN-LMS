@@ -40,4 +40,7 @@ export class TrainingModulesComponent {
   archive(module: TrainingModule) {
     console.log('archiver')
   }
+  remove(module: TrainingModule) {
+    this.s_module.remove(module.uuid)
+  }
 }

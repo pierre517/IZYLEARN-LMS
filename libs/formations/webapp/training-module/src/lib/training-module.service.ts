@@ -25,16 +25,20 @@ export class TrainingModuleService {
     return this._modules$
   }
 
-  constructor(
-    private http: HttpClient,
-    @Inject(APP_CONFIG) private appConfig: any
-  ) {
+  private loadDatas() {
     this.http.get(this.BASE_URL + 'training-modules').subscribe({
       next: (result: any) => {
         this._modules$.next(result)
         console.log(result)
       },
     })
+  }
+
+  constructor(
+    private http: HttpClient,
+    @Inject(APP_CONFIG) private appConfig: any
+  ) {
+    this.loadDatas()
   }
 
   public clearModule = () => {
@@ -61,18 +65,30 @@ export class TrainingModuleService {
             return of(false)
           }),
           map((res) => {
-            this.http.get(this.BASE_URL + 'training-modules').subscribe({
-              next: (result: any) => {
-                this._modules$.next(result)
-              },
-            })
+            this.loadDatas()
             return true
           })
         )
       )
     return lastValueFrom(of(false))
   }
-  remove(module: TrainingModule) {
-    this._modules$.next(this._modules.filter((m) => m.uuid !== module.uuid))
+  remove(uuid: string): Promise<boolean> {
+    return lastValueFrom(
+      this.http
+        .delete(this.BASE_URL + 'training-modules', {
+          params: {
+            uuid,
+          },
+        })
+        .pipe(
+          catchError((err) => {
+            return of(false)
+          }),
+          map((r) => {
+            this.loadDatas()
+            return true
+          })
+        )
+    )
   }
 }
