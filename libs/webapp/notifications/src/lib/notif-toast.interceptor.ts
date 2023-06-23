@@ -6,9 +6,8 @@ import {
   HttpResponse,
 } from '@angular/common/http'
 import { Injectable } from '@angular/core'
-import { Account, Profile } from '@izylearn/shared/models'
 import { NbToastrService } from '@nebular/theme'
-import { Observable, catchError, map, of } from 'rxjs'
+import { catchError, map, Observable, of } from 'rxjs'
 import { BackendMessage, isBackendMessage } from './models'
 
 @Injectable()
@@ -29,7 +28,7 @@ export class NotifToastInterceptor implements HttpInterceptor {
       map((event) => {
         if (event instanceof HttpResponse) {
           const resp = event as HttpResponse<any>
-          if (isBackendMessage(resp.body)) {
+          if (isBackendMessage(resp.body) && resp.body.notified) {
             this.show(resp.body)
           }
         }
@@ -55,48 +54,48 @@ export class NotifToastInterceptor implements HttpInterceptor {
     }
   }
 
-  showAccounts(request: HttpRequest<any>, response?: HttpResponse<any>) {
-    if (request.method === 'POST') {
-      if (response && response.status === 201) {
-        const operation =
-          (request.body as Account).uuid === '' ? ' créé ' : ' mis à jour '
-        this.toastr.success(
-          'le compte utilisateur ' +
-            (request.body as Account).username +
-            ' a été ' +
-            operation +
-            ' avec succès'
-        )
-      } else
-        this.toastr.danger(
-          'le compte utilisateur ' +
-            (request.body as Account).username +
-            " n'a pas pu être créé "
-        )
-    }
+  // showAccounts(request: HttpRequest<any>, response?: HttpResponse<any>) {
+  //   if (request.method === 'POST') {
+  //     if (response && response.status === 201) {
+  //       const operation =
+  //         (request.body as Account).uuid === '' ? ' créé ' : ' mis à jour '
+  //       this.toastr.success(
+  //         'le compte utilisateur ' +
+  //           (request.body as Account).username +
+  //           ' a été ' +
+  //           operation +
+  //           ' avec succès'
+  //       )
+  //     } else
+  //       this.toastr.danger(
+  //         'le compte utilisateur ' +
+  //           (request.body as Account).username +
+  //           " n'a pas pu être créé "
+  //       )
+  //   }
 
-    if (request.method === 'DELETE' && response && response.status === 200)
-      this.toastr.success(
-        'Les comptes utilisateurs selectionnés ont bien été supprimés'
-      )
-  }
-  showProfiles(request: HttpRequest<any>, response?: HttpResponse<any>) {
-    if (request.method === 'POST') {
-      if (response && response.status === 201) {
-        this.toastr.success(
-          'le profile ' +
-            (request.body as Profile).designation +
-            ' a été créé avec succès'
-        )
-      } else
-        this.toastr.danger(
-          'le profile ' +
-            (request.body as Profile).designation +
-            " n'a pas pu être créé "
-        )
-    }
+  //   if (request.method === 'DELETE' && response && response.status === 200)
+  //     this.toastr.success(
+  //       'Les comptes utilisateurs selectionnés ont bien été supprimés'
+  //     )
+  // }
+  // showProfiles(request: HttpRequest<any>, response?: HttpResponse<any>) {
+  //   if (request.method === 'POST') {
+  //     if (response && response.status === 201) {
+  //       this.toastr.success(
+  //         'le profile ' +
+  //           (request.body as Profile).designation +
+  //           ' a été créé avec succès'
+  //       )
+  //     } else
+  //       this.toastr.danger(
+  //         'le profile ' +
+  //           (request.body as Profile).designation +
+  //           " n'a pas pu être créé "
+  //       )
+  //   }
 
-    if (request.method === 'DELETE' && response && response.status === 200)
-      this.toastr.success('Les profil séléctionné a bien été supprimé')
-  }
+  //   if (request.method === 'DELETE' && response && response.status === 200)
+  //     this.toastr.success('Les profil séléctionné a bien été supprimé')
+  // }
 }

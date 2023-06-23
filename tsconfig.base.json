@@ -22,6 +22,7 @@
       ],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
       "@izylearn/backend/api-auth": ["libs/backend/api-auth/src/index.ts"],
+      "@izylearn/backend/shared": ["libs/backend/shared/src/index.ts"],
       "@izylearn/backendAuth": ["libs/backend-auth/src/index.ts"],
       "@izylearn/formations/webapp/training-module": [
         "libs/formations/webapp/training-module/src/index.ts"

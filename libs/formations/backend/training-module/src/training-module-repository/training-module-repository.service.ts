@@ -2,13 +2,15 @@ import { Injectable } from '@nestjs/common'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 
 import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
+
+import { getNotifiedMessage } from '@izylearn/backend/shared'
 import { BackendMessage } from '@izylearn/webapp/notifications'
 import { v4 as uuid } from 'uuid'
 import {
-  TrainingModule,
-  TrainingModules,
   isDraftTrainingModule,
   isNewTrainingModule,
+  TrainingModule,
+  TrainingModules,
 } from '../lib/models/models'
 @Injectable()
 export class TrainingModuleRepositoryService {
@@ -34,7 +36,7 @@ export class TrainingModuleRepositoryService {
     }
     this.persist('training-modules')
     if (isCreation) {
-      return {
+      return getNotifiedMessage({
         operation: 'CREATION',
         state: 'SUCCESS',
         status: 200,
@@ -43,9 +45,9 @@ export class TrainingModuleRepositoryService {
           trainingModule.designation +
           ' à bien été créé, les relecteurs selectionnés ont été averti.',
         payload: trainingModule,
-      }
+      })
     } else {
-      return {
+      return getNotifiedMessage({
         operation: 'MISE A JOUR',
         state: 'SUCCESS',
         status: 200,
@@ -54,7 +56,7 @@ export class TrainingModuleRepositoryService {
           trainingModule.designation +
           ' à bien été mis a jour, les relecteurs sont avertis',
         payload: trainingModule,
-      }
+      })
     }
   }
 
@@ -74,19 +76,19 @@ export class TrainingModuleRepositoryService {
   public remove(uuid: string): BackendMessage {
     const idx = this.trainingModules.findIndex((tm) => tm.uuid === uuid)
     if (idx === -1)
-      return {
+      return getNotifiedMessage({
         status: 500,
         state: 'ERROR',
         operation: 'SUPPRESSION',
         message: "Le module de formation n'existe pas dans la base de données",
-      }
+      })
     const module = this.trainingModules[idx] as TrainingModule
-    const message = {
+    const message = getNotifiedMessage({
       status: 200,
       operation: 'SUPPRESSION',
       message: '',
       state: 'INFO',
-    } as BackendMessage
+    })
     if (isDraftTrainingModule(module)) {
       this.trainingModules.splice(idx, 1)
       message.message =

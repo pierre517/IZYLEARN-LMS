@@ -1,9 +1,10 @@
-export interface BackendMessage {
+export interface BackendMessage<T = any> {
   status: number
   state: BackendMessageState
   operation: BackendMessageOperation
   message: string
-  payload?: any
+  payload?: T
+  notified?: boolean
 }
 
 declare type BackendMessageState = 'SUCCESS' | 'WARNING' | 'ERROR' | 'INFO'
