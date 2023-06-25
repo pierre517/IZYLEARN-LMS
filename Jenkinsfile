@@ -1,11 +1,14 @@
 pipeline {
   agent any
+  tools {
+    nodejs 'node'
+  }
   stages {
     stage('PREPARATION') {
       steps {
         httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"prepare deployment","author":{"name":"Jenkins"}}]}')
-        yarn 'install'
-        yarn 'add npx'
+        sh 'yarn install'
+        sh 'yarn add npx'
       }
     }
     stage('CLEAN DOCKER') {
@@ -44,7 +47,7 @@ pipeline {
     stage('BUILD') {
       steps {
         httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"building apps","author":{"name":"Jenkins"}}]}')
-        yarn 'nx run-many --target=build --projects=api-accounts,auth,izylearn,formations --configuration=production'
+        sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,formations --configuration=production'
       }
     }
 
