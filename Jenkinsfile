@@ -86,8 +86,8 @@ pipeline {
         }
         stage('DEPLOY API-CANDIDACY'){
           steps {
-            sh 'docker build -t izy-candidacy -f apps/candidacy/dockerfile .'
-            sh 'docker run -dti -p 7002:7002 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-candidacy izy-candidacy'
+            sh 'docker build -t izy-api-candidacy -f apps/api-candidacy/dockerfile .'
+            sh 'docker run -dti -p 7002:7002 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-candidacy izy-api-candidacy'
           }
         }
       }
