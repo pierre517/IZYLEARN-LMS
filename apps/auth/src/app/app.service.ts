@@ -4,6 +4,7 @@ import { JwtService } from '@nestjs/jwt/dist/jwt.service'
 import {
   Account,
   Accounts,
+  Candidacy,
   Features,
   generateDefaultFeatures,
   generateDefaultProfiles,
@@ -97,6 +98,18 @@ export class AppService {
     )
   }
 
+  generateTokenForConfirmationMail(candidacy:Candidacy): string{
+    return this.jwt.sign(
+      {
+        uuid: candidacy.uuidAccount,
+      },
+      {
+        secret: this.SECRET,
+        expiresIn: '2d',
+      }
+    )
+  }
+
   /**
    *
    * @param token
@@ -105,20 +118,17 @@ export class AppService {
 
   verifyToken(token: string): boolean {
     try {
-      this.jwt.verify(token, {
-        secret: this.SECRET,
-      })
+      this.jwt.verify(token, { secret: this.SECRET, })
       return true
     } catch (err) {
+      console.warn("le token n'est pas valide")
       return false
     }
   }
 
-  getPayload(token: string): AbstractLoggedUser {
+  getPayload(token: string): AbstractLoggedUser | {uuid:string} {
     try {
-      return this.jwt.verify(token, {
-        secret: this.SECRET,
-      })
+      return this.jwt.verify(token, {secret: this.SECRET,})
     } catch (err) {
       return undefined
     }
@@ -153,16 +163,24 @@ export class AppService {
   }
 
   private persistDatas() {
-    mkdirSync(this.PATH)
-    writeFileSync(this.PATH + 'accounts.json', JSON.stringify(this.accounts), {
-      encoding: 'utf8',
-    })
-    writeFileSync(this.PATH + 'profiles.json', JSON.stringify(this.profiles), {
-      encoding: 'utf8',
-    })
-    writeFileSync(this.PATH + 'features.json', JSON.stringify(this.features), {
-      encoding: 'utf8',
-    })
+    if (!existsSync(this.PATH)) {
+      mkdirSync(this.PATH)
+    }
+    if (existsSync(this.PATH + 'accounts.json')) {
+      writeFileSync(this.PATH + 'accounts.json', JSON.stringify(this.accounts), {
+        encoding: 'utf8',
+      })
+    }
+    if (existsSync(this.PATH + 'profiles.json')) {
+      writeFileSync(this.PATH + 'profiles.json', JSON.stringify(this.profiles), {
+        encoding: 'utf8',
+      })
+    }
+    if (existsSync(this.PATH + 'features.json')) {
+      writeFileSync(this.PATH + 'features.json', JSON.stringify(this.features), {
+        encoding: 'utf8',
+      })
+    }
   }
 
   generateTokenFroRenewPassword(account: Account): string | undefined {
@@ -183,6 +201,7 @@ export class AppService {
 
   changePassword(account: Account): boolean {
     let flag = false
+
     const accounts = this.accounts.map((a) => {
       if (a.username === account.username) {
         a.password = account.password
@@ -193,6 +212,41 @@ export class AppService {
     this.accounts = accounts
     this.persistDatas()
     return flag
+  }
+
+
+  createPassword(account: Account): boolean{
+    let flag = false
+    const listeUser = this.loadUser()
+    const user = listeUser.find((u) => u.uuid === account.uuid)
+    console.log("user : ",user)
+    user.password = account.password
+    if(this.updatePersistUser(user)){
+      flag=true
+    }
+    return flag
+  }
+
+  loadUser(): AbstractUser[] {
+    return JSON.parse(
+      readFileSync(this.PATH + 'users.json', { encoding: 'utf8' })
+    ) as AbstractUser[]
+  }
+
+  updatePersistUser(user: AbstractUser): boolean {
+    const users = JSON.parse(
+      readFileSync(this.PATH + 'users.json', { encoding: 'utf8' })
+    ) as AbstractUser[]
+    if (
+      users.find((u) => u.uuid === user.uuid || u.username === user.username)
+    ) {
+      users.push(user)
+      writeFileSync(this.PATH + 'users.json', JSON.stringify(users), {
+        encoding: 'utf8',
+      })
+      return true
+    }
+    return false
   }
 
   getProfiles(username: string): Profiles | undefined {

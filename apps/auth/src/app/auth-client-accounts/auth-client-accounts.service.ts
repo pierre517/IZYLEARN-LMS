@@ -5,7 +5,7 @@ import { AxiosResponse } from 'axios'
 import { catchError, lastValueFrom, map, of } from 'rxjs'
 import { environment } from '../../environments/environment'
 import { AppService } from '../app.service'
-import { AbstractUser, UserProfile } from '../models'
+import { AbstractLoggedUser, AbstractUser, UserProfile } from '../models'
 
 @Injectable()
 export class AuthClientAccountsService {
@@ -39,16 +39,16 @@ export class AuthClientAccountsService {
   async getFeatures(profileUuid: string): Promise<string[]> {
     return lastValueFrom(
       this.httpClient
-        .get(environment.apiAccountsBaseURL + 'auth/features', {
-          headers: {
-            origin: environment.baseURL,
-          },
-          params: {
-            profileUuid: profileUuid,
-          },
-        })
-        .pipe(
-          map((res: AxiosResponse<string[]>) => {
+      .get(environment.apiAccountsBaseURL + 'auth/features', {
+        headers: {
+          origin: environment.baseURL,
+        },
+        params: {
+          profileUuid: profileUuid,
+        },
+      })
+      .pipe(
+        map((res: AxiosResponse<string[]>) => {
             return res.data
           })
         )
@@ -137,7 +137,8 @@ export class AuthClientAccountsService {
   }
 
   async getUserProfile(token: string): Promise<UserProfile | boolean> {
-    const user = this.appService.getPayload(token)
+    const user = this.appService.getPayload(token) as AbstractLoggedUser
+
     if (!this.appService.findUser(user.uuid)) {
       return lastValueFrom(of(false))
     }

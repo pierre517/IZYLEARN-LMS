@@ -1,0 +1,14 @@
+{
+  "prettier.semi": false,
+"editor.codeActionsOnSave": {
+
+
+
+    "source.organizeImports": true
+},
+"typescript.format.semicolons": "remove",
+"javascript.format.semicolons": "ignore",
+"editor.formatOnSave": true,
+"typescript.updateImportsOnFileMove.enabled": "always",
+"typescriptHero.imports.insertSemicolons": false
+}

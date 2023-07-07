@@ -20,10 +20,19 @@
       "@izylearn/api/formation": [
         "libs/formations/backend/training-module/src/index.ts"
       ],
+      "@izylearn/apps/libs/candidacy/backend//candidacy": [
+        "libs/apps/libs/candidacy/backend/candidacy/src/index.ts"
+      ],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
       "@izylearn/backend/api-auth": ["libs/backend/api-auth/src/index.ts"],
       "@izylearn/backend/shared": ["libs/backend/shared/src/index.ts"],
       "@izylearn/backendAuth": ["libs/backend-auth/src/index.ts"],
+      "@izylearn/candidacy/backend//candidacy": [
+        "libs/candidacy/backend/candidacy/src/index.ts"
+      ],
+      "@izylearn/candidacy/webapp/candidacy": [
+        "libs/candidacy/webapp/candidacy/src/index.ts"
+      ],
       "@izylearn/formations/webapp/training-module": [
         "libs/formations/webapp/training-module/src/index.ts"
       ],

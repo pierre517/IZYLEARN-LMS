@@ -53,11 +53,11 @@ export class AppService {
     if (!existsSync(this.PATH + 'profiles.json')) {
       this.profiles = generateDefaultProfiles()
       this.profiles = this.profiles.map((profile) => {
-        if (profile.designation === 'administrateur') {
-          return produce(profile, (next) => {
-            next.features = this.features
-          })
-        }
+      if (profile.designation === 'administrateur') {
+        return produce(profile, (next) => {
+          next.features = this.features
+        })
+      }
         return profile
       })
       writeFileSync(
@@ -86,6 +86,10 @@ export class AppService {
     )
   }
 
+  getAccount() {
+    return this.accounts
+   }
+
   isAccounts(): boolean {
     return this.accounts.length > 0
   }
@@ -113,6 +117,7 @@ export class AppService {
   }
 
   findProfile(uuid?: string): Profiles | Profile {
+    console.warn("app.service de apiaccount - findProfile - la liste de profil disponible : ",this.profiles)
     if (uuid) return this.profiles.find((pro) => pro.uuid === uuid)
     else return this.profiles
   }
@@ -124,6 +129,9 @@ export class AppService {
   getAdminProfile(): Profile {
     return this.profiles.find((p) => p.designation === 'administrateur')
   }
+  getTraineeProfile(): Profile {
+    return this.profiles.find((p) => p.designation === 'apprenant')
+  }
 
   createOrUpdateAccount(account: Account):
     | Account
@@ -134,7 +142,7 @@ export class AppService {
     let error = undefined
     if (account.uuid && account.uuid !== '') {
       this.accounts = this.accounts.map((acc) =>
-        acc.uuid === account.uuid ? account : acc
+      acc.uuid === account.uuid ? account : acc
       )
     } else {
       // a déporter sur un verificateur de conflits

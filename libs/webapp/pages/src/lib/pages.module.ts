@@ -6,6 +6,7 @@ import {
   AuthenticationModule,
   PagesAccountLoggedGuard,
 } from '@izylearn/authentication'
+import { CandidacyWebappCandidacyModule } from '@izylearn/candidacy/webapp/candidacy'
 import {
   ApplicationComponent,
   WebappTemplateModule,
@@ -38,6 +39,7 @@ import { ConnectionComponent } from './connection/connection.component'
 import { CreateAccountComponent } from './create-account/create-account.component'
 import { DashboardComponent } from './dashboard/dashboard.component'
 import { FormationsComponent } from './formations/formations.component'
+import { RegisterValidationPageComponent } from './register-validation-page/register-validation-page.component'
 import { TrainingModulesComponent } from './training-modules/training-modules.component'
 import { UserProfileComponent } from './user-profile/user-profile.component'
 import { UserSettingsComponent } from './user-settings/user-settings.component'
@@ -67,6 +69,10 @@ const PAGES_ROUTES: Routes = [
     path: 'create-admin',
     component: CreateAccountComponent,
   },
+  {
+    path: 'register-candidacy',
+    component: RegisterValidationPageComponent,
+  },
 ]
 
 @NgModule({
@@ -94,6 +100,7 @@ const PAGES_ROUTES: Routes = [
     WebappUserInterfaceModule,
     NbAccordionModule,
     NbPopoverModule,
+    CandidacyWebappCandidacyModule
   ],
   declarations: [
     DashboardComponent,
@@ -107,6 +114,7 @@ const PAGES_ROUTES: Routes = [
     AdminProfilesComponent,
     UserSettingsComponent,
     TrainingModulesComponent,
+    RegisterValidationPageComponent,
   ],
   exports: [
     DashboardComponent,
@@ -117,6 +125,7 @@ const PAGES_ROUTES: Routes = [
     ConfigUserinterfaceComponent,
     UserProfileComponent,
     RouterModule,
+    RegisterValidationPageComponent
   ],
 })
 export class PagesModule {}

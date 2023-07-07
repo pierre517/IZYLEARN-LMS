@@ -1,0 +1,95 @@
+$base-color: #e4306f;
+$disable:#ffb7d0;
+$input-color: #FFFFFF;
+$text-color:#000000;
+$background-input:#dddddd;
+$validated:#98ffaf;
+
+.formInscription-ctn{
+  width: 40vw;
+  text-align: center;
+}
+
+
+.formInscription {
+  font-size: 1.2vw;
+  line-height: 1.2em;
+  width: 90%;
+  margin: auto;
+
+  input,select {
+    margin-top: 10px;
+    outline: none;
+    display: block;
+    background: $background-input;
+    border: 0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    padding: 8px 16px;
+    color: $text-color;
+    font-family: inherit;
+    font-size: 1vw;
+    font-weight: 500;
+    transition: 0.3s ease;
+  }
+
+  input:focus {
+    color: $base-color;
+  }
+
+  button {
+    margin-top: 20px;
+    outline: none;
+    background: $base-color;
+    width: 100%;
+    border: 0;
+    border-radius: 4px;
+    padding: 12px 20px;
+    color: $input-color;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    line-height: inherit;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  legend {
+    font-size: 1.4vw;
+    margin-top:2vh;
+  }
+
+  label{
+    display:block;
+  }
+
+
+}
+
+.LigneInscription {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}/*# sourceMappingURL=FormLog.css.map */
+
+.correct{
+  background: $validated !important;
+}
+
+.btnDisable{
+  background: $disable !important;
+  cursor:wait !important;
+}
+
+.response{
+  position: absolute;
+  top: 40vh;
+  left: 7vw;
+  height: 10vh;
+  width: 35vw;
+  border: 1px solid black;
+  border-radius: 10px;
+  background-color: $disable;
+  color:$text-color;
+}

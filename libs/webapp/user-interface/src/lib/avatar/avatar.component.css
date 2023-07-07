@@ -1,0 +1,8 @@
+#avatar {
+  background-color: rgba(0, 0, 0, 0.0196078431);
+  padding: 5px;
+}
+#avatar :hover,
+#avatar > *:hover {
+  cursor: pointer;
+}/*# sourceMappingURL=avatar.component.css.map */

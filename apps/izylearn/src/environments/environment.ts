@@ -8,6 +8,7 @@ export const environment = {
   apiAuthBaseURL: 'http://localhost:8888/api/',
   apiAccountsBaseURL: 'http://localhost:7000/api/',
   apiFormationsBaseURL: 'http://localhost:7001/',
+  apiCandidacyBaseURL: 'http://localhost:7002/api'
 }
 
 /*

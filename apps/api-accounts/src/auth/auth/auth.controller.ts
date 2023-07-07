@@ -14,7 +14,7 @@ import {
   Query,
   Req,
   Res,
-  UseGuards,
+  UseGuards
 } from '@nestjs/common'
 import { Request, Response } from 'express'
 import { AppService } from '../../app/app.service'

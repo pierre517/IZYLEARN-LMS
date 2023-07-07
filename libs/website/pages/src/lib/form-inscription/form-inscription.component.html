@@ -1,0 +1,49 @@
+<section class="formInscription-ctn">
+  <h2> Postuler à une formation </h2>
+  <form class='formInscription' #candidacyForm="ngForm" >
+
+    <fieldset>
+      <legend> Vos coordonnées </legend>
+      <div class='LigneInscription'>
+        <input type="text" name="lastname"  [(ngModel)]="lastname"  placeholder='NOM' id="nom" style="width:50%" [ngClass]="{'correct':verifLastName()}"/>
+        <input type="text" name="firstname"  [(ngModel)]="firstname" placeholder='PRENOM' id="prenom" style="width:45%" [ngClass]="{'correct':verifFirstName()}"/>
+      </div>
+      <div class='LigneInscription'>
+        <input type="text" name="tel" [(ngModel)]="tel"  placeholder='TELEPHONE' id="tel" style="width:30%" [ngClass]="{'correct':verifTel()}"/>
+        <input type="text" name="mail" [(ngModel)]="mail"  placeholder='E-MAIL' id="mail" style="width:65%" [ngClass]="{'correct':verifMail()}"/>
+      </div>
+      <div class='LigneInscription'>
+        <input type="text" name="num" [(ngModel)]="num"  placeholder='N°' id="num" style="width:15%" />
+        <input type="text" name="street" [(ngModel)]="street"  placeholder='RUE/AV/BLD' id="rue" style="width:80%" />
+      </div>
+      <div class='LigneInscription'>
+        <input type="text" name="complement" [(ngModel)]="complement" placeholder='COMPLEMENT' id="complement" style="width:100%" />
+      </div>
+      <div class='LigneInscription'>
+        <input type="text" name="postal" [(ngModel)]="postal"  placeholder='Code Postal' id="cp" style="width:25%" />
+        <input type="text" name="town" [(ngModel)]="town"  placeholder='Ville' id="ville" style="width:70%" />
+      </div>
+    </fieldset>
+    <br/>
+    <fieldset>
+      <legend> Votre Formation </legend>
+      <div class='LigneInscription'>
+        <select style="width:100%" name="uuidTraining" [(ngModel)]="uuidTraining" [ngClass]="{'correct':verifTraining()}">
+          <option value="">Choisissez une formation</option>
+          <option *ngFor="let training of _trainings$ | async" value="{{training.uuid}}"  > {{ training.designation }} </option>
+        </select>
+
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label for="info"> Zone pour info complémentaire</label>
+      <textarea row="50" id="info" style="width:100%" name="info" [(ngModel)]="info"></textarea>
+    </fieldset>
+
+    <button type="button"  (click)="onSubmitForm(candidacyForm)" [ngClass]="{'btnDisable':!formControl()}">Valider</button>
+  </form>
+  <div class="response" *ngIf="message !== '' ">
+    <span> Un mail de confirmation vous a été envoyé.<br> Merci d'utiliser le lien fourni pour finaliser votre inscription</span>
+  </div>
+</section>

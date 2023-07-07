@@ -1,19 +1,18 @@
 import {
-  ApiAuthConfigService,
-  AuthorizationGuard,
+  AuthorizationGuard
 } from '@izylearn/backend/api-auth'
 import { TrainingModule } from '@izylearn/shared/models'
+
 import {
   Body,
   Controller,
   Delete,
   Get,
-  Logger,
   Post,
   Query,
   Req,
   Res,
-  UseGuards,
+  UseGuards
 } from '@nestjs/common'
 import { Request, Response } from 'express'
 import { TrainingModuleRepositoryService } from '../training-module-repository/training-module-repository.service'
@@ -21,7 +20,6 @@ import { TrainingModuleRepositoryService } from '../training-module-repository/t
 @UseGuards(AuthorizationGuard)
 export class ApiTrainingModuleController {
   constructor(private repo: TrainingModuleRepositoryService) {
-    Logger.warn(ApiAuthConfigService.url, 'module de formation controleur')
   }
   @Get()
   get(@Req() req: Request, @Res() res: Response) {
@@ -48,4 +46,13 @@ export class ApiTrainingModuleController {
     const message = this.repo.remove(uuid)
     res.status(message.status).json(message)
   }
+
+  /*** Route utilisé par le site web */
+  @Get('trainings')
+  getTrainings(@Req() req: Request, @Res() res: Response){
+    res.json(this.repo.trainings)
+  }
+
+
+
 }

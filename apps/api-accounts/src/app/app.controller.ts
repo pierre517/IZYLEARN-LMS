@@ -1,3 +1,4 @@
+import { AuthorizationGuard } from '@izylearn/backend/api-auth'
 import { Account, Profile } from '@izylearn/shared/models'
 import {
   Body,
@@ -13,12 +14,11 @@ import {
   Query,
   Req,
   Res,
-  UseGuards,
+  UseGuards
 } from '@nestjs/common'
 import { Request, Response } from 'express'
 import { AuthClientService } from '../auth/auth-client/auth-client.service'
 import { AppService } from './app.service'
-import { AuthorizationGuard } from './authorization.guard'
 
 @Controller()
 @UseGuards(AuthorizationGuard)
@@ -30,7 +30,6 @@ export class AppController {
 
   @Get()
   getData() {
-    Logger.error('coucou')
     return [
       {
         designation: 'accounts',

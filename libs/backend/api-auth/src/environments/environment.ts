@@ -1,5 +1,13 @@
+import { env } from "process"
+
 export const environment = {
   production: false,
-  authURL: 'http://localhost:8888/api/',
-  datasPath: '/root/izylearn/datas/',
+  authURL: env.apiAuthURL,
+  guardURL: env.guardURL,
+  datasPath: env.datasPath,
+  candidacyURL: env.apiCandidacyURL,
+  accountURL: env.apiAccountURL,
+  trainingURL: env.apiTrainingURL,
+  appURL: env.appURL,
+  webURL: env.webURL
 }

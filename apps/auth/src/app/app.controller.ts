@@ -1,4 +1,4 @@
-import { Account } from '@izylearn/shared/models'
+import { Account, Candidacy } from '@izylearn/shared/models'
 import {
   Body,
   Controller,
@@ -9,11 +9,12 @@ import {
   Post,
   Query,
   Req,
-  Res,
+  Res
 } from '@nestjs/common'
 
 import { Request, Response } from 'express'
 
+import { BackendMessage } from '@izylearn/webapp/notifications'
 import { AppService } from './app.service'
 import { AuthClientAccountsService } from './auth-client-accounts/auth-client-accounts.service'
 import { AbstractLoggedUser, AbstractUser } from './models'
@@ -53,11 +54,11 @@ export class AppController {
   ) {
     const logged = this.appService.checkCredentials(user)
     this.client
-      .getFeatures(uuid)
-      .then((uuids: string[]) => {
-        const loggedUser = logged as AbstractLoggedUser
-        loggedUser.features = uuids
-        loggedUser.profile_uuid = uuid
+    .getFeatures(uuid)
+    .then((uuids: string[]) => {
+      const loggedUser = logged as AbstractLoggedUser
+      loggedUser.features = uuids
+      loggedUser.profile_uuid = uuid
         const token = this.appService.addLoggedUser(loggedUser)
         res.status(HttpStatus.ACCEPTED).json({
           uuid: logged.uuid,
@@ -196,6 +197,7 @@ export class AppController {
     @Req() req: Request,
     @Res() res: Response
   ) {
+
     if (
       req.headers.authorization &&
       this.appService.verifyToken(req.headers.authorization.split(' ')[1]) &&
@@ -205,7 +207,78 @@ export class AppController {
         redirect: '/login',
       })
     } else {
-      res.status(HttpStatus.NOT_MODIFIED).send()
+      res.status(HttpStatus.NOT_MODIFIED).json()
     }
   }
+
+  /**
+   * permet de créer un token pour mail de confirmation suite à une candidature d'un utilisateur
+   * @param account
+   * @param req
+   * @param res
+   */
+  @Post('mailConfirmation')
+  getTokenForConfirmationMail(@Body() candidacy: Candidacy,@Req() req: Request,@Res() res: Response){
+    const token = this.appService.generateTokenForConfirmationMail(candidacy)
+    res.status(HttpStatus.CREATED).json(token)
+  }
+
+  /**
+   * permet de vérifier le jwt et d'extraire l'uuid du payload depuis le token du mail de confirmation
+   * @param body token:string
+   * @param req
+   * @param res
+   */
+  @Post('validationMail')
+  validationMail(@Body() body: { token: string }, @Req() req: Request, @Res() res: Response) {
+    const isValid = this.appService.verifyToken(body.token)
+    if(isValid){
+      const payload = this.appService.getPayload(body.token)
+      // return getMessage({
+      //   operation: 'RECUPERATION',
+      //   state: 'INFO',
+      //   status: 200,
+      //   message:'',
+      //   payload: payload.uuid,
+      // })
+      res.status(HttpStatus.OK).json({
+        message:'',
+        operation:'RECUPERATION',
+        state:'INFO',
+        status:200,
+        payload:payload.uuid
+      }as BackendMessage)
+    }else{
+      res.status(HttpStatus.FORBIDDEN).json({"error":"le jwt n'est pas reconnu"})
+    }
+  }
+  /**
+   * permet de mettre à jour le mot de passe de l'utilisateur passé dans le corps de la requete
+   * @param account
+   * @param req
+   * @param res
+   */
+  @Post('create-password')
+  createPassword(
+    @Body() account: Account,
+    @Req() req: Request,
+    @Res() res: Response
+  ) {
+    console.log("create-password - req.headers.authorization : ",req.headers.authorization)
+    if (
+      req.headers.authorization &&
+      this.appService.verifyToken(req.headers.authorization.split(' ')[1]) &&
+      this.appService.createPassword(account)
+    ) {
+      res.status(HttpStatus.OK).json({
+        redirect: '/login',
+      })
+    } else {
+      res.status(HttpStatus.NOT_MODIFIED).json()
+    }
+  }
+
+
 }
+
+

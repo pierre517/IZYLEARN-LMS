@@ -1,6 +1,4 @@
-import { HttpClient } from '@angular/common/http'
 import { Component } from '@angular/core'
-import { AuthStateService } from '@izylearn/authentication'
 import * as moment from 'moment'
 
 @Component({
@@ -9,7 +7,7 @@ import * as moment from 'moment'
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  constructor(private auth: AuthStateService, private http: HttpClient) {
+  constructor() {
     moment.locale('fr')
   }
 }

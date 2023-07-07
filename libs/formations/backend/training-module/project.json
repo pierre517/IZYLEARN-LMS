@@ -6,7 +6,6 @@
   "targets": {
     "lint": {
       "executor": "@nrwl/linter:eslint",
-
       "outputs": ["{options.outputFile}"],
       "options": {
         "lintFilePatterns": ["libs/formations/backend/training-module/**/*.ts"]

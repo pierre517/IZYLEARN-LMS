@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
 
 import { getNotifiedMessage } from '@izylearn/backend/shared'
+import { Trainings } from '@izylearn/shared/models'
 import { BackendMessage } from '@izylearn/webapp/notifications'
 import { v4 as uuid } from 'uuid'
 import {
@@ -17,9 +18,14 @@ export class TrainingModuleRepositoryService {
   private PATH = ApiAuthConfigService.datasPath
 
   private _trainingModules: TrainingModules = []
+  private _trainings: Trainings = []
 
   public get trainingModules(): TrainingModules {
     return this._trainingModules
+  }
+
+  public get trainings(): Trainings {
+    return this._trainings
   }
 
   public createOrUpdate(trainingModule: TrainingModule): BackendMessage {
@@ -121,16 +127,38 @@ export class TrainingModuleRepositoryService {
         encoding: 'utf8',
       })
     )
-  }
 
-  private persist(type: 'training-modules' | 'formations') {
+    /*** ajout de la persistance pour training */
+    if (!existsSync(this.PATH + 'trainings.json')) {
+      writeFileSync(this.PATH + 'trainings.json', JSON.stringify([]), {
+        encoding: 'utf8',
+      })
+    }
+
+    this._trainings = JSON.parse(
+      readFileSync(this.PATH + 'trainings.json', {
+        encoding: 'utf8',
+      })
+    )
+  }
+  /******************************************** */
+
+
+  private persist(type: 'training-modules' | 'trainings') {
     const datas = []
     if (type === 'training-modules') {
       datas.push(...this._trainingModules)
+    }
+    if (type === 'trainings'){
+      datas.push(...this._trainings)
     }
 
     writeFileSync(this.PATH + type + '.json', JSON.stringify(datas), {
       encoding: 'utf8',
     })
   }
+
+
+
+
 }

@@ -13,5 +13,5 @@
     "jest.config.ts",
     "**/*.test.ts"
   ],
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts", "../../candidacy/webapp/candidacy/src/lib/create-password/register-validation.service.ts"]
 }

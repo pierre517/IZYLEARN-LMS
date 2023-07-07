@@ -1,0 +1,27 @@
+{
+  "name": "candidacy-webapp-candidacy",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/candidacy/webapp/candidacy/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/candidacy/webapp/candidacy"],
+      "options": {
+        "jestConfig": "libs/candidacy/webapp/candidacy/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/candidacy/webapp/candidacy/**/*.ts",
+          "libs/candidacy/webapp/candidacy/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}
