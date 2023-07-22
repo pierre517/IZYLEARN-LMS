@@ -32,6 +32,7 @@ export class RegisterValidationService {
     this.http.get<Account>(this.apiAccountPath + 'accounts/' + uuid, {headers : { 'Authorization':'Bearer '+this.token}})
     .subscribe( (account)=>{
       this._account$.next(account)
+      this.checkFirstTime(account)
     })
   }
 
@@ -43,7 +44,11 @@ export class RegisterValidationService {
         if(response[0].ok && response[1].ok)
         this.route.navigate(['/login'])
     })
+  }
 
-
+  private checkFirstTime(account: Account) {
+    if (this._account$.value.password !== '') {
+      this.route.navigate(['/login'])
+    }
   }
 }
