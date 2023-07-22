@@ -8,7 +8,8 @@ import { RegisterValidationService } from '@izylearn/candidacy/webapp/candidacy'
   styleUrls: ['./register-validation-page.component.scss'],
 })
 export class RegisterValidationPageComponent {
-  constructor(private router: ActivatedRoute, validationService: RegisterValidationService){
+  constructor(private router: ActivatedRoute, validationService: RegisterValidationService) {
+    localStorage.clear()
     const param = router.snapshot.queryParams
     validationService.checkToken(param['token'])
   }
