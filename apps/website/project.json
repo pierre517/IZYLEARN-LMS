@@ -40,6 +40,10 @@
             {
               "replace": "apps/website/src/environments/environment.ts",
               "with": "apps/website/src/environments/environment.prod.ts"
+            },
+            {
+              "replace": "libs/backend/api-auth/src/environments/environment.ts",
+              "with": "libs/backend/api-auth/src/environments/environment.prod.ts"
             }
           ],
           "outputHashing": "all"
