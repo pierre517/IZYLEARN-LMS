@@ -20,6 +20,13 @@ pipeline {
             sh 'docker rmi izy-api-candidacy:latest || true'
           }
         }
+        stage('CLEAN MAIL'){
+          steps {
+            sh 'docker stop izy-api-mail || true'
+            sh 'docker rm izy-api-mail || true'
+            sh 'docker rmi izy-api-mail:latest || true'
+          }
+        }
         stage('CLEAN FORMATIONS'){
           steps {
             sh 'docker stop izy-api-formations || true'
@@ -54,7 +61,7 @@ pipeline {
     stage('BUILD') {
       steps {
         httpRequest(url: 'https://discord.com/api/webhooks/1088335356174274590/pycXewOEOOqrjLKe_reEL_WfWRL_u1e6PQTjle20mHpFrMHNdE1WuPOTwhCQYTiJTzgJ', acceptType: 'NOT_SET', contentType: 'APPLICATION_JSON', httpMode: 'POST', quiet: true, ignoreSslErrors: true, requestBody: '{"embeds":[{"title":"IZYLEARN DEPLOYMENT","color":16748800,"description":"building apps","author":{"name":"Jenkins"}}]}')
-        sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,formations,api-candidacy --configuration=production'
+        sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,formations,api-candidacy,mail --configuration=production'
       }
     }
 
@@ -88,6 +95,12 @@ pipeline {
           steps {
             sh 'docker build -t izy-api-candidacy -f apps/api-candidacy/dockerfile .'
             sh 'docker run -dti -p 7002:7002 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-candidacy izy-api-candidacy'
+          }
+        }
+        stage('DEPLOY API-MAIL'){
+          steps {
+            sh 'docker build -t izy-api-mail -f apps/mail/dockerfile .'
+            sh 'docker run -dti -p 7003:7003 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-mail izy-api-mail'
           }
         }
       }

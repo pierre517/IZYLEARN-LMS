@@ -43,9 +43,9 @@ export class CandidacyRepositoryService {
   }
 
   /*** le contenu de cette methode sera retravaillé quand l'api mail sera prete */
-  public sendMail(token: string):string{
-    const route = "http://localhost:6699/#/register-candidacy?token="+token
-    return route
+  public sendMail(token: string, candidacy: Candidacy){
+    const route = "https://localhost:6699/#/register-candidacy?token=" + token
+    this.httpClient.post(environment.apiMail+'api-mail/validation', { lien: route, candidacy: candidacy }).subscribe()
   }
 
   async createAccount(candidacy: Candidacy): Promise<Account>{

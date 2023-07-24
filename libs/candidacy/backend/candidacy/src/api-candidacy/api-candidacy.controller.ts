@@ -23,8 +23,9 @@ export class ApiCandidacyController {
         const result = this.candidacyService.create(candidacy)
         if(result.state === 'SUCCESS'){
           const token = await this.candidacyService.getToken(candidacy)
-          const route = this.candidacyService.sendMail(token)
-          res.status(200).json("Un mail de confirmation vous a été envoyer, merci d'utiliser le lien pour finaliser votre inscription "+route)
+          this.candidacyService.sendMail(token, candidacy)
+
+          res.status(200).json("Votre demande est en cours de traitement. Un mail de confirmation vous sera envoyé sous 24h ")
         }
       } catch (error) {
         res.status(500).json({"error":error})

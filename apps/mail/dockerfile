@@ -1,0 +1,7 @@
+FROM node:18-alpine
+
+COPY ./dist/apps/mail /root/dist/apps/mail
+RUN mkdir /root/datas
+RUN mkdir /root/node_modules
+WORKDIR /root/dist/apps/mail
+CMD node main.js
