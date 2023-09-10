@@ -68,7 +68,7 @@ pipeline {
 
       stage('BUILD') {
         steps {
-          sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,website,training,api-candidacy,mail --configuration=production'
+          sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,website,api-training,api-candidacy,mail --configuration=production'
         }
       }
 
