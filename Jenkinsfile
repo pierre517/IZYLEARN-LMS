@@ -68,7 +68,7 @@ pipeline {
 
       stage('BUILD') {
         steps {
-          sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,website,api-training,api-candidacy,mail --configuration=production'
+          sh 'yarn nx run-many --skip-nx-cache --target=build --projects=api-accounts,auth,izylearn,website,api-training,api-candidacy,mail --configuration=production'
         }
       }
 
@@ -100,7 +100,7 @@ pipeline {
               }
               stage('DEPLOY API-TRAINING'){
                 steps {
-                  sh 'docker build -t izy-api-training -f apps/api-training/dockerfile .'
+                  sh 'docker build -t izy-api-training --no-cache -f apps/api-training/dockerfile .'
                   sh 'docker run -dti -p 7001:7001 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-training izy-api-training'
                 }
               }
@@ -116,7 +116,7 @@ pipeline {
               }
               stage('DEPLOY API-CANDIDACY'){
                 steps {
-                  sh 'docker build -t izy-api-candidacy -f apps/api-candidacy/dockerfile .'
+                  sh 'docker build -t izy-api-candidacy --no-cache -f apps/api-candidacy/dockerfile .'
                   sh 'docker run -dti -p 7002:7002 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-candidacy izy-api-candidacy'
                 }
               }
