@@ -26,8 +26,8 @@
               "with": "apps/api-candidacy/src/environments/environment.prod.ts"
             },
             {
-              "replace": "libs/backend/api-auth/src/environments/environment.ts",
-              "with": "libs/backend/api-auth/src/environments/environment.prod.ts"
+              "replace": "libs/candidacy/backend/environments/environment.ts",
+              "with": "libs/candidacy/backend/environments/environment.prod.ts"
             }
           ]
         }

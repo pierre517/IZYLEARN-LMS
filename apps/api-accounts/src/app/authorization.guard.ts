@@ -2,7 +2,7 @@ import { HttpService } from '@nestjs/axios'
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'
 import { Request } from 'express'
-import { Observable, catchError, map, of } from 'rxjs'
+import { catchError, map, Observable, of } from 'rxjs'
 import { environment } from '../environments/environment'
 
 @Injectable()
@@ -11,7 +11,7 @@ export class AuthorizationGuard implements CanActivate {
 
   canActivate(context: ExecutionContext): Observable<boolean> {
     return this.http
-      .get(environment.guardAuthBaseUrl + 'check', {
+      .get(environment.guardAuthBaseUrl + '/check', {
         headers: {
           Authorization:
             (context.switchToHttp().getRequest() as Request).headers

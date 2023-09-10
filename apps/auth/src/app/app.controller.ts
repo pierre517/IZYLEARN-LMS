@@ -9,7 +9,7 @@ import {
   Post,
   Query,
   Req,
-  Res
+  Res,
 } from '@nestjs/common'
 
 import { Request, Response } from 'express'
@@ -54,11 +54,11 @@ export class AppController {
   ) {
     const logged = this.appService.checkCredentials(user)
     this.client
-    .getFeatures(uuid)
-    .then((uuids: string[]) => {
-      const loggedUser = logged as AbstractLoggedUser
-      loggedUser.features = uuids
-      loggedUser.profile_uuid = uuid
+      .getFeatures(uuid)
+      .then((uuids: string[]) => {
+        const loggedUser = logged as AbstractLoggedUser
+        loggedUser.features = uuids
+        loggedUser.profile_uuid = uuid
         const token = this.appService.addLoggedUser(loggedUser)
         res.status(HttpStatus.ACCEPTED).json({
           uuid: logged.uuid,
@@ -108,6 +108,8 @@ export class AppController {
 
   @Post('user')
   setUser(@Body() user: AbstractUser, @Res() res: Response) {
+    console.log(user)
+
     if (this.appService.persistUser(user))
       res.status(HttpStatus.CREATED).json(true)
     else res.status(HttpStatus.BAD_REQUEST).json(false)
@@ -197,7 +199,6 @@ export class AppController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-
     if (
       req.headers.authorization &&
       this.appService.verifyToken(req.headers.authorization.split(' ')[1]) &&
@@ -218,7 +219,11 @@ export class AppController {
    * @param res
    */
   @Post('mailConfirmation')
-  getTokenForConfirmationMail(@Body() candidacy: Candidacy,@Req() req: Request,@Res() res: Response){
+  getTokenForConfirmationMail(
+    @Body() candidacy: Candidacy,
+    @Req() req: Request,
+    @Res() res: Response
+  ) {
     const token = this.appService.generateTokenForConfirmationMail(candidacy)
     res.status(HttpStatus.CREATED).json(token)
   }
@@ -230,9 +235,13 @@ export class AppController {
    * @param res
    */
   @Post('validationMail')
-  validationMail(@Body() body: { token: string }, @Req() req: Request, @Res() res: Response) {
+  validationMail(
+    @Body() body: { token: string },
+    @Req() req: Request,
+    @Res() res: Response
+  ) {
     const isValid = this.appService.verifyToken(body.token)
-    if(isValid){
+    if (isValid) {
       const payload = this.appService.getPayload(body.token)
       // return getMessage({
       //   operation: 'RECUPERATION',
@@ -242,14 +251,16 @@ export class AppController {
       //   payload: payload.uuid,
       // })
       res.status(HttpStatus.OK).json({
-        message:'',
-        operation:'RECUPERATION',
-        state:'INFO',
-        status:200,
-        payload:payload.uuid
-      }as BackendMessage)
-    }else{
-      res.status(HttpStatus.FORBIDDEN).json({"error":"le jwt n'est pas reconnu"})
+        message: '',
+        operation: 'RECUPERATION',
+        state: 'INFO',
+        status: 200,
+        payload: payload.uuid,
+      } as BackendMessage)
+    } else {
+      res
+        .status(HttpStatus.FORBIDDEN)
+        .json({ error: "le jwt n'est pas reconnu" })
     }
   }
   /**
@@ -264,7 +275,12 @@ export class AppController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-    console.log("create-password - req.headers.authorization : ",req.headers.authorization)
+    console.log(
+      'create-password - req.headers.authorization : ',
+      req.headers.authorization
+    )
+    console.log(account)
+
     if (
       req.headers.authorization &&
       this.appService.verifyToken(req.headers.authorization.split(' ')[1]) &&
@@ -277,8 +293,4 @@ export class AppController {
       res.status(HttpStatus.NOT_MODIFIED).json()
     }
   }
-
-
 }
-
-

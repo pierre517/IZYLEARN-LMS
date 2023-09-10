@@ -12,7 +12,7 @@ export class AuthClientService {
   async getProfile(uuid: string): Promise<string> {
     return lastValueFrom(
       this.httpClient
-        .get(environment.authBaseURL + 'user-profile', {
+        .get(environment.authBaseURL + '/user-profile', {
           headers: {
             origin: environment.baseURL,
           },
@@ -28,18 +28,29 @@ export class AuthClientService {
   async sendAccount(account: Account): Promise<boolean> {
     return lastValueFrom(
       this.httpClient
-        .post(environment.guardAuthBaseUrl + 'user', {
-          uuid: account.uuid,
-          password: account.password,
-          username: account.username,
-        } as Pick<Account, 'uuid' | 'username' | 'password'>)
+        .post(
+          environment.authBaseURL + '/user',
+          {
+            uuid: account.uuid,
+            password: account.password,
+            username: account.username,
+          } as Pick<Account, 'uuid' | 'username' | 'password'>,
+          {
+            headers: {
+              origin: environment.baseURL,
+            },
+          }
+        )
         .pipe(
           map((res: AxiosResponse) => {
+            console.log('error ajout user', res)
+
             return true
           })
         )
         .pipe(
           catchError((err: AxiosResponse) => {
+            console.log('error ajout user', err)
             return of(false)
           })
         )
@@ -49,7 +60,7 @@ export class AuthClientService {
   async removeAccounts(uuids: string[]): Promise<boolean> {
     return lastValueFrom(
       this.httpClient
-        .delete(environment.authBaseURL + 'users', {
+        .delete(environment.authBaseURL + '/users', {
           params: {
             uuids,
           },

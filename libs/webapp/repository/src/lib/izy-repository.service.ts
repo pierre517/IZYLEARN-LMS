@@ -57,19 +57,19 @@ export class IzyRepositoryService {
     @Inject(APP_CONFIG) private appConfig: any,
     private http: HttpClient
   ) {
-    http.get<Accounts>(this.API_ACCOUNTS + 'accounts').subscribe({
+    http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
       next: (result: Accounts) => {
         this._accounts$.next(result)
       },
     })
-    http.get<Profiles>(this.API_ACCOUNTS + 'profiles').subscribe({
+    http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
       next: (result: Profiles) => {
         console.log(result)
 
         this._profiles$.next(result)
       },
     })
-    http.get<Features>(this.API_ACCOUNTS + 'features').subscribe({
+    http.get<Features>(this.API_ACCOUNTS + '/features').subscribe({
       next: (result: Features) => {
         console.log(result)
 
@@ -79,9 +79,9 @@ export class IzyRepositoryService {
   }
 
   upsertAccount(account: StoreAccount) {
-    this.http.post(this.API_ACCOUNTS + 'accounts', account).subscribe({
+    this.http.post(this.API_ACCOUNTS + '/accounts', account).subscribe({
       next: () => {
-        this.http.get<Accounts>(this.API_ACCOUNTS + 'accounts').subscribe({
+        this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
           next: (result: Accounts) => {
             this._accounts$.next(result)
           },
@@ -92,14 +92,14 @@ export class IzyRepositoryService {
 
   removeAccounts(accounts: Accounts) {
     this.http
-      .delete(this.API_ACCOUNTS + 'accounts', {
+      .delete(this.API_ACCOUNTS + '/accounts', {
         params: {
           uuids: accounts.map((a) => a.uuid),
         },
       })
       .subscribe({
         next: () => {
-          this.http.get<Accounts>(this.API_ACCOUNTS + 'accounts').subscribe({
+          this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
             next: (result: Accounts) => {
               this._accounts$.next(result)
             },
@@ -132,9 +132,9 @@ export class IzyRepositoryService {
   }
 
   addProfile(profile: Profile) {
-    this.http.post(this.API_ACCOUNTS + 'profiles', profile).subscribe({
+    this.http.post(this.API_ACCOUNTS + '/profiles', profile).subscribe({
       next: (res) => {
-        this.http.get<Profiles>(this.API_ACCOUNTS + 'profiles').subscribe({
+        this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
           next: (result: Profiles) => {
             this._profiles$.next(result)
           },
@@ -146,7 +146,7 @@ export class IzyRepositoryService {
   upsertProfile(profile: Profile) {
     this.http
       .put(
-        this.API_ACCOUNTS + 'profiles/' + profile.uuid + '/features',
+        this.API_ACCOUNTS + '/profiles/' + profile.uuid + '/features',
         {},
         {
           params: {
@@ -159,14 +159,14 @@ export class IzyRepositoryService {
 
   removeProfile(profile: Profile) {
     this.http
-      .delete(this.API_ACCOUNTS + 'profiles/', {
+      .delete(this.API_ACCOUNTS + '/profiles/', {
         params: {
           uuid: profile.uuid,
         },
       })
       .subscribe({
         next: () => {
-          this.http.get<Profiles>(this.API_ACCOUNTS + 'profiles').subscribe({
+          this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
             next: (result: Profiles) => {
               this._profiles$.next(result)
             },

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms'
 import {
   NbButtonModule,
   NbCardModule,
+  NbCheckboxModule,
   NbIconModule,
   NbInputModule,
   NbSelectModule,
@@ -26,6 +27,7 @@ import { TrainingModuleService } from './training-module.service'
     NbTagModule,
     NbTooltipModule,
     NbTabsetModule,
+    NbCheckboxModule,
   ],
   providers: [TrainingModuleService],
   declarations: [FormTrainingModuleComponent],

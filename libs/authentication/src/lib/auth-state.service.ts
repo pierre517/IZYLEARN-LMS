@@ -4,12 +4,12 @@ import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import {
   Account,
+  getAvatar,
   LoggedUser,
   Profile,
   Profiles,
-  getAvatar,
 } from '@izylearn/shared/models'
-import { Observable, lastValueFrom } from 'rxjs'
+import { lastValueFrom, Observable } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -22,7 +22,7 @@ export class AuthStateService {
     private http: HttpClient,
     private router: Router
   ) {
-    lastValueFrom(http.get(this.AUTH_SERVICE + 'check'))
+    lastValueFrom(http.get(this.AUTH_SERVICE + '/check'))
       .then((result: any) => {
         if (result.redirectTo && result.redirectTo === '/firstLaunch')
           this.router.navigateByUrl('/create-admin')
@@ -51,7 +51,7 @@ export class AuthStateService {
   }
 
   createAccount(account: Account) {
-    this.http.post(this.AUTH_SERVICE + 'firstLaunch', account).subscribe({
+    this.http.post(this.AUTH_SERVICE + '/firstLaunch', account).subscribe({
       next: (res: any) => {
         this.router.navigateByUrl(res.redirect)
       },
@@ -63,7 +63,7 @@ export class AuthStateService {
 
   getprofiles(username: string): Observable<Profiles> {
     return this.http.get<Profiles>(
-      this.appConfig.apiAccountsBaseURL + 'login-selector',
+      this.appConfig.apiAccountsBaseURL + '/login-selector',
       {
         params: {
           username,
@@ -75,7 +75,7 @@ export class AuthStateService {
   login(username: string, password: string, profile?: Profile) {
     this.http
       .post(
-        this.AUTH_SERVICE + 'login',
+        this.AUTH_SERVICE + '/login',
         { username, password },
         {
           params: {
@@ -87,7 +87,7 @@ export class AuthStateService {
         next: (result: any) => {
           if (result.token) localStorage.setItem('jwt', result.token)
           this.http
-            .get(this.appConfig.apiAuthBaseURL + 'user-profile')
+            .get(this.appConfig.apiAuthBaseURL + '/user-profile')
             .subscribe((result) => {
               localStorage.setItem('logged_user', JSON.stringify(result))
               this.router.navigateByUrl('/')

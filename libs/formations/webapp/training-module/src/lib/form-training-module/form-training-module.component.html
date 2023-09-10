@@ -87,6 +87,12 @@
                 />
               </nb-tag-list>
             </div>
+            <nb-checkbox [(checked)]="autovalidate">
+              autovalidation de la relecture
+            </nb-checkbox>
+            <span *ngIf="!autovalidate"
+              >(il faut au moins un relecteur pour valider le module)</span
+            >
           </div>
         </div>
       </nb-tab>
@@ -182,6 +188,7 @@
           </div>
         </div>
       </nb-tab>
+      <nb-tab tabTitle="relecteurs" [disabled]="autovalidate"></nb-tab>
     </nb-tabset>
   </nb-card-body>
   <nb-card-footer>

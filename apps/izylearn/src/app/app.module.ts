@@ -1,4 +1,4 @@
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http'
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http'
 import { NgModule } from '@angular/core'
 import { BrowserModule } from '@angular/platform-browser'
 
@@ -19,6 +19,7 @@ import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
 
 import { APP_CONFIG } from '@app/config'
+import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing'
 import { NotifToastInterceptor } from '@izylearn/webapp/notifications'
 
 @NgModule({
@@ -47,6 +48,11 @@ import { NotifToastInterceptor } from '@izylearn/webapp/notifications'
     {
       provide: HTTP_INTERCEPTORS,
       useClass: NotifToastInterceptor,
+      multi: true,
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ReviewInterceptor,
       multi: true,
     },
     {

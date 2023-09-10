@@ -2,13 +2,15 @@
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
+//utiliser le .env pour charger les urls
 export const environment = {
   production: false,
-  baseURL: 'http://localhost:6699/',
-  apiAuthBaseURL: 'http://localhost:8888/api/',
-  apiAccountsBaseURL: 'http://localhost:7000/api/',
-  apiFormationsBaseURL: 'http://localhost:7001/',
-  apiCandidacyBaseURL: 'http://localhost:7002/api'
+  baseURL: 'http://localhost:6699',
+  apiAuthBaseURL: 'http://localhost:8888',
+  apiAccountsBaseURL: 'http://localhost:7000',
+  apiFormationsBaseURL: 'http://localhost:7001',
+  apiReviewingBaseURL: 'http://localhost:7004',
+  apiCandidacyBaseURL: 'http://localhost:7002',
 }
 
 /*

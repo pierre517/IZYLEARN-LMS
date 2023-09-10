@@ -4,11 +4,11 @@
 
 export const environment = {
   production: false,
-  baseURL: 'http://localhost:6699/',
-  apiAuthBaseURL: 'http://localhost:8888/api/',
-  apiAccountsBaseURL: 'http://localhost:7000/api/',
-  apiTrainingBaseURL: 'http://localhost:7001/',
-  apiCandidacyBaseURL: 'http://localhost:7002/api'
+  baseURL: 'http://localhost:6699',
+  apiAuthBaseURL: 'http://localhost:8888',
+  apiAccountsBaseURL: 'http://localhost:7000',
+  apiTrainingBaseURL: 'http://localhost:7001',
+  apiCandidacyBaseURL: 'http://localhost:7002',
 }
 
 /*

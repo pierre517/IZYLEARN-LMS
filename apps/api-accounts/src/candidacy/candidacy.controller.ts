@@ -1,8 +1,7 @@
 import { Account } from '@izylearn/shared/models'
-import { Body, Controller, HttpStatus, Logger, Post, Res, UseGuards } from '@nestjs/common'
+import { Body, Controller, HttpStatus, Logger, Post, Res } from '@nestjs/common'
 import { Response } from 'express'
 import { AppService } from '../app/app.service'
-import { AuthClientGuard } from '../auth/auth-client.guard'
 import { AuthClientService } from '../auth/auth-client/auth-client.service'
 
 @Controller('candidacy')
@@ -11,9 +10,6 @@ export class CandidacyController {
     private readonly appService: AppService,
     private readonly client: AuthClientService
   ) {}
-
-  @UseGuards(AuthClientGuard)
-
 
   @Post('/new')
   createAccount(@Body() account: Account, @Res() res: Response) {
@@ -33,5 +29,4 @@ export class CandidacyController {
         })
     }
   }
-
 }

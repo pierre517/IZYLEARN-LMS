@@ -37,7 +37,12 @@
         "libs/formations/webapp/training-module/src/index.ts"
       ],
       "@izylearn/mail/backend//mail": ["libs/mail/backend/mail/src/index.ts"],
-      "@izylearn/reviewing": ["libs/reviewing/src/index.ts"],
+      "@izylearn/relecture/backend/reviewing": [
+        "libs/relecture/backend/reviewing/src/index.ts"
+      ],
+      "@izylearn/relecture/webapp/reviewing": [
+        "libs/relecture/webapp/reviewing/src/index.ts"
+      ],
       "@izylearn/shared": ["libs/shared/src/index.ts"],
       "@izylearn/shared/models": ["libs/shared/src/lib/models/src/index.ts"],
       "@izylearn/webapp/notifications": [

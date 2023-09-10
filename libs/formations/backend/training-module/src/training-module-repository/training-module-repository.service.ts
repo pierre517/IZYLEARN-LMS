@@ -1,12 +1,11 @@
 import { Injectable } from '@nestjs/common'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 
-import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
-
 import { getNotifiedMessage } from '@izylearn/backend/shared'
 import { generateDefaultTraining, Trainings } from '@izylearn/shared/models'
 import { BackendMessage } from '@izylearn/webapp/notifications'
 import { v4 as uuid } from 'uuid'
+import { environment } from '../../../environments/environment'
 import {
   isDraftTrainingModule,
   isNewTrainingModule,
@@ -15,7 +14,7 @@ import {
 } from '../lib/models/models'
 @Injectable()
 export class TrainingModuleRepositoryService {
-  private PATH = ApiAuthConfigService.datasPath
+  private PATH = environment.datasPath
 
   private _trainingModules: TrainingModules = []
   private _trainings: Trainings = []
@@ -145,13 +144,12 @@ export class TrainingModuleRepositoryService {
   }
   /******************************************** */
 
-
   private persist(type: 'training-modules' | 'trainings') {
     const datas = []
     if (type === 'training-modules') {
       datas.push(...this._trainingModules)
     }
-    if (type === 'trainings'){
+    if (type === 'trainings') {
       datas.push(...this._trainings)
     }
 
@@ -159,8 +157,4 @@ export class TrainingModuleRepositoryService {
       encoding: 'utf8',
     })
   }
-
-
-
-
 }

@@ -28,11 +28,11 @@ pipeline {
               sh 'docker rmi izy-api-mail:latest || true'
             }
           }
-          stage('CLEAN FORMATIONS'){
+          stage('CLEAN API-TRAINING'){
             steps {
-              sh 'docker stop izy-api-formations || true'
-              sh 'docker rm izy-api-formations || true'
-              sh 'docker rmi izy-api-formations:latest || true'
+              sh 'docker stop izy-api-training || true'
+              sh 'docker rm izy-api-training || true'
+              sh 'docker rmi izy-api-training:latest || true'
             }
           }
           stage('CLEAN API-ACCOUNTS'){
@@ -68,7 +68,7 @@ pipeline {
 
       stage('BUILD') {
         steps {
-          sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,website,formations,api-candidacy,mail --configuration=production'
+          sh 'yarn nx run-many --target=build --projects=api-accounts,auth,izylearn,website,training,api-candidacy,mail --configuration=production'
         }
       }
 
@@ -98,10 +98,10 @@ pipeline {
                   sh 'docker run -dti -p 7000:7000 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-accounts izy-api-accounts'
                 }
               }
-              stage('DEPLOY FORMATIONS'){
+              stage('DEPLOY API-TRAINING'){
                 steps {
-                  sh 'docker build -t izy-api-formations -f apps/formations/dockerfile .'
-                  sh 'docker run -dti -p 7001:7001 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-formations izy-api-formations'
+                  sh 'docker build -t izy-api-training -f apps/api-training/dockerfile .'
+                  sh 'docker run -dti -p 7001:7001 -v api-datas:/root/datas -v node_modules:/root/node_modules --name  izy-api-training izy-api-training'
                 }
               }
             }

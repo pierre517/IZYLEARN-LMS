@@ -1,4 +1,4 @@
-import { env } from "process"
+import { env } from 'process'
 
 export const environment = {
   production: false,
@@ -6,6 +6,6 @@ export const environment = {
   authBaseURL: env.apiAuthURL,
   guardAuthBaseUrl: env.guardURL,
   appBaseURL: env.appURL,
-  cors: ['http://localhost:6699', 'http://localhost:8888','http://localhost:7002'],
+  cors: [env.appURL, env.apiAuthURL, env.apiCandidacyURL],
   datasPath: env.datasPath,
 }

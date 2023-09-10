@@ -1,13 +1,18 @@
 import { HttpClient } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
-import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
+import { AuthStateService } from '@izylearn/authentication'
+import {
+  AbstractReviewable,
+  TrainingModule,
+  TrainingModules,
+} from '@izylearn/shared/models'
 import {
   BehaviorSubject,
-  Observable,
   catchError,
   lastValueFrom,
   map,
+  Observable,
   of,
 } from 'rxjs'
 
@@ -26,7 +31,7 @@ export class TrainingModuleService {
   }
 
   private loadDatas() {
-    this.http.get(this.BASE_URL + 'training-modules').subscribe({
+    this.http.get(this.BASE_URL + '/training-modules').subscribe({
       next: (result: any) => {
         this._modules$.next(result)
         console.log(result)
@@ -36,7 +41,8 @@ export class TrainingModuleService {
 
   constructor(
     private http: HttpClient,
-    @Inject(APP_CONFIG) private appConfig: any
+    @Inject(APP_CONFIG) private appConfig: any,
+    private auth: AuthStateService
   ) {
     this.loadDatas()
   }
@@ -54,13 +60,21 @@ export class TrainingModuleService {
     } as TrainingModule
   }
 
-  add(module: TrainingModule): Promise<boolean> {
+  add(module: TrainingModule, reviewers: string[] = []): Promise<boolean> {
     if (
       this._modules.find((m) => m.designation === module.designation) ===
       undefined
-    )
+    ) {
+      const data =
+        reviewers.length === 0
+          ? module
+          : ({
+              author: this.auth.getLoggedUser().uuid,
+              reviewers,
+              reviewable: module,
+            } as AbstractReviewable<TrainingModule>)
       return lastValueFrom(
-        this.http.post(this.BASE_URL + 'training-modules', module).pipe(
+        this.http.post<boolean>(this.BASE_URL + '/training-modules', data).pipe(
           catchError(() => {
             return of(false)
           }),
@@ -70,12 +84,14 @@ export class TrainingModuleService {
           })
         )
       )
-    return lastValueFrom(of(false))
+    } else {
+      return lastValueFrom(of(false))
+    }
   }
   remove(uuid: string): Promise<boolean> {
     return lastValueFrom(
       this.http
-        .delete(this.BASE_URL + 'training-modules', {
+        .delete(this.BASE_URL + '/training-modules', {
           params: {
             uuid,
           },

@@ -12,6 +12,10 @@ export class FormTrainingModuleComponent {
   @Input() module = this.s_module.clearModule()
   modules$ = this.s_module.modules$
 
+  autovalidate = true
+
+  reviewers: string[] = []
+
   modules: TrainingModules = []
   constructor(
     private s_module: TrainingModuleService,
@@ -19,7 +23,7 @@ export class FormTrainingModuleComponent {
   ) {}
 
   create() {
-    this.s_module.add(this.module).then(() => {
+    this.s_module.add(this.module, this.reviewers).then(() => {
       this.clear()
       this.dialogRef.close()
     })
@@ -50,7 +54,15 @@ export class FormTrainingModuleComponent {
       this.module.designation !== '' &&
       this.module.duration !== undefined &&
       this.module.duration > 0 &&
-      this.module.description !== ''
+      this.module.description !== '' &&
+      this.isAutovalidates()
+    )
+  }
+
+  isAutovalidates(): boolean {
+    return (
+      (this.autovalidate && this.reviewers.length >= 0) ||
+      (!this.autovalidate && this.reviewers.length > 0)
     )
   }
 }

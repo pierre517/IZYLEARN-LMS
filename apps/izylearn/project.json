@@ -10,15 +10,7 @@
       "outputs": [],
       "options": {
         "parallel": true,
-        "command": "nx run-many --output-style=dynamic --target=serve --projects=api-accounts,auth,izylearn,api-candidacy,formations --configuration=development"
-      }
-    },
-    "run-test": {
-      "executor": "nx:run-commands",
-      "outputs": [],
-      "options": {
-        "parallel": true,
-        "command": "nx run-many --all --target=test --parallel"
+        "command": "nx run-many --parallel=10 --output-style=dynamic --target=serve --projects=api-accounts,auth,api-training,izylearn --configuration=development"
       }
     },
     "build": {

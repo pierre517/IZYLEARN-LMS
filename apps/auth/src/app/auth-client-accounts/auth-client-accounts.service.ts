@@ -15,21 +15,27 @@ export class AuthClientAccountsService {
   ) {}
 
   async isInitialAccountExists(): Promise<boolean> {
+    console.log(environment)
+
     return lastValueFrom<boolean>(
       this.httpClient
-        .get(environment.apiAccountsBaseURL + 'auth/isInitialAccountExists', {
+        .get(environment.apiAccountsBaseURL + '/auth/isInitialAccountExists', {
           headers: {
             origin: environment.baseURL,
           },
         })
         .pipe(
           map((res: AxiosResponse) => {
+            console.log('ok', res.status)
+
             if (res.status === 200) return true
             else return false
           })
         )
         .pipe(
           catchError((err: AxiosResponse) => {
+            console.log('nok')
+
             return of(false)
           })
         )
@@ -39,16 +45,16 @@ export class AuthClientAccountsService {
   async getFeatures(profileUuid: string): Promise<string[]> {
     return lastValueFrom(
       this.httpClient
-      .get(environment.apiAccountsBaseURL + 'auth/features', {
-        headers: {
-          origin: environment.baseURL,
-        },
-        params: {
-          profileUuid: profileUuid,
-        },
-      })
-      .pipe(
-        map((res: AxiosResponse<string[]>) => {
+        .get(environment.apiAccountsBaseURL + '/auth/features', {
+          headers: {
+            origin: environment.baseURL,
+          },
+          params: {
+            profileUuid: profileUuid,
+          },
+        })
+        .pipe(
+          map((res: AxiosResponse<string[]>) => {
             return res.data
           })
         )
@@ -63,7 +69,7 @@ export class AuthClientAccountsService {
   async createAdmin(admin: Account): Promise<boolean> {
     return lastValueFrom(
       this.httpClient
-        .post(environment.apiAccountsBaseURL + 'auth/admin', admin, {
+        .post(environment.apiAccountsBaseURL + '/auth/admin', admin, {
           headers: {
             origin: environment.baseURL,
           },
@@ -91,7 +97,7 @@ export class AuthClientAccountsService {
   async getProfiles(username: string): Promise<Profiles> {
     return lastValueFrom(
       this.httpClient
-        .get<Profiles>(environment.apiAccountsBaseURL + 'profiles', {
+        .get<Profiles>(environment.apiAccountsBaseURL + '/profiles', {
           headers: {
             origin: environment.baseURL,
           },
@@ -115,7 +121,7 @@ export class AuthClientAccountsService {
   async getAccount(user: AbstractUser): Promise<boolean> {
     return lastValueFrom(
       this.httpClient
-        .get<boolean>(environment.apiAccountsBaseURL + 'auth/accountExists', {
+        .get<boolean>(environment.apiAccountsBaseURL + '/auth/accountExists', {
           headers: {
             origin: environment.baseURL,
           },
@@ -145,7 +151,7 @@ export class AuthClientAccountsService {
 
     return lastValueFrom(
       this.httpClient
-        .get<UserProfile>(environment.apiAccountsBaseURL + 'auth/accounts', {
+        .get<UserProfile>(environment.apiAccountsBaseURL + '/auth/accounts', {
           headers: {
             origin: environment.baseURL,
           },
