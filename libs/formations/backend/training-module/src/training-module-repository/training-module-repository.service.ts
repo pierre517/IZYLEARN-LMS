@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
 
 import { getNotifiedMessage } from '@izylearn/backend/shared'
-import { Trainings } from '@izylearn/shared/models'
+import { generateDefaultTraining, Trainings } from '@izylearn/shared/models'
 import { BackendMessage } from '@izylearn/webapp/notifications'
 import { v4 as uuid } from 'uuid'
 import {
@@ -130,9 +130,11 @@ export class TrainingModuleRepositoryService {
 
     /*** ajout de la persistance pour training */
     if (!existsSync(this.PATH + 'trainings.json')) {
-      writeFileSync(this.PATH + 'trainings.json', JSON.stringify([]), {
+      this._trainings = generateDefaultTraining()
+      writeFileSync(this.PATH + 'trainings.json', JSON.stringify(this._trainings), {
         encoding: 'utf8',
       })
+
     }
 
     this._trainings = JSON.parse(

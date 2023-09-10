@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { Router } from '@angular/router'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
 import { LoggedUser, Profile } from '@izylearn/shared/models'
+import { IzyRepositoryService } from '@izylearn/webapp/repository'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 import { v4 as uuid } from 'uuid'
