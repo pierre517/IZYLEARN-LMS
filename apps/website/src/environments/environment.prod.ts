@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  baseURL: 'https://application.izylearn.online',
+  baseURL: 'https://izylearn.online',
   apiAuthBaseURL: 'https://auth.izylearn.online',
   apiAccountsBaseURL: 'https://api.izylearn.online/accounts',
   apiTrainingBaseURL: 'https://api.izylearn.online/formations',
