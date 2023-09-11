@@ -1,4 +1,3 @@
-import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
 import {
   Account,
   Candidacies,
@@ -14,7 +13,7 @@ import { environment } from '../../../environments/environment'
 
 @Injectable()
 export class CandidacyRepositoryService {
-  private PATH = ApiAuthConfigService.datasPath
+  private PATH = environment.datasPath
   private _candidacies: Candidacies = []
 
   public get candidacies(): Candidacies {
