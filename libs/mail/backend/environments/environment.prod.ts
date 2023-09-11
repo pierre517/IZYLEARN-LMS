@@ -6,5 +6,5 @@ export const environment = {
   apiAccount: 'https://api.izylearn.online/accounts', //le temps des test puis transferer dans le fichier static dedié
   apiAuth: 'http://172.17.0.1:8888',
   apiMail: 'https://api.izylearn.online/mails',
-  datasPath: '/root/izylearn/datas/',
+  datasPath: '/root/datas/',
 }
