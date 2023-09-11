@@ -62,11 +62,17 @@ export class InscriptionService {
   }
 
   private loadTraining() {
-    this.http.get(this.urlTraining).subscribe({
-      next: (result: any) => {
-        this._trainings$.next(result)
-      },
-    })
+    this.http
+      .get(this.urlTraining, {
+        headers: {
+          origin: this.appConfig.baseURL,
+        },
+      })
+      .subscribe({
+        next: (result: any) => {
+          this._trainings$.next(result)
+        },
+      })
   }
 
   constructor(
