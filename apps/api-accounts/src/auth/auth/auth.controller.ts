@@ -90,4 +90,9 @@ export class AuthController {
     if (user) return true
     else return false
   }
+
+  @Get('isActive')
+  isActive(@Query('uuid') uuid: string) {
+    return this.appService.findAccount(uuid) as Account
+  }
 }

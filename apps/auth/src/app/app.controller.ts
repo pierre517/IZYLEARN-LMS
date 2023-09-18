@@ -52,6 +52,14 @@ export class AppController {
     @Query('profile') uuid: string,
     @Res() res: Response
   ) {
+    const isActive = await this.client.checkIsActive(user)
+    console.log('isActive :',isActive)
+    if (!isActive) {
+      res.status(HttpStatus.FORBIDDEN).json({
+        redirect: '/login',
+        message: 'compte désactivé, veuillez vous rapproché de votre admin',
+      })
+    }
     const logged = this.appService.checkCredentials(user)
     this.client
       .getFeatures(uuid)

@@ -12,7 +12,7 @@ export class AuthClientAccountsService {
   constructor(
     private httpClient: HttpService,
     private appService: AppService
-  ) {}
+  ) { }
 
   async isInitialAccountExists(): Promise<boolean> {
     console.log(environment)
@@ -172,4 +172,22 @@ export class AuthClientAccountsService {
         )
     )
   }
+
+  async checkIsActive(user: AbstractUser){
+    const response = await lastValueFrom(
+      this.httpClient.get<boolean>(environment.apiAccountsBaseURL + '/auth/isActive', {
+        headers: {
+          origin: environment.baseURL,
+        },
+        params: {
+          uuid: user.uuid
+        }
+      })
+    )
+    return response.data
+  }
+
+
+
+
 }

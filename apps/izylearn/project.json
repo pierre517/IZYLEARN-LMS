@@ -10,12 +10,14 @@
       "outputs": [],
       "options": {
         "parallel": true,
-        "command": "nx run-many --parallel=10 --output-style=dynamic --target=serve --projects=api-accounts,auth,api-training,izylearn --configuration=development"
+        "command": "nx run-many --parallel=10 --output-style=dynamic --target=serve --projects=api-accounts,auth,api-training,izylearn,api-review,api-candidacy,mail --configuration=development"
       }
     },
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/izylearn",
         "index": "apps/izylearn/src/index.html",
@@ -23,7 +25,10 @@
         "polyfills": "apps/izylearn/src/polyfills.ts",
         "tsConfig": "apps/izylearn/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
-        "assets": ["apps/izylearn/src/favicon.ico", "apps/izylearn/src/assets"],
+        "assets": [
+          "apps/izylearn/src/favicon.ico",
+          "apps/izylearn/src/assets"
+        ],
         "styles": [
           "node_modules/@nebular/theme/styles/prebuilt/default.css",
           "apps/izylearn/src/styles.scss"
@@ -87,12 +92,17 @@
     "lint": {
       "executor": "@nrwl/linter:eslint",
       "options": {
-        "lintFilePatterns": ["apps/izylearn/**/*.ts", "apps/izylearn/**/*.html"]
+        "lintFilePatterns": [
+          "apps/izylearn/**/*.ts",
+          "apps/izylearn/**/*.html"
+        ]
       }
     },
     "test": {
       "executor": "@nrwl/jest:jest",
-      "outputs": ["coverage/apps/izylearn"],
+      "outputs": [
+        "coverage/apps/izylearn"
+      ],
       "options": {
         "jestConfig": "apps/izylearn/jest.config.ts",
         "passWithNoTests": true
