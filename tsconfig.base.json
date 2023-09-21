@@ -16,7 +16,7 @@
     "baseUrl": ".",
     "paths": {
       "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
-      "@izylearn/accounts": ["libs/accounts/src/index.ts"],
+      "@izylearn/api/accounts": ["libs/comptes/backend/src/index.ts"],
       "@izylearn/api/formation": [
         "libs/formations/backend/training-module/src/index.ts"
       ],
@@ -45,6 +45,7 @@
       ],
       "@izylearn/shared": ["libs/shared/src/index.ts"],
       "@izylearn/shared/models": ["libs/shared/src/lib/models/src/index.ts"],
+      "@izylearn/webapp/accounts": ["libs/comptes/webapp/src/index.ts"],
       "@izylearn/webapp/notifications": [
         "libs/webapp/notifications/src/index.ts"
       ],

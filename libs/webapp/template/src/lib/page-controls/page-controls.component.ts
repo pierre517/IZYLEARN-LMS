@@ -1,7 +1,10 @@
 import { ComponentType } from '@angular/cdk/portal/portal'
 import { Component } from '@angular/core'
 import { ResolveEnd, Router } from '@angular/router'
-import { AccountFormComponent, ProfileFormComponent } from '@izylearn/accounts'
+import {
+  AccountFormComponent,
+  ProfileFormComponent,
+} from '@izylearn/webapp/accounts'
 import { NbDialogService } from '@nebular/theme'
 enum IconPosition {
   LEFT,

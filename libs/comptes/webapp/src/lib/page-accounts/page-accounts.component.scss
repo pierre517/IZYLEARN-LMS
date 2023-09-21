@@ -1,0 +1,8 @@
+.is-clickable:hover {
+  cursor: pointer;
+  border-bottom-color: teal;
+}
+
+.resize {
+  transition: width 0.4s;
+}

@@ -7,6 +7,7 @@ import {
   PagesAccountLoggedGuard,
 } from '@izylearn/authentication'
 import { CandidacyWebappCandidacyModule } from '@izylearn/candidacy/webapp/candidacy'
+import { ComptesWebappModule } from '@izylearn/webapp/accounts'
 import {
   ApplicationComponent,
   WebappTemplateModule,
@@ -100,7 +101,8 @@ const PAGES_ROUTES: Routes = [
     WebappUserInterfaceModule,
     NbAccordionModule,
     NbPopoverModule,
-    CandidacyWebappCandidacyModule
+    CandidacyWebappCandidacyModule,
+    ComptesWebappModule,
   ],
   declarations: [
     DashboardComponent,
@@ -125,7 +127,7 @@ const PAGES_ROUTES: Routes = [
     ConfigUserinterfaceComponent,
     UserProfileComponent,
     RouterModule,
-    RegisterValidationPageComponent
+    RegisterValidationPageComponent,
   ],
 })
 export class PagesModule {}

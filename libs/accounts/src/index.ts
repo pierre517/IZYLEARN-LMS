@@ -1,5 +1,0 @@
-export * from './lib/account-form/account-form.component'
-export * from './lib/accounts.module'
-export * from './lib/accounts.service'
-export * from './lib/profile-form/profile-form.component'
-export * from './lib/profiles.service'

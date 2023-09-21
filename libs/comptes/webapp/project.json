@@ -1,0 +1,27 @@
+{
+  "name": "comptes-webapp",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/comptes/webapp/src",
+  "prefix": "izylearn",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/comptes/webapp"],
+      "options": {
+        "jestConfig": "libs/comptes/webapp/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/comptes/webapp/**/*.ts",
+          "libs/comptes/webapp/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}
