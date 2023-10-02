@@ -30,4 +30,15 @@ export declare type Persistable =
   | Profile
   | Reviewable
 
-export class PersistenceException extends Error {}
+export declare type PersistenceMessage =
+  | 'NOT_EXIST'
+  | 'NOT_REMOVE'
+  | 'NOT_FIND'
+  | 'NOT_SAVED'
+  | 'NOT_UPDATED'
+
+export class PersistenceException extends Error {
+  constructor(message: PersistenceMessage) {
+    super(message)
+  }
+}
