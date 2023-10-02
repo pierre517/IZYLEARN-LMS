@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { v4 as uuid } from 'uuid'
+import { environment } from '../../../environments/environment'
 import {
   Persistable,
   PersistenceException,
@@ -11,7 +12,7 @@ interface Bufferable<T> {
   entity: T
 }
 export class PersistenceService<T = Persistable> implements Repository<T> {
-  private PATH = '/root/izylearn/datas/'
+  private PATH = environment.datasPath
 
   private _datas: T[] = []
 
@@ -28,7 +29,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
 
   findOne(id: string): Promise<T> {
     const element = this._datas.find((data: any) => data.uuid === id)
-    if (!element) throw new PersistenceException()
+    if (!element) throw new PersistenceException('NOT_FIND')
 
     return Promise.resolve(element)
   }
@@ -41,7 +42,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
       entity['uuid'] !== undefined &&
       entity['uuid'] !== ''
     ) {
-      throw new PersistenceException()
+      throw new PersistenceException('NOT_SAVED')
     } else {
       entity['uuid'] = uuid()
     }
@@ -61,7 +62,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
     const finded = this._datas.find(
       (data: any) => data.uuid === (entity as any).uuid
     )
-    if (!finded) throw new PersistenceException()
+    if (!finded) throw new PersistenceException('NOT_UPDATED')
 
     this.buffer.push({ entity, delete: false })
 
@@ -76,7 +77,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
   }
   delete(id: string): Promise<boolean> {
     const entity = this._datas.find((data: any) => data.uuid === id)
-    if (!entity) throw new PersistenceException()
+    if (!entity) throw new PersistenceException('NOT_REMOVE')
 
     this.buffer.push({ entity, delete: true })
     return Promise.resolve(true)

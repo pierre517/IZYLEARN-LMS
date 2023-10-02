@@ -1,6 +1,7 @@
 import { Account, createClearAccount } from '@izylearn/shared/models'
 import { Test, TestingModule } from '@nestjs/testing'
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'fs'
+import { environment } from '../../../environments/environment'
 import { PersistenceService } from './persistence.service'
 import { PersistenceException } from './repository.interface'
 
@@ -9,7 +10,7 @@ describe('PersistenceService', () => {
 
   let account1: Account, account2: Account
 
-  const file = '/root/izylearn/datas/toto.json'
+  const file = environment.datasPath + 'toto.json'
 
   const getJSONFromFile = (): Account[] => {
     return JSON.parse(readFileSync(file, 'utf8'))
@@ -108,7 +109,7 @@ describe('PersistenceService', () => {
     expect(result.username).toEqual(account1.username)
   })
 
-  it(`should throw error when entity is not in database`, async () => {
+  it(`should throw error on update when entity is not in database`, async () => {
     expect(() => service.update(account1)).toThrowError(PersistenceException)
   })
 
@@ -122,7 +123,7 @@ describe('PersistenceService', () => {
     expect(getJSONFromFile()).toEqual([])
   })
 
-  it(`should throw error when entity is not in database`, async () => {
+  it(`should throw error on delete when entity is not in database`, async () => {
     expect(() => service.delete(account1.uuid)).toThrowError(
       PersistenceException
     )
