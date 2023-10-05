@@ -42,3 +42,7 @@ export class PersistenceException extends Error {
     super(message)
   }
 }
+
+export interface Criterias {
+  [key: string]: any
+}

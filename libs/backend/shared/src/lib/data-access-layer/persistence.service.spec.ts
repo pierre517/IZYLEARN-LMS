@@ -146,4 +146,26 @@ describe('PersistenceService', () => {
     service.flush()
     expect(getJSONFromFile().length).toEqual(0)
   })
+
+  it('should return datas with one criteria ', async () => {
+    const account3 = createClearAccount()
+    account1.username = 'XXXX'
+    account2.username = 'YYYY'
+    await service.saveAll([account1, account2, account3])
+    service.flush()
+    const result = await service.findBy({ username: 'XXXX' })
+    expect(result).toEqual([account1])
+  })
+
+  it('should return datas with multiples criterias ', async () => {
+    const account3 = createClearAccount()
+    account1.username = 'XXXX'
+    account2.username = 'YYYY'
+    account3.username = 'XXXX'
+    account3.isActive = true
+    await service.saveAll([account1, account2, account3])
+    service.flush()
+    const result = await service.findBy({ username: 'XXXX', isActive: false })
+    expect(result).toEqual([account1])
+  })
 })

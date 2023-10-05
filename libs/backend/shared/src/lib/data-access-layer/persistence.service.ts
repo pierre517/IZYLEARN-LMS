@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { v4 as uuid } from 'uuid'
 import { environment } from '../../../environments/environment'
 import {
+  Criterias,
   Persistable,
   PersistenceException,
   Repository,
@@ -35,6 +36,16 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
   }
   findAll(): Promise<T[]> {
     return Promise.resolve(this._datas)
+  }
+
+  findBy(criteria: Criterias): Promise<T[]> {
+    return Promise.resolve(
+      this._datas.filter((element) => {
+        return Object.keys(criteria).every(
+          (key) => element[key] === criteria[key]
+        )
+      })
+    )
   }
   save(entity: T): Promise<T> {
     if (
