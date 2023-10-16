@@ -16,6 +16,9 @@
     "baseUrl": ".",
     "paths": {
       "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
+      "@izylearn//backend//izy-exception": [
+        "libs/backend/izy-exception/src/index.ts"
+      ],
       "@izylearn/api/accounts": ["libs/comptes/backend/src/index.ts"],
       "@izylearn/api/formation": [
         "libs/formations/backend/training-module/src/index.ts"

@@ -1,3 +1,4 @@
+import { IzyNotCreateException, IzyNotDeleteException, IzyNotFoundException, IzyNotUpdateException } from '@izylearn//backend//izy-exception'
 import {
   Account,
   Candidacies,
@@ -21,31 +22,39 @@ export class CandidacyRepositoryService {
   }
 
   public create(candidacy: Candidacy): BackendMessage {
-    this._candidacies.push(candidacy)
-    this.persist()
-    return {
-      operation: 'CREATION',
-      state: 'SUCCESS',
-      status: 200,
-      message:
-        'Le candidat ' +
-        candidacy.lastname +
-        ' , ' +
-        candidacy.firstname +
-        ' à bien été créé.',
-      payload: candidacy,
+    try {
+      this._candidacies.push(candidacy)
+      this.persist()
+      return {
+        operation: 'CREATION',
+        state: 'SUCCESS',
+        status: 200,
+        message:
+          'Le candidat ' +
+          candidacy.lastname +
+          ' , ' +
+          candidacy.firstname +
+          ' à bien été créé.',
+        payload: candidacy,
+      }
+    } catch (error) {
+      throw new IzyNotCreateException("candidacy")
     }
   }
 
   async getToken(candidacy: Candidacy): Promise<string> {
-    const respons = await lastValueFrom(
-      this.httpClient.post<string>(
-        environment.apiAuth + '/mailConfirmation',
-        candidacy
+    try {
+      const respons = await lastValueFrom(
+        this.httpClient.post<string>(
+          environment.apiAuth + '/mailConfirmation',
+          candidacy
+        )
       )
-    )
-    const token = respons.data
-    return token
+      const token = respons.data
+      return token
+    } catch (error) {
+      throw new IzyNotCreateException("token for confirmation mail")
+    }
   }
 
   /*** le contenu de cette methode sera retravaillé quand l'api mail sera prete */
@@ -60,36 +69,36 @@ export class CandidacyRepositoryService {
   }
 
   async createAccount(candidacy: Candidacy): Promise<Account> {
-    let account: Account = createClearAccount()
-    account.email = candidacy.email
-    account.username = candidacy.lastname
-    const respons = await lastValueFrom(
-      this.httpClient.post<Account>(
-        environment.apiAccount + '/candidacy/new',
-        account,
-        {
-          headers: {
-            origin: environment.baseURL,
-          },
-        }
+    try {
+      let account: Account = createClearAccount()
+      account.email = candidacy.email
+      account.username = candidacy.lastname
+      const respons = await lastValueFrom(
+        this.httpClient.post<Account>(
+          environment.apiAccount + '/candidacy/new',
+          account,
+          {
+            headers: {
+              origin: environment.baseURL,
+            },
+          }
+        )
       )
-    )
-    account = respons.data
-    return account
+      account = respons.data
+      return account
+    } catch (error) {
+      throw new IzyNotCreateException("account")
+    }
   }
 
   public remove(uuid: string): BackendMessage {
     const index = this._candidacies.findIndex(
-      (candidat) => candidat.uuid === uuid
+      (candidat) => candidat.uuidAccount === uuid
     )
     if (index === -1) {
-      return {
-        status: 500,
-        state: 'ERROR',
-        operation: 'SUPPRESSION',
-        message: "Le module de formation n'existe pas dans la base de données",
-      }
-    } else {
+      throw new IzyNotFoundException("candidature")
+    }
+    try {
       this._candidacies.splice(index, 1)
       const message = {
         status: 200,
@@ -98,21 +107,19 @@ export class CandidacyRepositoryService {
         message: '',
       } as BackendMessage
       return message
+    } catch {
+      throw new IzyNotDeleteException("candidacy")
     }
   }
 
   public update(candidacy: Candidacy): BackendMessage {
     const index = this._candidacies.findIndex(
-      (candidat) => candidat.uuid === candidacy.uuid
+      (candidat) => candidat.uuidAccount === candidacy.uuidAccount
     )
     if (index === -1) {
-      return {
-        status: 500,
-        state: 'ERROR',
-        operation: 'MISE A JOUR',
-        message: "Le module de formation n'existe pas dans la base de données",
-      }
-    } else {
+      throw new IzyNotUpdateException('candidacy')
+    }
+    try {
       this._candidacies.splice(index, 1, candidacy)
       const message = {
         status: 200,
@@ -121,6 +128,8 @@ export class CandidacyRepositoryService {
         message: '',
       } as BackendMessage
       return message
+    } catch {
+      throw new IzyNotUpdateException("candidacy")
     }
   }
 
@@ -149,4 +158,5 @@ export class CandidacyRepositoryService {
       })
     )
   }
+
 }
