@@ -1,4 +1,5 @@
 export * from './exception/izy-english-exception'
+export * from './exception/izy-exception'
 export * from './exception/izy-forbidden-exception'
 export * from './exception/izy-incorrect-data-exception'
 export * from './exception/izy-not-create-exception'

@@ -16,21 +16,18 @@
     "baseUrl": ".",
     "paths": {
       "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
-      "@izylearn//backend//izy-exception": [
+      "@izylearn/backend/izy-exception": [
         "libs/backend/izy-exception/src/index.ts"
       ],
       "@izylearn/api/accounts": ["libs/comptes/backend/src/index.ts"],
       "@izylearn/api/formation": [
         "libs/formations/backend/training-module/src/index.ts"
       ],
-      "@izylearn/apps/libs/candidacy/backend//candidacy": [
-        "libs/apps/libs/candidacy/backend/candidacy/src/index.ts"
-      ],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
       "@izylearn/backend/api-auth": ["libs/backend/api-auth/src/index.ts"],
       "@izylearn/backend/shared": ["libs/backend/shared/src/index.ts"],
       "@izylearn/backendAuth": ["libs/backend-auth/src/index.ts"],
-      "@izylearn/candidacy/backend//candidacy": [
+      "@izylearn/candidacy/backend/candidacy": [
         "libs/candidacy/backend/candidacy/src/index.ts"
       ],
       "@izylearn/candidacy/webapp/candidacy": [
@@ -39,7 +36,7 @@
       "@izylearn/formations/webapp/training-module": [
         "libs/formations/webapp/training-module/src/index.ts"
       ],
-      "@izylearn/mail/backend//mail": ["libs/mail/backend/mail/src/index.ts"],
+      "@izylearn/mail/backend/mail": ["libs/mail/backend/mail/src/index.ts"],
       "@izylearn/relecture/backend/reviewing": [
         "libs/relecture/backend/reviewing/src/index.ts"
       ],

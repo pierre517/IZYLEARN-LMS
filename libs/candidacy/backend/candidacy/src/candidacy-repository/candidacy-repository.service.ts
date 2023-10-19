@@ -1,4 +1,3 @@
-import { IzyNotCreateException, IzyNotDeleteException, IzyNotFoundException, IzyNotUpdateException } from '@izylearn//backend//izy-exception'
 import {
   Account,
   Candidacies,
@@ -38,7 +37,7 @@ export class CandidacyRepositoryService {
         payload: candidacy,
       }
     } catch (error) {
-      throw new IzyNotCreateException("candidacy")
+      throw new Error()
     }
   }
 
@@ -53,7 +52,7 @@ export class CandidacyRepositoryService {
       const token = respons.data
       return token
     } catch (error) {
-      throw new IzyNotCreateException("token for confirmation mail")
+      throw new Error()
     }
   }
 
@@ -87,7 +86,7 @@ export class CandidacyRepositoryService {
       account = respons.data
       return account
     } catch (error) {
-      throw new IzyNotCreateException("account")
+      throw new Error()
     }
   }
 
@@ -96,7 +95,7 @@ export class CandidacyRepositoryService {
       (candidat) => candidat.uuidAccount === uuid
     )
     if (index === -1) {
-      throw new IzyNotFoundException("candidature")
+      throw new Error()
     }
     try {
       this._candidacies.splice(index, 1)
@@ -108,7 +107,7 @@ export class CandidacyRepositoryService {
       } as BackendMessage
       return message
     } catch {
-      throw new IzyNotDeleteException("candidacy")
+      throw new Error()
     }
   }
 
@@ -117,7 +116,7 @@ export class CandidacyRepositoryService {
       (candidat) => candidat.uuidAccount === candidacy.uuidAccount
     )
     if (index === -1) {
-      throw new IzyNotUpdateException('candidacy')
+      throw new Error()
     }
     try {
       this._candidacies.splice(index, 1, candidacy)
@@ -129,7 +128,7 @@ export class CandidacyRepositoryService {
       } as BackendMessage
       return message
     } catch {
-      throw new IzyNotUpdateException("candidacy")
+      throw new Error()
     }
   }
 

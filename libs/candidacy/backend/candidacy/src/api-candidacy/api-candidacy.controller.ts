@@ -1,4 +1,3 @@
-import { IzyIncorrectDataException } from '@izylearn//backend//izy-exception'
 import { Candidacy } from '@izylearn/shared/models'
 import { Body, Controller, Delete, Logger, Post, Query, Req, Res } from '@nestjs/common'
 import { Request, Response } from 'express'
@@ -17,8 +16,6 @@ export class ApiCandidacyController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-    if (candidacy.email ==="" || candidacy.lastname ==="" )
-      { throw new IzyIncorrectDataException("candidacy") }
     const account = await this.candidacyService.createAccount(candidacy)
     candidacy.uuidAccount = account.uuid
     this.candidacyService.create(candidacy)
@@ -34,8 +31,6 @@ export class ApiCandidacyController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-    if (uuid ==="")
-      { throw new IzyIncorrectDataException("uuid candidacy") }
     const message = this.candidacyService.remove(uuid)
     res.status(message.status).json(message)
   }
@@ -46,8 +41,6 @@ export class ApiCandidacyController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-    if (candidacy.email || candidacy.lastname ==="")
-      { throw new IzyIncorrectDataException("candidacy") }
     const message = this.candidacyService.update(candidacy)
     res.status(message.status).json(message)
   }
