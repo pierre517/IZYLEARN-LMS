@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
 
-import { AxiosExceptionFilterFilter, HttpExceptionFilterFilter } from '@izylearn/backend/izy-exception'
+import {
+  AxiosExceptionFilter,
+  IzyExceptionsFilter,
+} from '@izylearn/backend/izy-exception'
 import { CandidacyBackendCandidacyModule } from '@izylearn/candidacy/backend/candidacy'
 
 import { APP_FILTER } from '@nestjs/core'
@@ -14,11 +17,11 @@ import { AppService } from './app.service'
     AppService,
     {
       provide: APP_FILTER,
-      useClass: AxiosExceptionFilterFilter
+      useClass: AxiosExceptionFilter,
     },
     {
       provide: APP_FILTER,
-      useClass: HttpExceptionFilterFilter
+      useClass: IzyExceptionsFilter,
     },
   ],
 })
