@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
-import { RegisterValidationService } from '@izylearn/candidacy/webapp/candidacy'
+import { RegisterValidationService } from '@izylearn/webapp/candidacy'
 
 @Component({
   selector: 'izylearn-register-validation-page',

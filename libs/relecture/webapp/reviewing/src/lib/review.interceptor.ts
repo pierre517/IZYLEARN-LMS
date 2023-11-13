@@ -30,7 +30,6 @@ export class ReviewInterceptor implements HttpInterceptor {
           },
         }),
       })
-      console.log(newRequest)
       return next.handle(newRequest)
     }
 

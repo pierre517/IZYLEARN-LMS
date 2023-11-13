@@ -64,15 +64,11 @@ export class IzyRepositoryService {
     })
     http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
       next: (result: Profiles) => {
-        console.log(result)
-
         this._profiles$.next(result)
       },
     })
     http.get<Features>(this.API_ACCOUNTS + '/features').subscribe({
       next: (result: Features) => {
-        console.log(result)
-
         this._features$.next(result)
       },
     })

@@ -53,7 +53,6 @@ export class AppController {
     @Res() res: Response
   ) {
     const isActive = await this.client.checkIsActive(user)
-    console.log('isActive :',isActive)
     if (!isActive) {
       res.status(HttpStatus.FORBIDDEN).json({
         redirect: '/login',
@@ -116,8 +115,6 @@ export class AppController {
 
   @Post('user')
   setUser(@Body() user: AbstractUser, @Res() res: Response) {
-    console.log(user)
-
     if (this.appService.persistUser(user))
       res.status(HttpStatus.CREATED).json(true)
     else res.status(HttpStatus.BAD_REQUEST).json(false)
@@ -283,11 +280,6 @@ export class AppController {
     @Req() req: Request,
     @Res() res: Response
   ) {
-    console.log(
-      'create-password - req.headers.authorization : ',
-      req.headers.authorization
-    )
-    console.log(account)
 
     if (
       req.headers.authorization &&

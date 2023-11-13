@@ -4,8 +4,8 @@ import {
   AxiosExceptionFilter,
   IzyExceptionsFilter,
 } from '@izylearn/backend/izy-exception'
-import { CandidacyBackendCandidacyModule } from '@izylearn/candidacy/backend/candidacy'
 
+import { CandidacyBackendCandidacyModule } from '@izylearn/backend/candidacy'
 import { APP_FILTER } from '@nestjs/core'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'

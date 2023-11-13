@@ -14,8 +14,6 @@ export class TokenizerInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    console.log('interceptor')
-
     const jwt = localStorage.getItem('jwt')
     if (jwt) {
       const headers = new HttpHeaders({

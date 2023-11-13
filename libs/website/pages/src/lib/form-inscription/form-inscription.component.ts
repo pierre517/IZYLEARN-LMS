@@ -17,7 +17,6 @@ export class FormInscriptionComponent{
   _responseAPI$ = this.inscriptionService.responseAPI$.subscribe({
     next:(message)=>{
       this.message = message
-      console.log(this.message)
     }
   }
   )

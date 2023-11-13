@@ -3,7 +3,7 @@ import { HttpService } from '@nestjs/axios'
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'
 import { Request } from 'express'
-import { catchError, map, Observable, of } from 'rxjs'
+import { Observable, catchError, map, of } from 'rxjs'
 
 @Injectable()
 export class AuthorizationGuard implements CanActivate {
@@ -41,7 +41,6 @@ export class AuthorizationGuard implements CanActivate {
       origin.includes(ApiAuthConfigService.webURL)
     )
       return true
-
     return false
   }
 }

@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  datasPath: '/root/izylearn/datas/',
+  datasPath: '/home/tunui/stage/project/datas/'
 }

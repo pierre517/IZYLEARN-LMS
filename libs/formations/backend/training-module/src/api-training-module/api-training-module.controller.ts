@@ -1,8 +1,6 @@
-import {
-  AuthorizationGuard
-} from '@izylearn/backend/api-auth'
 import { TrainingModule } from '@izylearn/shared/models'
 
+import { AuthorizationGuard } from '@izylearn/backend/api-auth'
 import {
   Body,
   Controller,

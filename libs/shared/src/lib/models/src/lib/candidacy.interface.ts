@@ -1,4 +1,3 @@
-import { v4 as uuid } from 'uuid'
 
 
 export interface Candidacy {
@@ -17,7 +16,7 @@ export declare type Candidacies = Candidacy[]
 
 export function createNewCandidacy(): Candidacy{
   return {
-    uuid: uuid(),
+    uuid:'',
     lastname:'',
     firstname:'',
     email:'',

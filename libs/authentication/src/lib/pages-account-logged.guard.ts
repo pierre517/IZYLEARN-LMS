@@ -24,12 +24,8 @@ export class PagesAccountLoggedGuard implements CanActivate {
     | boolean
     | UrlTree {
     if (localStorage.getItem('logged_user') && localStorage.getItem('jwt')) {
-      console.log('ok')
-
       return true
     } else {
-      console.log('nok')
-
       this.router.navigateByUrl('/login')
       return false
     }

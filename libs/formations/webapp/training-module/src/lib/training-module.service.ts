@@ -9,10 +9,10 @@ import {
 } from '@izylearn/shared/models'
 import {
   BehaviorSubject,
+  Observable,
   catchError,
   lastValueFrom,
   map,
-  Observable,
   of,
 } from 'rxjs'
 
@@ -34,7 +34,6 @@ export class TrainingModuleService {
     this.http.get(this.BASE_URL + '/training-modules').subscribe({
       next: (result: any) => {
         this._modules$.next(result)
-        console.log(result)
       },
     })
   }

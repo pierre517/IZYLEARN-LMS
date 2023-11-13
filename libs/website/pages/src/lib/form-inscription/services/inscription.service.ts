@@ -4,8 +4,8 @@ import { NgForm } from '@angular/forms'
 import { APP_CONFIG } from '@app/config'
 import {
   Candidacy,
-  createNewCandidacy,
   Trainings,
+  createNewCandidacy,
 } from '@izylearn/shared/models'
 import { BehaviorSubject, Observable } from 'rxjs'
 
@@ -80,7 +80,5 @@ export class InscriptionService {
     @Inject(APP_CONFIG) private appConfig: any
   ) {
     this.loadTraining()
-    console.log('this.urlTraining', this.urlTraining)
-    console.log('this.urlCandidacy', this.urlCandidacy)
   }
 }

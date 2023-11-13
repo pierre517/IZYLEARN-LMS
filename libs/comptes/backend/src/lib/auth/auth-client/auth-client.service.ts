@@ -43,14 +43,11 @@ export class AuthClientService {
         )
         .pipe(
           map((res: AxiosResponse) => {
-            console.log('error ajout user', res)
-
             return true
           })
         )
         .pipe(
           catchError((err: AxiosResponse) => {
-            console.log('error ajout user', err)
             return of(false)
           })
         )

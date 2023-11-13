@@ -15,7 +15,6 @@ export class AuthClientAccountsService {
   ) { }
 
   async isInitialAccountExists(): Promise<boolean> {
-    console.log(environment)
 
     return lastValueFrom<boolean>(
       this.httpClient
@@ -26,7 +25,6 @@ export class AuthClientAccountsService {
         })
         .pipe(
           map((res: AxiosResponse) => {
-            console.log('ok', res.status)
 
             if (res.status === 200) return true
             else return false
@@ -34,8 +32,6 @@ export class AuthClientAccountsService {
         )
         .pipe(
           catchError((err: AxiosResponse) => {
-            console.log('nok')
-
             return of(false)
           })
         )

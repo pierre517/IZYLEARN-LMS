@@ -19,13 +19,11 @@ export class NotifToastInterceptor implements HttpInterceptor {
     request: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    console.log(this.router.snapshot.url)
     if( this.router.snapshot.url.includes( new UrlSegment('register-candidacy',{}) ) ){
       return next.handle(request)
     }
     return next.handle(request).pipe(
       catchError((err) => {
-        console.log(err)
 
         this.toastr.danger('une erreur est survenue')
         return of(err)

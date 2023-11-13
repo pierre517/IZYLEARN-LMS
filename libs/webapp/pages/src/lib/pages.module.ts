@@ -6,8 +6,8 @@ import {
   AuthenticationModule,
   PagesAccountLoggedGuard,
 } from '@izylearn/authentication'
-import { CandidacyWebappCandidacyModule } from '@izylearn/candidacy/webapp/candidacy'
 import { ComptesWebappModule } from '@izylearn/webapp/accounts'
+import { CandidacyWebappCandidacyModule } from '@izylearn/webapp/candidacy'
 import {
   ApplicationComponent,
   WebappTemplateModule,

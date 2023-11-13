@@ -219,7 +219,6 @@ export class AppService {
     let flag = false
     const listeUser = this.loadUser()
     const user = listeUser.find((u) => u.uuid === account.uuid)
-    console.log("user : ",user)
     user.password = account.password
     if(this.updatePersistUser(user)){
       flag=true

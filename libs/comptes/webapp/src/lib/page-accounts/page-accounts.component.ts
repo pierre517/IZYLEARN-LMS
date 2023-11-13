@@ -65,7 +65,6 @@ export class PageAccountsComponent {
   }
 
   accountDetail(event: Event, account: Account) {
-    console.log(account, this.profiles)
 
     if (
       !(
@@ -74,13 +73,10 @@ export class PageAccountsComponent {
         ) || (event.target as HTMLInputElement).tagName === 'svg'
       )
     ) {
-      console.log('ok')
-
       this.selectedAccount =
         account.uuid === this.selectedAccount.uuid
           ? createClearAccount()
           : account
-      console.log(this.selectedAccount)
     }
 
     this.affectedProfiles = this.profiles.filter((profile) =>
