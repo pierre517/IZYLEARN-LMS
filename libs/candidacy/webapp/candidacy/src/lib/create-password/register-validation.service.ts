@@ -2,7 +2,11 @@ import { HttpClient, HttpResponse } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
-import { Account, createClearAccount } from '@izylearn/shared/models'
+import {
+  AbstractUser,
+  Account,
+  createClearAccount,
+} from '@izylearn/shared/models'
 import { BackendMessage } from '@izylearn/webapp/notifications'
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs'
 @Injectable({
@@ -46,10 +50,19 @@ export class RegisterValidationService {
       })
   }
 
-  savePassword(account: Account) {
+  /**
+   * envoyer le mot de passe à l'API auth
+   * @param account
+   */
+  savePassword(account: Account, password: string) {
+    const user = {
+      accountUuid: account.uuid,
+      username: account.username,
+      password,
+    } as AbstractUser
     const pass = this.http.post<any>(
       this.apiAuthPath + '/create-password',
-      account,
+      user,
       {
         headers: { Authorization: 'Bearer ' + this.token },
         observe: 'response',
@@ -70,8 +83,6 @@ export class RegisterValidationService {
   }
 
   private checkFirstTime(account: Account) {
-    if (this._account$.value.password !== '') {
-      this.route.navigate(['/login'])
-    }
+    this.route.navigate(['/login'])
   }
 }

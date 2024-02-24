@@ -1,13 +1,6 @@
 import { Component, Input } from '@angular/core'
+import { Account, createClearAccount, Profiles } from '@izylearn/shared/models'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
-import {
-  Account,
-  DefaultProfile,
-  Profile,
-  Profiles,
-  createClearAccount,
-  getProfile,
-} from '@izylearn/shared/models'
 import { NbDialogRef } from '@nebular/theme'
 
 @Component({
@@ -43,19 +36,12 @@ export class AccountFormComponent {
     return (
       this.account.email !== '' &&
       this.account.username !== '' &&
-      this.account.password !== '' &&
       this.account.profiles.length > 0
     )
   }
 
-  getReviewProfile(): Profile {
-    return getProfile(DefaultProfile.REVIEWER)
-  }
-
   addAccount(next: boolean) {
     this.account.creation = new Date()
-    if (this.isReviewer)
-      this.account.profiles.push(getProfile(DefaultProfile.REVIEWER))
     this.s_repo.upsertAccount(this.account)
     this.clear()
     if (!next) this.dialog.close()

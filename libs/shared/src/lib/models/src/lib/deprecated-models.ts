@@ -20,21 +20,6 @@ export function isLoggedUser(value: LoggedUser): value is LoggedUser {
 }
 
 /**
- * ACCOUNTS
- */
-
-export interface Account {
-  uuid: string
-  username: string
-  email: string
-  profiles: Profile[]
-  creation: Date
-  isActive: boolean
-  anonymous?: boolean
-  avatar: Avatar
-}
-
-/**
  * Utilisée dans le front à remplacer par @ApplicationFeature dans les profiles
  */
 

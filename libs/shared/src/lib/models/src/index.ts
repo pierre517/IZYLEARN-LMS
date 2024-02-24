@@ -1,5 +1,6 @@
 export * from './lib/account'
 export * from './lib/candidacy'
+export * from './lib/deprecated-models'
 export * from './lib/profiles'
 export * from './lib/reviewing'
 export * from './lib/trainings'
