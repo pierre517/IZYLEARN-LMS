@@ -8,6 +8,7 @@ export class LoginSelectorController {
 
   @Get()
   getProfiles(@Query('username') username: string, @Res() res: Response) {
-    res.json(this.app.findAccountProfilesByUsername(username))
+    // res.json(this.app.findAccountProfilesByUsername(username))
+    res.json([])
   }
 }

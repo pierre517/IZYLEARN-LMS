@@ -17,9 +17,7 @@ export interface TrainingModule {
 
 export declare type TrainingModules = TrainingModule[]
 
-export function isDraftTrainingModule(
-  value: TrainingModule
-): value is TrainingModule {
+export function isDraftTrainingModule(value: TrainingModule): boolean {
   return (
     value.uuid &&
     value.uuid !== '' &&

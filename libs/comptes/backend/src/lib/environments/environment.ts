@@ -6,6 +6,6 @@ export const environment = {
   authBaseURL: env.apiAuthURL,
   guardAuthBaseUrl: env.guardURL,
   appBaseURL: env.appURL,
-  cors: [env.appURL, env.apiAuthURL, env.apiCandidacyURL],
+  cors: [env.appURL, env.apiAuthURL, env.apiCandidacyURL, env.webURL],
   datasPath: env.datasPath,
 }

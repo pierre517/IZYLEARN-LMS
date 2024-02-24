@@ -1,3 +1,5 @@
+import { PersistenceService } from '@izylearn/backend/shared'
+import { Reviewable } from '@izylearn/shared/models'
 import { HttpModule } from '@nestjs/axios'
 import { Global, Module } from '@nestjs/common'
 import { DataClientService } from '../data-client/data-client.service'
@@ -13,6 +15,10 @@ import { ReviewableRepositoryService } from '../reviewable-repository/reviewable
     ReviewableRepositoryService,
     DataClientService,
     NotificationClientService,
+    {
+      provide: 'REVIEW_REPOSITORY',
+      useValue: new PersistenceService<Reviewable>('reviewables'),
+    },
   ],
   exports: [],
 })

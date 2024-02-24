@@ -1,33 +1,10 @@
-import { AuthorizationGuard } from '@izylearn/backend/api-auth'
-import { Account, Profile } from '@izylearn/shared/models'
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  HttpStatus,
-  Logger,
-  Param,
-  ParseArrayPipe,
-  Post,
-  Put,
-  Query,
-  Req,
-  Res,
-  UseGuards
-} from '@nestjs/common'
-import { Request, Response } from 'express'
-import { AuthClientService } from '../auth/auth-client/auth-client.service'
-import { AppService } from './app.service'
+import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
+import { Controller, Get, Res } from '@nestjs/common'
+import { Response } from 'express'
 
-@Controller()
-@UseGuards(AuthorizationGuard)
+@Controller('infos')
+// @UseGuards(AuthorizationGuard)
 export class AppController {
-  constructor(
-    private readonly appService: AppService,
-    private readonly client: AuthClientService
-  ) {}
-
   @Get()
   getData() {
     return [
@@ -46,106 +23,160 @@ export class AppController {
         method: 'GET',
         url: '/features',
       },
+      {
+        designation: 'configuration',
+        method: 'GET',
+        url: '/configuration',
+      },
     ]
   }
 
-  @Get('accounts')
-  getAccounts(@Req() req: Request, @Res() res: Response) {
-    const accounts = this.appService.findAccount()
-    if (accounts) res.status(HttpStatus.OK).json(accounts)
-    else res.status(HttpStatus.NOT_FOUND).json({})
+  @Get('configuration')
+  getConfig(@Res() res: Response) {
+    res.json(ApiAuthConfigService.json())
   }
 
-  @Get('accounts/:uuid')
-  getAccount(
-    @Param('uuid') uuid: string,
-    @Req() req: Request,
-    @Res() res: Response
-  ) {
-    const account = this.appService.findAccount(uuid)
-    if (account) res.status(HttpStatus.OK).json(account)
-    else res.status(HttpStatus.NOT_FOUND).json({})
-  }
+  // /**
+  //  * @description DONE
+  //  * @param req
+  //  * @param res
+  //  */
+  // @Get('accounts')
+  // getAccounts(@Req() req: Request, @Res() res: Response) {
+  //   this.appService
+  //     .findAccount()
+  //     .then((accounts) => {
+  //       res.status(HttpStatus.OK).json(accounts)
+  //     })
+  //     .catch((e: PersistenceException) => {
+  //       res.status(HttpStatus.OK).json(e.message)
+  //     })
+  // }
 
-  @Post('accounts')
-  createOrUpdateAccount(@Body() account: Account, @Res() res: Response) {
-    const result = this.appService.createOrUpdateAccount(account) as any
-    if (result.error) {
-      res.status(HttpStatus.BAD_REQUEST).json(result)
-    } else {
-      this.client
-        .sendAccount(result)
-        .then(() => {
-          res.status(HttpStatus.CREATED).json(result)
-        })
-        .catch((err) => {
-          Logger.warn(err, 'Account not created')
-        })
-    }
-  }
+  // /**
+  //  * @description DONE
+  //  * @param uuid
+  //  * @param req
+  //  * @param res
+  //  */
+  // @Get('accounts/:uuid')
+  // getAccount(
+  //   @Param('uuid') uuid: string,
+  //   @Req() req: Request,
+  //   @Res() res: Response
+  // ) {
+  //   this.appService
+  //     .findAccount(uuid)
+  //     .then((account) => res.status(HttpStatus.OK).json(account))
+  //     .catch((e: PersistenceException) => {
+  //       res.status(HttpStatus.OK).json(e.message)
+  //     })
+  // }
 
-  @Delete('accounts')
-  deleteAccount(
-    @Query('uuids', new ParseArrayPipe({ items: String, separator: ',' }))
-    uuids: string[],
-    @Res() res: Response
-  ) {
-    const result = this.appService.deleteAccounts(uuids)
+  // /**
+  //  * @description DONE
+  //  * @param account
+  //  * @param res
+  //  */
+  // @Post('accounts')
+  // createOrUpdateAccount(@Body() account: Account, @Res() res: Response) {
+  //   this.appService.createOrUpdateAccount(account).then((account: Account) => {
+  //     res.status(HttpStatus.CREATED).json(account)
+  //   })
+  // }
 
-    this.client
-      .removeAccounts(result.removed)
-      .then((r) => {
-        if (result.notRemoved.length === 0) res.status(HttpStatus.OK).json(true)
-        else res.status(HttpStatus.PARTIAL_CONTENT).json(result.notRemoved)
-      })
-      .catch(() => {
-        res.status(HttpStatus.NOT_FOUND).send()
-      })
-  }
+  // /**
+  //  * @description DONE
+  //  * @param uuids
+  //  * @param res
+  //  */
+  // @Delete('accounts')
+  // deleteAccount(
+  //   @Query('uuids', new ParseArrayPipe({ items: String, separator: ',' }))
+  //   uuids: string[],
+  //   @Res() res: Response
+  // ) {
+  //   const result = this.appService.deleteAccounts(uuids)
 
-  @Put('accounts/:uuid/profiles')
-  setProfiles(
-    @Param('uuid') uuid: string,
-    @Query('uuids', new ParseArrayPipe({ items: String, separator: ',' }))
-    uuids: string[]
-  ) {
-    this.appService.setProfiles(uuid, uuids)
-  }
+  //   this.client
+  //     .removeAccounts(result.removed)
+  //     .then((r) => {
+  //       if (result.notRemoved.length === 0) res.status(HttpStatus.OK).json(true)
+  //       else res.status(HttpStatus.PARTIAL_CONTENT).json(result.notRemoved)
+  //     })
+  //     .catch(() => {
+  //       res.status(HttpStatus.NOT_FOUND).send()
+  //     })
+  // }
 
-  @Get('profiles')
-  getProfiles(@Req() req: Request, @Res() res: Response) {
-    const profiles = this.appService.findProfile()
-    if (profiles) res.status(HttpStatus.OK).json(profiles)
-    else res.status(HttpStatus.NOT_FOUND).json({})
-  }
+  // /**
+  //  * @description DONE
+  //  */
+  // @Put('accounts/:uuid/profiles')
+  // setProfiles(
+  //   @Param('uuid') uuid: string,
+  //   @Query('uuids', new ParseArrayPipe({ items: String, separator: ',' }))
+  //   uuids: string[]
+  // ) {
+  //   this.appService.setProfiles(uuid, uuids)
+  // }
 
-  @Post('profiles')
-  createProfile(@Body() profile: Profile, @Res() res: Response) {
-    const result = this.appService.createProfile(profile)
-    if (result) res.status(HttpStatus.CREATED).json(result)
-    else res.status(HttpStatus.NO_CONTENT).json({})
-  }
+  // /**
+  //  * @description DONE
+  //  * @param req
+  //  * @param res
+  //  */
+  // @Get('profiles')
+  // getProfiles(@Req() req: Request, @Res() res: Response) {
+  //   const profiles = this.appService.findProfile()
+  //   if (profiles) res.status(HttpStatus.OK).json(profiles)
+  //   else res.status(HttpStatus.NOT_FOUND).json({})
+  // }
 
-  @Delete('profiles')
-  deleteProfile(@Query('uuid') uuid: string, @Res() res: Response) {
-    const result = this.appService.deleteProfile(uuid)
-    if (result) res.status(HttpStatus.OK).send()
-    else res.status(HttpStatus.NOT_FOUND).send()
-  }
+  // /**
+  //  * @description DONE
+  //  * @param profile
+  //  * @param res
+  //  */
+  // @Post('profiles')
+  // createProfile(@Body() profile: Profile, @Res() res: Response) {
+  //   const result = this.appService.createProfile(profile)
+  //   if (result) res.status(HttpStatus.CREATED).json(result)
+  //   else res.status(HttpStatus.NO_CONTENT).json({})
+  // }
 
-  @Put('profiles/:uuid/features')
-  setFeatures(
-    @Param('uuid') uuid: string,
-    @Query('uuids', new ParseArrayPipe({ items: String, separator: ',' }))
-    uuids: string[]
-  ) {
-    this.appService.setFeatures(uuid, uuids)
-  }
+  // /**
+  //  * @description DONE
+  //  **/
 
-  @Get('features')
-  getFeatures(@Req() req: Request, @Res() res: Response) {
-    const features = this.appService.findFeature()
-    if (features) res.status(HttpStatus.OK).json(features)
-    else res.status(HttpStatus.NOT_FOUND).json({})
-  }
+  // @Delete('profiles')
+  // deleteProfile(@Query('uuid') uuid: string, @Res() res: Response) {
+  //   const result = this.appService.deleteProfile(uuid)
+  //   if (result) res.status(HttpStatus.OK).send()
+  //   else res.status(HttpStatus.NOT_FOUND).send()
+  // }
+
+  // /**
+  //  * @description DONE
+  //  **/
+
+  // @Put('profiles/:uuid/features')
+  // setFeatures(
+  //   @Param('uuid') uuid: string,
+  //   @Query('uuids', new ParseArrayPipe({ items: String, separator: ',' }))
+  //   uuids: string[]
+  // ) {
+  //   this.appService.setFeatures(uuid, uuids)
+  // }
+
+  // /**
+  //  * @description DONE
+  //  **/
+
+  // @Get('features')
+  // getFeatures(@Req() req: Request, @Res() res: Response) {
+  //   const features = this.appService.findFeature()
+  //   if (features) res.status(HttpStatus.OK).json(features)
+  //   else res.status(HttpStatus.NOT_FOUND).json({})
+  // }
 }

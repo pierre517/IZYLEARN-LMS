@@ -1,9 +1,9 @@
-import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
 import { HttpService } from '@nestjs/axios'
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'
 import { Request } from 'express'
-import { Observable, catchError, map, of } from 'rxjs'
+import { catchError, map, Observable, of } from 'rxjs'
+import { ApiAuthConfigService } from './api-auth-config/api-auth-config.service'
 
 @Injectable()
 export class AuthorizationGuard implements CanActivate {

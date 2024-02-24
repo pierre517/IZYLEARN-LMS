@@ -1,9 +1,9 @@
 import { Component } from '@angular/core'
+import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
 import {
   FormTrainingModuleComponent,
   TrainingModuleService,
-} from '@izylearn/formations/webapp/training-module'
-import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
+} from '@izylearn/webapp/training-module'
 import { NbDialogService, NbMenuService } from '@nebular/theme'
 import { BehaviorSubject, Observable } from 'rxjs'
 

@@ -1,56 +1,32 @@
-import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
-import { AbstractReviewable, Reviewables } from '@izylearn/shared/models'
-import { Injectable, Logger } from '@nestjs/common'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
-import { Observable, of } from 'rxjs'
+import { PersistenceService } from '@izylearn/backend/shared'
+import { AbstractReviewable, Reviewable } from '@izylearn/shared/models'
+import { Inject, Injectable, Logger } from '@nestjs/common'
 import { v4 as uuid } from 'uuid'
 
 @Injectable()
 export class ReviewableRepositoryService {
-  private PATH = ApiAuthConfigService.datasPath
+  constructor(
+    @Inject('REVIEW_REPOSITORY')
+    private readonly reviewPersistence: PersistenceService<Reviewable>
+  ) {}
 
-  private _reviewables: Reviewables = []
-
-  public get reviewables(): Reviewables {
-    return this._reviewables
-  }
-
-  constructor() {
-    if (!existsSync(this.PATH)) {
-      mkdirSync(this.PATH)
-    }
-
-    if (!existsSync(this.PATH + 'reviewables.json')) {
-      writeFileSync(this.PATH + 'reviewables.json', JSON.stringify([]), {
-        encoding: 'utf8',
+  addReviewable(reviewable: AbstractReviewable): Promise<Reviewable<any>> {
+    try {
+      const reviewables = this.reviewPersistence.save({
+        ...reviewable,
+        comments: [],
+        createdAt: new Date(),
+        draft: true,
+        reviewers: [],
+        uuid: uuid(),
+        version: reviewable.reviewable.version,
       })
+      this.reviewPersistence.flush()
+      return reviewables
+    } catch (e) {
+      this.reviewPersistence.rollback()
+      return Promise.reject({})
     }
-
-    this._reviewables = JSON.parse(
-      readFileSync(this.PATH + 'reviewables.json', {
-        encoding: 'utf8',
-      })
-    )
-  }
-
-  addReviewable(reviewable: AbstractReviewable): Observable<Reviewables<any>> {
-    this.reviewables.push({
-      ...reviewable,
-      comments: [],
-      createdAt: new Date(),
-      draft: true,
-      reviewers: [],
-      uuid: uuid(),
-      version: reviewable.reviewable.version,
-    })
-    writeFileSync(
-      this.PATH + 'reviewables.json',
-      JSON.stringify(this.reviewables),
-      {
-        encoding: 'utf8',
-      }
-    )
-    return of(this.reviewables)
   }
 
   validate(uuid, document, valid, comment) {

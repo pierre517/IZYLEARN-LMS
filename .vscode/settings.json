@@ -1,10 +1,7 @@
 {
   "prettier.semi": false,
 "editor.codeActionsOnSave": {
-
-
-
-    "source.organizeImports": true
+  "source.organizeImports": "explicit"
 },
 "typescript.format.semicolons": "remove",
 "javascript.format.semicolons": "ignore",

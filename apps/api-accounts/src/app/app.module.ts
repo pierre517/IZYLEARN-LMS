@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 
-import { ComptesBackendModule } from '@izylearn/api/accounts'
+import { ComptesBackendModule } from '@izylearn/backend/accounts'
 
 @Module({
   imports: [ComptesBackendModule],

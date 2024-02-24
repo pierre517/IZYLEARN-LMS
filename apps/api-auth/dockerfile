@@ -1,0 +1,7 @@
+FROM node:18-alpine
+
+COPY ./dist/apps/api-auth /root/dist/apps/api-auth
+RUN mkdir /root/datas
+RUN mkdir /root/node_modules
+WORKDIR /root/dist/apps/api-auth
+CMD node main.js

@@ -1,4 +1,4 @@
-import { Account } from './models'
+import { Account } from './deprecated-models'
 
 export interface AbstractReviewable<T = any> {
   reviewable?: T

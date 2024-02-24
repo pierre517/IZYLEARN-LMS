@@ -22,10 +22,6 @@
           "inspect": false,
           "fileReplacements": [
             {
-              "replace": "apps/api-accounts/src/environments/environment.ts",
-              "with": "apps/api-accounts/src/environments/environment.prod.ts"
-            },
-            {
               "replace": "libs/comptes/backend/src/lib/environments/environment.ts",
               "with": "libs/comptes/backend/src/lib/environments/environment.prod.ts"
             }

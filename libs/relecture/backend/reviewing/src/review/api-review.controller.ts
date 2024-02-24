@@ -39,7 +39,7 @@ export class ApiReviewController {
     if (typeof response !== 'boolean') {
       data.reviewable = response.payload
       data.createdAt = response.payload.createdAt
-      this.repo.addReviewable(data).subscribe((result) => {
+      this.repo.addReviewable(data).then((result) => {
         const message: BackendMessage = result
           ? {
               status: 200,

@@ -17,10 +17,14 @@
     "paths": {
       "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
       "@izylearn/api/accounts": ["libs/comptes/backend/src/index.ts"],
-      "@izylearn/api/formation": [
-        "libs/formations/backend/training-module/src/index.ts"
-      ],
       "@izylearn/authentication": ["libs/authentication/src/index.ts"],
+      "@izylearn/authentication/backend": [
+        "libs/authentication/backend/src/index.ts"
+      ],
+      "@izylearn/authentication/webapp": [
+        "libs/authentication/webapp/src/index.ts"
+      ],
+      "@izylearn/backend/accounts": ["libs/comptes/backend/src/index.ts"],
       "@izylearn/backend/api-auth": ["libs/backend/api-auth/src/index.ts"],
       "@izylearn/backend/candidacy": [
         "libs/candidacy/backend/candidacy/src/index.ts"
@@ -29,6 +33,9 @@
         "libs/backend/izy-exception/src/index.ts"
       ],
       "@izylearn/backend/shared": ["libs/backend/shared/src/index.ts"],
+      "@izylearn/backend/training-module": [
+        "libs/formations/backend/training-module/src/index.ts"
+      ],
       "@izylearn/backendAuth": ["libs/backend-auth/src/index.ts"],
       "@izylearn/formations/webapp/training-module": [
         "libs/formations/webapp/training-module/src/index.ts"
@@ -52,6 +59,9 @@
       "@izylearn/webapp/pages": ["libs/webapp/pages/src/index.ts"],
       "@izylearn/webapp/repository": ["libs/webapp/repository/src/index.ts"],
       "@izylearn/webapp/template": ["libs/webapp/template/src/index.ts"],
+      "@izylearn/webapp/training-module": [
+        "libs/formations/webapp/training-module/src/index.ts"
+      ],
       "@izylearn/webapp/user-interface": [
         "libs/webapp/user-interface/src/index.ts"
       ],
