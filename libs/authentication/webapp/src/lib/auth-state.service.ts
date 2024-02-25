@@ -58,8 +58,20 @@ export class AuthStateService {
   }
 
   logout() {
-    localStorage.removeItem('jwt')
-    localStorage.removeItem('logged_user')
-    this.router.navigateByUrl('/login')
+    this.http
+      .post(this.AUTH_SERVICE + '/logout', {
+        uuid: this.getLoggedUser().uuid,
+      })
+      .subscribe({
+        next: (r) => {
+          localStorage.removeItem('jwt')
+          localStorage.removeItem('logged_user')
+
+          this.router.navigateByUrl('/login')
+        },
+        error: (err) => {
+          this.router.navigateByUrl('/')
+        },
+      })
   }
 }

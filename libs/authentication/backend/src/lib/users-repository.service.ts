@@ -7,6 +7,7 @@ import {
 } from '@izylearn/shared/models'
 import { Inject, Injectable } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt/dist/jwt.service'
+import { environment } from './environments/environment'
 
 @Injectable()
 export class UsersRepositoryService {
@@ -99,13 +100,27 @@ export class UsersRepositoryService {
           features: loggedUser.features,
         },
         {
-          secret: 'for jwt authentication',
+          secret: environment.tokens.find((t) => t.name === 'LOGIN').secret,
         }
       )
       return Promise.resolve(jwt)
     } catch (e) {
       this.loggedPersistence.rollback()
       return Promise.reject(`can't connect user`)
+    }
+  }
+
+  async logout(uuid: string): Promise<void> {
+    try {
+      const logged = (
+        await this.loggedPersistence.findBy({ accountUuid: uuid })
+      )[0]
+      await this.loggedPersistence.delete(logged['uuid'])
+      this.loggedPersistence.flush()
+      return Promise.resolve()
+    } catch (error) {
+      this.loggedPersistence.rollback()
+      return Promise.reject()
     }
   }
 }

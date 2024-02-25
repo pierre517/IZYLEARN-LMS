@@ -44,6 +44,21 @@ export class AuthenticationController {
     }
   }
 
+  @Post('logout')
+  async logout(
+    @Body()
+    body: { uuid: string },
+    @Res()
+    res: Response<void>
+  ) {
+    try {
+      await this.usersService.logout(body.uuid)
+      res.status(HttpStatus.OK).send()
+    } catch (e) {
+      res.status(HttpStatus.BAD_REQUEST).send()
+    }
+  }
+
   @Get('check')
   check() {
     return 'ok'
