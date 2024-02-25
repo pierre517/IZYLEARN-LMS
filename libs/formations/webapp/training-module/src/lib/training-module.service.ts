@@ -1,18 +1,18 @@
 import { HttpClient } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
-import { AuthStateService } from '@izylearn/authentication'
 import {
   AbstractReviewable,
   TrainingModule,
   TrainingModules,
 } from '@izylearn/shared/models'
+import { AuthStateService } from '@izylearn/webapp/authentication'
 import {
   BehaviorSubject,
-  Observable,
   catchError,
   lastValueFrom,
   map,
+  Observable,
   of,
 } from 'rxjs'
 

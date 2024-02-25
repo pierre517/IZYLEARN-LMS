@@ -2,11 +2,13 @@ import { CommonModule } from '@angular/common'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { RouterModule, Routes } from '@angular/router'
-import {
-  AuthenticationModule,
-  PagesAccountLoggedGuard,
-} from '@izylearn/authentication'
 import { ComptesWebappModule } from '@izylearn/webapp/accounts'
+import {
+  AuthenticationWebappModule,
+  AvailableGuard,
+  ErrorUnavailableComponent,
+  PagesAccountLoggedGuard,
+} from '@izylearn/webapp/authentication'
 import { CandidacyWebappCandidacyModule } from '@izylearn/webapp/candidacy'
 import {
   ApplicationComponent,
@@ -50,7 +52,7 @@ const PAGES_ROUTES: Routes = [
     path: '',
     component: ApplicationComponent,
 
-    canActivate: [PagesAccountLoggedGuard],
+    canActivate: [AvailableGuard, PagesAccountLoggedGuard],
     children: [
       { path: '', component: DashboardComponent },
       { path: 'accounts', component: AccountsComponent },
@@ -64,14 +66,16 @@ const PAGES_ROUTES: Routes = [
   },
   {
     path: 'login',
+    canActivate: [AvailableGuard],
     component: ConnectionComponent,
   },
   {
-    path: 'create-admin',
-    component: CreateAccountComponent,
+    path: 'unavailable',
+    component: ErrorUnavailableComponent,
   },
   {
     path: 'register-candidacy',
+    canActivate: [],
     component: RegisterValidationPageComponent,
   },
 ]
@@ -97,12 +101,12 @@ const PAGES_ROUTES: Routes = [
     NbTreeGridModule,
     FormsModule,
     WebappWidgetsModule,
-    AuthenticationModule,
     WebappUserInterfaceModule,
     NbAccordionModule,
     NbPopoverModule,
     CandidacyWebappCandidacyModule,
     ComptesWebappModule,
+    AuthenticationWebappModule,
   ],
   declarations: [
     DashboardComponent,

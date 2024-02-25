@@ -5,6 +5,7 @@ export interface Profile {
   designation: string
   features: Feature[]
   color: string
+  favorite?: boolean
 }
 export declare type Profiles = Profile[]
 
@@ -96,6 +97,12 @@ export function isProfile(value: Profile | Profiles): value is Profile {
     if (k === ('designation' || 'features' || 'color')) flag = true
   })
   return flag
+}
+
+export function isFavoriteProfile(value: Profile): value is Profile {
+  return Object.keys(value).find((k) => k === 'favorite')
+    ? true
+    : false && value.favorite
 }
 
 export function isProfiles(value: Profile | Profiles): value is Profiles {

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
-import { AuthStateService } from '@izylearn/authentication'
 import { AllFeatures } from '@izylearn/shared/models'
+import { AuthStateService } from '@izylearn/webapp/authentication'
 import { FormTrainingModuleComponent } from '@izylearn/webapp/training-module'
 import { NbDialogService, NbMenuItem, NbMenuService } from '@nebular/theme'
 

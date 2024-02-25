@@ -40,7 +40,7 @@ export class AuthenticationBackendModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(LoginMiddleware)
-      .exclude('signin')
+      .exclude('login', 'check')
       .forRoutes(AuthenticationController)
     consumer
       .apply(PasswordMiddleware)

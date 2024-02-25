@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core'
 import { BrowserModule } from '@angular/platform-browser'
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
-import { TokenizerInterceptor } from '@izylearn/authentication'
+import { TokenizerInterceptor } from '@izylearn/webapp/authentication'
 import { NbEvaIconsModule } from '@nebular/eva-icons'
 import {
   NbDialogModule,
@@ -20,7 +20,6 @@ import { AppComponent } from './app.component'
 
 import { APP_CONFIG } from '@app/config'
 import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing'
-import { NotifToastInterceptor } from '@izylearn/webapp/notifications'
 
 @NgModule({
   declarations: [AppComponent],
@@ -45,11 +44,11 @@ import { NotifToastInterceptor } from '@izylearn/webapp/notifications'
       useClass: TokenizerInterceptor,
       multi: true,
     },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: NotifToastInterceptor,
-      multi: true,
-    },
+    // {
+    //   provide: HTTP_INTERCEPTORS,
+    //   useClass: NotifToastInterceptor,
+    //   multi: true,
+    // },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ReviewInterceptor,

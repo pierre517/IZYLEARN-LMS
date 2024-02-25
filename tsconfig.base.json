@@ -17,15 +17,11 @@
     "paths": {
       "@app/config": ["libs/shared/src/lib/app-config/index.ts"],
       "@izylearn/api/accounts": ["libs/comptes/backend/src/index.ts"],
-      "@izylearn/authentication": ["libs/authentication/src/index.ts"],
-      "@izylearn/authentication/backend": [
-        "libs/authentication/backend/src/index.ts"
-      ],
-      "@izylearn/authentication/webapp": [
-        "libs/authentication/webapp/src/index.ts"
-      ],
       "@izylearn/backend/accounts": ["libs/comptes/backend/src/index.ts"],
       "@izylearn/backend/api-auth": ["libs/backend/api-auth/src/index.ts"],
+      "@izylearn/backend/authentication": [
+        "libs/authentication/backend/src/index.ts"
+      ],
       "@izylearn/backend/candidacy": [
         "libs/candidacy/backend/candidacy/src/index.ts"
       ],
@@ -50,6 +46,9 @@
       "@izylearn/shared": ["libs/shared/src/index.ts"],
       "@izylearn/shared/models": ["libs/shared/src/lib/models/src/index.ts"],
       "@izylearn/webapp/accounts": ["libs/comptes/webapp/src/index.ts"],
+      "@izylearn/webapp/authentication": [
+        "libs/authentication/webapp/src/index.ts"
+      ],
       "@izylearn/webapp/candidacy": [
         "libs/candidacy/webapp/candidacy/src/index.ts"
       ],

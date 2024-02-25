@@ -1,11 +1,11 @@
 import { Component } from '@angular/core'
-import { AuthService } from '@izylearn/authentication'
 import {
   Account,
   Accounts,
   createClearAccount,
   Profiles,
 } from '@izylearn/shared/models'
+import { AuthService } from '@izylearn/webapp/authentication'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
 import { NbMenuItem, NbPosition } from '@nebular/theme'
 import { map } from 'rxjs'
@@ -65,7 +65,6 @@ export class PageAccountsComponent {
   }
 
   accountDetail(event: Event, account: Account) {
-
     if (
       !(
         (event.target as HTMLInputElement).classList.contains(

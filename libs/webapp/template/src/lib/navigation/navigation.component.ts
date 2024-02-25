@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core'
 import { Router } from '@angular/router'
-import { AuthStateService } from '@izylearn/authentication'
 import {
   DefaultProfile,
-  LoggedUser,
   getAvatar,
   getProfile,
+  LoggedUser,
 } from '@izylearn/shared/models'
+import { AuthStateService } from '@izylearn/webapp/authentication'
 import { NbMenuItem, NbMenuService } from '@nebular/theme'
 
 @Component({

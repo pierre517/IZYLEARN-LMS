@@ -37,14 +37,14 @@
     "serve": {
       "executor": "@nrwl/js:node",
       "options": {
-        "buildTarget": "auth:build"
+        "buildTarget": "api-auth:build"
       },
       "configurations": {
         "production": {
-          "buildTarget": "auth:build:production"
+          "buildTarget": "api-auth:build:production"
         },
         "development": {
-          "buildTarget": "auth:build:development",
+          "buildTarget": "api-auth:build:development",
           "port": 9009
         }
       }

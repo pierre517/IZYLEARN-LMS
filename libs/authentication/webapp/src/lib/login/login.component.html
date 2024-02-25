@@ -1,7 +1,9 @@
 <div class="container-fluid">
   <div class="row justify-content-center">
     <nb-card class="col-4 mt-5">
-      <nb-card-header> Veuillez vous connecter... </nb-card-header>
+      <nb-card-header>
+        {{ message$ | async }}
+      </nb-card-header>
       <nb-card-body>
         <input
           type="text"
@@ -9,7 +11,6 @@
           fullWidth
           placeholder="username"
           [(ngModel)]="username"
-          (focusout)="checkProfiles()"
           ngClass="mt-2 mb-2"
         />
         <input
@@ -20,19 +21,6 @@
           [(ngModel)]="password"
           ngClass="mt-2 mb-2"
         />
-        <nb-select
-          #selectProfiles
-          fullWidth
-          ngClass="mt-2 mb-2"
-          [(ngModel)]="profile"
-          (click)="checkProfiles()"
-          [placeholder]="searchProfile"
-          [selected]="profile"
-        >
-          <nb-option *ngFor="let profile of profiles" [value]="profile">{{
-            profile.designation
-          }}</nb-option>
-        </nb-select>
       </nb-card-body>
       <nb-card-footer>
         <button
@@ -41,7 +29,7 @@
           (click)="connect(username, password)"
           [disabled]="formControl()"
         >
-          login
+          signin
         </button>
       </nb-card-footer>
     </nb-card>

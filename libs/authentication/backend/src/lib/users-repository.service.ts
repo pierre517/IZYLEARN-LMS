@@ -7,7 +7,6 @@ import {
 } from '@izylearn/shared/models'
 import { Inject, Injectable } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt/dist/jwt.service'
-import { environment } from './environments/environment'
 
 @Injectable()
 export class UsersRepositoryService {
@@ -63,10 +62,10 @@ export class UsersRepositoryService {
     }
   }
 
-  async signin(credentials: { username: string; password: string }): Promise<{
-    uuid: string
-    jwt: string
-  }> {
+  async signin(credentials: {
+    username: string
+    password: string
+  }): Promise<string> {
     if (
       !credentials.password ||
       !credentials.username ||
@@ -76,22 +75,13 @@ export class UsersRepositoryService {
       return Promise.reject()
     const user = (await this.userPersistence.findBy(credentials))[0]
     if (user && isAbstractUser(user)) {
-      const jwt = this.jwt.sign(user.accountUuid, {
-        secret: environment.tokens.find((t) => t.name === 'LOGIN').secret,
-      })
-      return Promise.resolve({
-        uuid: user.accountUuid,
-        jwt,
-      })
+      return Promise.resolve(user.accountUuid)
     } else {
-      return Promise.reject()
+      return Promise.reject('Incorrect credentials')
     }
   }
 
-  async login(user: UserProfile): Promise<{
-    jwt: string
-    userProfile: UserProfile
-  }> {
+  async login(user: UserProfile): Promise<string> {
     const loggedUser = {
       accountUuid: user.uuid,
       password: '',
@@ -112,13 +102,10 @@ export class UsersRepositoryService {
           secret: 'for jwt authentication',
         }
       )
-      return Promise.resolve({
-        userProfile: user,
-        jwt,
-      })
+      return Promise.resolve(jwt)
     } catch (e) {
       this.loggedPersistence.rollback()
-      return Promise.reject()
+      return Promise.reject(`can't connect user`)
     }
   }
 }

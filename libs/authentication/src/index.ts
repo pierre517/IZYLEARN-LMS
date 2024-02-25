@@ -1,5 +1,0 @@
-export * from './lib/auth-state.service'
-export * from './lib/auth.service'
-export * from './lib/authentication.module'
-export * from './lib/pages-account-logged.guard'
-export * from './lib/tokenizer.interceptor'

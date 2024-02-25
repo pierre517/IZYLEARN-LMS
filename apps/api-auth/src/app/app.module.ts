@@ -2,7 +2,7 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common'
 
 import { JwtModule } from '@nestjs/jwt/dist/jwt.module'
 
-import { AuthenticationBackendModule } from '@izylearn/authentication/backend'
+import { AuthenticationBackendModule } from '@izylearn/backend/authentication'
 import { HttpModule } from '@nestjs/axios'
 
 @Module({

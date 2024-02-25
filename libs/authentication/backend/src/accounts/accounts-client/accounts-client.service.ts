@@ -3,7 +3,7 @@ import { PersistenceService } from '@izylearn/backend/shared'
 import {
   AbstractUser,
   Account,
-  Profiles,
+  isFavoriteProfile,
   UserProfile,
 } from '@izylearn/shared/models'
 import { HttpService } from '@nestjs/axios'
@@ -19,47 +19,25 @@ export class AccountsClientService {
     @Inject('USER_REPOSITORY')
     private readonly userPersistence: PersistenceService<AbstractUser>
   ) {}
-  getProfiles(uuid: string): Promise<Profiles> {
-    return lastValueFrom(
-      this.http
-        .get(ApiAuthConfigService.accountURL + `/accounts/${uuid}/profiles`)
-        .pipe(
-          catchError((err) => {
-            return Promise.reject()
-          })
-        )
-    )
-      .then((r: AxiosResponse<Profiles>) => {
-        return Promise.resolve(r.data)
-      })
-      .catch((r) => {
-        return Promise.reject()
-      })
-  }
 
-  getUserProfile(credentials: {
-    accountUuid: string
-    profileUuid: string
-  }): Promise<UserProfile> {
+  getUserProfile(accountUuid: string): Promise<UserProfile> {
     return lastValueFrom(
       this.http.get(
-        ApiAuthConfigService.accountURL + `/accounts/${credentials.accountUuid}`
+        ApiAuthConfigService.accountURL + `/accounts/${accountUuid}`
       )
     )
       .then((response: AxiosResponse<Account>) => {
         const user = {
           avatar: response.data.avatar,
           email: response.data.email,
-          profile: response.data.profiles.find(
-            (p) => p.uuid === credentials.profileUuid
-          ),
+          profile: response.data.profiles.find((p) => isFavoriteProfile(p)),
           username: response.data.username,
-          uuid: credentials.accountUuid,
+          uuid: accountUuid,
         } as UserProfile
 
         return Promise.resolve(user)
       })
-      .catch(() => Promise.reject())
+      .catch(() => Promise.reject(`can't retreive user profile`))
   }
 
   /**
