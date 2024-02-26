@@ -5,12 +5,14 @@ import { FormsModule } from '@angular/forms'
 import {
   NbButtonModule,
   NbCardModule,
+  NbDialogModule,
   NbInputModule,
   NbListModule,
   NbSelectModule,
+  NbSpinnerModule,
 } from '@nebular/theme'
-import { LoginComponent } from './login/login.component'
 import { ErrorUnavailableComponent } from './error-unavailable/error-unavailable.component'
+import { LoginComponent } from './login/login.component'
 
 @NgModule({
   imports: [
@@ -20,6 +22,11 @@ import { ErrorUnavailableComponent } from './error-unavailable/error-unavailable
     NbInputModule,
     NbListModule,
     NbSelectModule,
+    NbSpinnerModule,
+    NbDialogModule.forChild({
+      autoFocus: true,
+      hasBackdrop: true,
+    }),
     FormsModule,
     HttpClientModule,
   ],

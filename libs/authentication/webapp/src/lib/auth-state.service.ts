@@ -3,6 +3,8 @@ import { Inject, Injectable } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import { getAvatar, LoggedUser } from '@izylearn/shared/models'
+import { LoadingComponent } from '@izylearn/webapp/user-interface'
+import { NbDialogService } from '@nebular/theme'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 @Injectable({
@@ -20,7 +22,8 @@ export class AuthStateService {
   constructor(
     @Inject(APP_CONFIG) private appConfig: any,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private dialog: NbDialogService
   ) {}
 
   getLoggedUser(): LoggedUser {
@@ -42,6 +45,7 @@ export class AuthStateService {
   }
 
   login(username: string, password: string) {
+    this.dialog.open(LoadingComponent)
     this.http
       .post(this.AUTH_SERVICE + '/login', { username, password })
       .subscribe({
@@ -58,6 +62,7 @@ export class AuthStateService {
   }
 
   logout() {
+    this.dialog.open(LoadingComponent)
     this.http
       .post(this.AUTH_SERVICE + '/logout', {
         uuid: this.getLoggedUser().uuid,
