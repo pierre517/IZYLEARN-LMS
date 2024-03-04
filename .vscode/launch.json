@@ -5,21 +5,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run api account",
-      "runtimeExecutable": "yarn",
-      "runtimeArgs": [
-        "nx",
-        "run",
-        "api-accounts:serve",
-        "--watch",
-        "--configuration=development"
-      ],
-      "request": "launch",
-      "skipFiles": ["<node_internals>/**"],
-      "type": "node"
-    },
-    {
-      "name": "Run api auth",
+      "name": "Run backend",
       "runtimeExecutable": "yarn",
       "runtimeArgs": [
         "nx",
@@ -33,18 +19,6 @@
       "skipFiles": ["<node_internals>/**"],
       "type": "node",
       "console": "integratedTerminal"
-    },
-    {
-      "type": "node",
-      "request": "launch",
-      "name": "Launch Program",
-      "program": "${workspaceFolder}/src/main.ts",
-      "preLaunchTask": "tsc: watch - tsconfig.build.json",
-      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
-      "skipFiles": [
-        "${workspaceFolder}/node_modules/**/*.js",
-        "<node_internals>/**/*.js"
-      ]
     }
   ]
 }

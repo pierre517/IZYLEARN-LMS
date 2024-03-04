@@ -44,6 +44,15 @@ export class AuthStateService {
         }
   }
 
+  getProfiles(): Map<string, string> {
+    const profiles = JSON.parse(localStorage.getItem('profiles') || '')
+    const map = new Map<string, string>()
+    Object.entries(profiles).forEach((v) => {
+      map.set(v[0], v[1] as string)
+    })
+    return map
+  }
+
   login(username: string, password: string) {
     this.dialog.open(LoadingComponent)
     this.http
@@ -51,8 +60,41 @@ export class AuthStateService {
       .subscribe({
         next: (r: any) => {
           localStorage.setItem('jwt', r.jwt)
-          localStorage.setItem('logged_user', JSON.stringify(r.userProfile))
+          localStorage.setItem('logged_user', JSON.stringify(r.user))
+          localStorage.setItem('profiles', JSON.stringify(r.profiles))
           this.router.navigateByUrl('/')
+        },
+        error: (err) => {
+          this._errorMessage.next(err.error)
+          this.router.navigateByUrl('/login')
+        },
+      })
+  }
+
+  logAs(profile: string) {
+    this.dialog.open(LoadingComponent)
+    this.http
+      .post(this.AUTH_SERVICE + '/logAs', {
+        user: this.getLoggedUser().uuid,
+        profile,
+      })
+      .subscribe({
+        next: (r: any) => {
+          try {
+            localStorage.setItem('jwt', r.jwt)
+            localStorage.setItem('logged_user', JSON.stringify(r.user))
+            localStorage.setItem('profiles', JSON.stringify(r.profiles))
+          } catch (e) {
+            this.router
+              .navigateByUrl('/unavailable')
+              .then(() => this.router.navigate(['/']))
+            return
+          }
+
+          this.router
+            .navigateByUrl('/unavailable')
+            .then(() => this.router.navigate(['/']))
+          return
         },
         error: (err) => {
           this._errorMessage.next(err.error)

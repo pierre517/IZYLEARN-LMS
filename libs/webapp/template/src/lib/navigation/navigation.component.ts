@@ -31,6 +31,7 @@ export class NavigationComponent implements OnInit {
       title: 'profil',
       icon: 'person-outline',
       data: 'profile',
+      url: '/login',
     },
     {
       title: 'paramètres',
@@ -43,22 +44,32 @@ export class NavigationComponent implements OnInit {
       data: 'logout',
     },
   ]
-  menuAnonymous: NbMenuItem[] = [
-    { title: 'se connecter', icon: 'log-in-outline', link: 'login' },
-  ]
+
+  profiles: NbMenuItem[] = []
 
   constructor(
     private s_auth: AuthStateService,
-    private s_menuitem: NbMenuService,
+    s_menuitem: NbMenuService,
     private router: Router
   ) {
     this.user = s_auth.getLoggedUser()
+    s_auth.getProfiles().forEach((title, data) => {
+      if (this.user.profile.uuid != data)
+        this.profiles.push({
+          title,
+          data,
+        })
+    })
+
     s_menuitem.onItemClick().subscribe((menuitem) => {
-      if (menuitem.item.data === 'logout') s_auth.logout()
-      if (menuitem.item.data === 'profile')
-        router.navigateByUrl('/user-profile')
-      if (menuitem.item.data === 'settings')
-        router.navigateByUrl('/user-settings')
+      switch (menuitem.tag) {
+        case 'switchProfiles':
+          this.switchProfiles(menuitem.item)
+          break
+        case 'userProfile':
+          this.userProfile(menuitem.item)
+          break
+      }
     })
   }
   ngOnInit(): void {
@@ -82,5 +93,15 @@ export class NavigationComponent implements OnInit {
       this.title += this.izy.substring(this.i, this.i + 1)
       this.i++
     }
+  }
+
+  switchProfiles(item: NbMenuItem) {
+    this.s_auth.logAs(item.data)
+  }
+
+  userProfile(item: NbMenuItem) {
+    if (item.data === 'logout') this.s_auth.logout()
+    if (item.data === 'profile') this.router.navigateByUrl('/user-profile')
+    if (item.data === 'settings') this.router.navigateByUrl('/user-settings')
   }
 }

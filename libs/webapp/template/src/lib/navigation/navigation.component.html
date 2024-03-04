@@ -31,12 +31,28 @@
       </nb-actions>
     </div>
 
+    <div class="col">
+      <nb-actions class="justify-content-end" style="margin-right: 1.15em">
+        <nb-action
+          [nbContextMenu]="profiles"
+          nbContextMenuTag="switchProfiles"
+          icon="people-outline"
+          title="Changer de compte"
+          badgeDot
+          badgeText=""
+          badgeStatus="info"
+          badgePosition="bottom right"
+        ></nb-action>
+      </nb-actions>
+    </div>
+
     <nb-user
       [name]="user.username"
       [picture]="user.avatar.binarie"
       [title]="user.profile.designation"
       [showTitle]="true"
       [nbContextMenu]="menu"
+      nbContextMenuTag="userProfile"
     >
     </nb-user>
   </div>

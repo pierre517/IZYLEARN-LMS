@@ -26,7 +26,8 @@ export class AuthenticationController {
     @Res()
     res: Response<{
       jwt: string
-      userProfile: UserProfile
+      user: UserProfile
+      profiles: Map<string, string>
     }>
   ) {
     try {
@@ -34,10 +35,10 @@ export class AuthenticationController {
 
       const userProfile = await this.accountsClient.getUserProfile(userUuid)
 
-      const jwt = await this.usersService.login(userProfile)
+      const jwt = await this.usersService.login(userProfile.user)
       res.status(HttpStatus.OK).json({
         jwt,
-        userProfile,
+        ...userProfile,
       })
     } catch (e: any) {
       res.status(HttpStatus.NOT_ACCEPTABLE).json(e)
@@ -59,6 +60,32 @@ export class AuthenticationController {
     }
   }
 
+  @Post('logAs')
+  async logAs(
+    @Body()
+    datas: {
+      user: string
+      profile: string
+    },
+    @Res()
+    res: Response<{
+      jwt: string
+      user: UserProfile
+      profiles: Map<string, string>
+    }>
+  ) {
+    const userProfile = await this.accountsClient.getUserProfile(
+      datas.user,
+      datas.profile
+    )
+    this.usersService.logout(datas.user)
+    const jwt = await this.usersService.login(userProfile.user)
+    res.status(HttpStatus.ACCEPTED).json({
+      jwt,
+      user: userProfile.user,
+      profiles: userProfile.profiles,
+    })
+  }
   @Get('check')
   check() {
     return 'ok'

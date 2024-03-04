@@ -20,7 +20,10 @@ export class AccountsClientService {
     private readonly userPersistence: PersistenceService<AbstractUser>
   ) {}
 
-  getUserProfile(accountUuid: string): Promise<UserProfile> {
+  getUserProfile(
+    accountUuid: string,
+    profileUuid?: string
+  ): Promise<{ user: UserProfile; profiles: Map<string, string> }> {
     return lastValueFrom(
       this.http.get(
         ApiAuthConfigService.accountURL + `/accounts/${accountUuid}`
@@ -30,12 +33,21 @@ export class AccountsClientService {
         const user = {
           avatar: response.data.avatar,
           email: response.data.email,
-          profile: response.data.profiles.find((p) => isFavoriteProfile(p)),
+          profile: response.data.profiles.find((p) =>
+            profileUuid ? p.uuid === profileUuid : isFavoriteProfile(p)
+          ),
           username: response.data.username,
           uuid: accountUuid,
         } as UserProfile
 
-        return Promise.resolve(user)
+        const profiles = response.data.profiles.reduce(
+          (previous, current) => (
+            (previous[current.uuid] = current.designation), previous
+          ),
+          {}
+        ) as Map<string, string>
+
+        return Promise.resolve({ user, profiles })
       })
       .catch(() => Promise.reject(`can't retreive user profile`))
   }
