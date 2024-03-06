@@ -15,7 +15,7 @@ export class SidebarControlsComponent {
       title: 'administration',
       icon: 'settings-2-outline',
       expanded: true,
-      hidden: false,
+      hidden: !this.s_auth.asFeature('MANAGE_APPLICATION'),
       children: [
         {
           title: 'configuration izylearn',
@@ -27,14 +27,14 @@ export class SidebarControlsComponent {
           title: 'profils',
           icon: 'cube-outline',
           link: '/profiles',
-          hidden: false,
+          hidden: !this.s_auth.asFeature('MANAGE_PROFILES'),
         },
       ],
     },
     {
       title: 'comptes',
       icon: 'people-outline',
-      hidden: false,
+      hidden: !this.s_auth.asFeature('MANAGE_ACCOUNTS'),
       children: [
         {
           title: 'comptes',
@@ -51,7 +51,7 @@ export class SidebarControlsComponent {
     {
       title: 'formations',
       icon: 'bookmark-outline',
-      hidden: false,
+      hidden: !this.s_auth.asFeature('MANAGE_PATHS'),
       children: [
         {
           title: 'formations',
@@ -78,11 +78,11 @@ export class SidebarControlsComponent {
       ],
     },
     {
-      title: 'formateurs',
+      title: 'formateurs (WIP)',
       icon: 'person-outline',
     },
     {
-      title: 'documents',
+      title: 'documents (WIP)',
       icon: 'file-text-outline',
     },
   ]

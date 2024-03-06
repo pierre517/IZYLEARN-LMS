@@ -31,7 +31,7 @@ export class NavigationComponent implements OnInit {
       title: 'profil',
       icon: 'person-outline',
       data: 'profile',
-      url: '/login',
+      url: '/',
     },
     {
       title: 'paramètres',

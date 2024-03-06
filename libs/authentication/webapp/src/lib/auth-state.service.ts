@@ -2,7 +2,12 @@ import { HttpClient } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
-import { getAvatar, LoggedUser } from '@izylearn/shared/models'
+import {
+  ApplicationFeature,
+  Features,
+  getAvatar,
+  LoggedUser,
+} from '@izylearn/shared/models'
 import { LoadingComponent } from '@izylearn/webapp/user-interface'
 import { NbDialogService } from '@nebular/theme'
 import { BehaviorSubject, Observable } from 'rxjs'
@@ -51,6 +56,16 @@ export class AuthStateService {
       map.set(v[0], v[1] as string)
     })
     return map
+  }
+
+  getFeatures(): Features {
+    return this.getLoggedUser().profile.features
+  }
+
+  asFeature(feature: ApplicationFeature): boolean {
+    return this.getLoggedUser().profile.features.find((f) => f.tag === feature)
+      ? true
+      : false
   }
 
   login(username: string, password: string) {
@@ -113,11 +128,16 @@ export class AuthStateService {
         next: (r) => {
           localStorage.removeItem('jwt')
           localStorage.removeItem('logged_user')
+          localStorage.removeItem('profiles')
 
           this.router.navigateByUrl('/login')
+          return
         },
         error: (err) => {
-          this.router.navigateByUrl('/')
+          this.router
+            .navigateByUrl('/unavailable')
+            .then(() => this.router.navigate(['/']))
+          return
         },
       })
   }
