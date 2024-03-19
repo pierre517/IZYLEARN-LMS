@@ -11,7 +11,7 @@
         "nx",
         "run-many",
         "--target=serve",
-        "--projects=api-accounts,api-auth",
+        "--projects=izylearn,api-accounts,api-auth",
         "--watch",
         "--configuration=development"
       ],
