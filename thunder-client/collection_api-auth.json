@@ -1,0 +1,67 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "api-auth",
+    "dateExported": "2024-03-19T05:58:10.102Z",
+    "version": "1.1",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "96b4746d-14bb-484e-9924-1ed049e9eb86",
+            "colId": "fafe75d9-5fc2-43d0-9411-2653daa7332c",
+            "containerId": "",
+            "name": "signin",
+            "url": "http://localhost:8888/login",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2024-02-12T08:50:05.901Z",
+            "modified": "2024-02-25T10:37:12.091Z",
+            "headers": [
+                {
+                    "name": "Origin",
+                    "value": "http://google.fr"
+                },
+                {
+                    "name": "Access-Control-Allow-Methods",
+                    "value": "GET"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"username\" : \"lolo\",\n  \"password\" : \"popo\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "1cb1bc69-6cd3-4669-9748-1cdeb65c785c",
+            "colId": "fafe75d9-5fc2-43d0-9411-2653daa7332c",
+            "containerId": "",
+            "name": "get Profiles",
+            "url": "http://localhost:8888/profiles?uuid=70529415-34a6-4ecb-9b1f-6576f777a8eb",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2024-02-12T09:16:46.290Z",
+            "modified": "2024-02-12T13:11:32.919Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "",
+                    "isDisabled": true
+                }
+            ],
+            "params": [
+                {
+                    "name": "uuid",
+                    "value": "70529415-34a6-4ecb-9b1f-6576f777a8eb",
+                    "isPath": false
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "eyJhbGciOiJIUzI1NiJ9.NzA1Mjk0MTUtMzRhNi00ZWNiLTliMWYtNjU3NmY3NzdhOGVi.49wxbLnivyYmYbjmyfRdBy0iQo_-xMVfpZhHFa9Yses"
+            },
+            "tests": []
+        }
+    ]
+}

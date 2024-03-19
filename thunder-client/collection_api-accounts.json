@@ -1,0 +1,261 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "api-accounts",
+    "dateExported": "2024-03-19T05:58:48.809Z",
+    "version": "1.1",
+    "folders": [
+        {
+            "_id": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "comptes",
+            "containerId": "",
+            "created": "2024-02-08T14:34:12.218Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "228a8310-45c0-4bd3-bea3-ca15d4f5c49b",
+            "name": "profiles",
+            "containerId": "",
+            "created": "2024-02-08T14:34:37.609Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "6c4f1e73-f0ef-4e11-b401-e336ceed935b",
+            "name": "features",
+            "containerId": "",
+            "created": "2024-02-08T15:26:37.434Z",
+            "sortNum": 30000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "4f7a0df4-39aa-4c00-9396-0acd1c31a273",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "get accounts",
+            "url": "http://localhost:7000/accounts/",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2024-02-08T13:22:49.163Z",
+            "modified": "2024-02-08T14:17:53.513Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "0be6a800-3b33-4cf8-a987-a26b4246ab11",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "get profiles",
+            "url": "http://localhost:7000/accounts/09947395-beb7-4eff-8aea-260a4d5f0ac3/profiles/",
+            "method": "GET",
+            "sortNum": 15000,
+            "created": "2024-02-08T14:34:46.675Z",
+            "modified": "2024-02-12T10:50:40.358Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "2933b46b-9e27-4118-b635-90e90b4df322",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "get account",
+            "url": "http://localhost:7000/accounts/b10a0257-85cb-4d98-8ef4-070feab94fec",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2024-02-08T13:42:57.077Z",
+            "modified": "2024-02-08T14:38:01.657Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "049dfff4-e6b6-4d92-a75f-074ebc326328",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "create account",
+            "url": "http://localhost:7000/accounts/",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2024-02-08T13:46:27.113Z",
+            "modified": "2024-02-25T10:28:18.198Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"uuid\":\"\",\n  \"creation\": \"\",\n  \"email\": \"lolo@toto.fr\",\n  \"isActive\": false,\n  \"profiles\": [\n    {\n      \"designation\": \"administrateur\",\n      \"features\": [\n        {\n          \"uuid\": \"257077ae-bc62-4abe-b3de-41488e8708fc\",\n          \"tag\": \"MANAGE_APPLICATION\",\n          \"designation\": \"administration de l'application\",\n          \"description\": \"permet de configurer l'application IZYLEARN. C'est la fonctionnalité du super administrateur (celui créé au moment de la première configuration de l'application)\"\n        },\n        {\n          \"uuid\": \"2467d21e-da68-4a2c-8f5d-68215efe5939\",\n          \"tag\": \"MANAGE_ACCOUNTS\",\n          \"designation\": \"administrer les comptes utilisateurs\",\n          \"description\": \"Permet de creer des nouveaux comptes et de leurs affecter des rôles. Attention seul le super admin peut ajouter des comptes administrateurs\"\n        },\n        {\n          \"uuid\": \"7180341c-72a4-4aca-bf46-3d2517c96e60\",\n          \"tag\": \"MANAGE_PROFILES\",\n          \"designation\": \"administrer les profils\",\n          \"description\": \"permet la création des profils , leurs suppression (sauf les profils administrateur et relecteurs) et l'affectation des fonctionnalités a ceux-ci (sauf la fonctionnalité d'administration)\"\n        },\n        {\n          \"uuid\": \"87a028db-1cbe-457e-bdb9-f2afcfb33c0d\",\n          \"tag\": \"MANAGE_PATHS\",\n          \"designation\": \"administrer les parcours de formation\",\n          \"description\": \"L'administration des parcours de formation donne la possibilité de créer les parcours, affecter des apprenants et des formateurs, de les déclencher...\"\n        }\n      ],\n      \"uuid\": \"83076904-3eca-4489-84b3-4f44b3c63b34\",\n      \"color\": \"red\",\n      \"favorite\": true\n    }\n  ],\n  \"username\": \"lolo\",\n  \"anonymous\": false,\n  \"avatar\": {\n    \"values\": [\n      9628,\n      9624,\n      9628,\n      9629,\n      9622,\n      9622,\n      9625,\n      9626,\n      9629\n    ],\n    \"binarie\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABZCAYAAACKRfKwAAAAAXNSR0IArs4c6QAAA5BJREFUeF7tnEFIFFEYx79vdtzdYW0zI9KI6FBBXYS8pZfYQ1giyApB1EG2rkWXiIiCrh2iriVSQidFWSgI9BLabQNB6NBlL6Ud1HLbTWeneRENwdjM2zezYzvU3/O37xv/7/fN+8/75g0TURvhjxhC/KIAQjjVACEghPvGCCJABIjwNAsoDb/SGDg/cCjTnimQRmmZzzK3zInis+LS3/Ji+UL+AmvcI8snhCivvFsZX1hY2Ax6XX8QMXRpqCeVTo0R0S7ZYJZlXZ0en34VNGHY+JHLIw+Y+WyD379d/rh8Zf7F/NegeSCEX2mACEcZCAEh3I/hIAJEgAjP/YjBi4MnDMO4T0QZ2VpcN+t3Zp7OvJbF9PX1pbP7s7ulfiRp2Wvv1z6XSqW6LC5fyN/VNO20LMYW9lK5XL5Rmi3VmvYRQQeQxQ+PDp/Rdf1RgzErW5tbheJEcTHK3EHH2tFnDQjhTAeEgBDuygQRIAJEeK5WKA2UhhuMKJ1lUIMUNH5HDVXQi2llPITw26pr5ay0MjeIABFu/kCEHxGqnS6VelbpPP1cYruOd40y82HZmMIWi1NjU89V8oaJCd3gUUzWsPPUf66/vftA92MiOikVQoiXk08mryvmDRwGIfxKQ3U7X1FyEOEIBSEghLtmQASI+FeIUO10EVMHCTIarB6LlW+Vm1zjql9cIp0wDMO4RRodk41l2/ab2nrtoSzGtMz6XHFunYiE4qr2Oyy0xVZ8lecDMx8UQsguTKnTpZiv4T3JTyAI0ezTp+IMgQhHaAgBIdx3IxABIkCE5wr975dGbjiXTXJS6izribqmmZpIJBK+hspSfIdKJV9LnGVQCxv3+NDOMu7/WNDrgxDNWuygisc9HkSACDejoYlQOWNFNpnEZBDT92ZLQ6XTpdql8zqPFlqICB/DlTQSCp0u1Z6M13k0CNHsPQJEOApCCAjhvqeBCBDxnxHR29vb1nm0s0M3dU22wGf2Zq4x8SmpCRC0Skz7iMj2jRPEpFEnCUrKxhIkZqur1XuymFQ2dUTX9dvMLN8n8TiPFvqNmagOyau+OkRElUYH94kouk5XM+5MySJuC4IQjiAQAkK4awNEgAgQ4bmooDTiXhqqznLj08aXMJ858sCCc0O5PUk9Kf2upp7R26yqJf2iADpdYZzctt+E3qqLIHeshoAQze5Zxmo6I7gYEAEiIup0RUBjrIZAaTjT8QPjCz5TXqyMqAAAAABJRU5ErkJggg==\",\n    \"color\": \"#b8bb\"\n  }\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "f646a3db-c202-4487-b443-9ba3315dff41",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "update account",
+            "url": "http://localhost:7000/accounts/",
+            "method": "PATCH",
+            "sortNum": 40000,
+            "created": "2024-02-08T14:16:48.790Z",
+            "modified": "2024-02-08T14:18:18.730Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "  {\n    \"uuid\": \"324f2845-8646-4139-89b4-70f69e17b03b\",\n    \"creation\": \"2024-02-08T14:12:56.634Z\",\n    \"email\": \"tututoto\",\n    \"isActive\": false,\n    \"password\": \"tata\",\n    \"profiles\": [\n      {\n        \"designation\": \"administrateur\",\n        \"features\": [\n          {\n            \"uuid\": \"257077ae-bc62-4abe-b3de-41488e8708fc\",\n            \"tag\": \"MANAGE_APPLICATION\",\n            \"designation\": \"administration de l'application\",\n            \"description\": \"permet de configurer l'application IZYLEARN. C'est la fonctionnalité du super administrateur (celui créé au moment de la première configuration de l'application)\"\n          },\n          {\n            \"uuid\": \"2467d21e-da68-4a2c-8f5d-68215efe5939\",\n            \"tag\": \"MANAGE_ACCOUNTS\",\n            \"designation\": \"administrer les comptes utilisateurs\",\n            \"description\": \"Permet de creer des nouveaux comptes et de leurs affecter des rôles. Attention seul le super admin peut ajouter des comptes administrateurs\"\n          },\n          {\n            \"uuid\": \"7180341c-72a4-4aca-bf46-3d2517c96e60\",\n            \"tag\": \"MANAGE_PROFILES\",\n            \"designation\": \"administrer les profils\",\n            \"description\": \"permet la création des profils , leurs suppression (sauf les profils administrateur et relecteurs) et l'affectation des fonctionnalités a ceux-ci (sauf la fonctionnalité d'administration)\"\n          },\n          {\n            \"uuid\": \"87a028db-1cbe-457e-bdb9-f2afcfb33c0d\",\n            \"tag\": \"MANAGE_PATHS\",\n            \"designation\": \"administrer les parcours de formation\",\n            \"description\": \"L'administration des parcours de formation donne la possibilité de créer les parcours, affecter des apprenants et des formateurs, de les déclencher...\"\n          }\n        ],\n        \"uuid\": \"83076904-3eca-4489-84b3-4f44b3c63b34\",\n        \"color\": \"red\"\n      }\n    ],\n    \"username\": \"helloAll\",\n    \"anonymous\": false,\n    \"avatar\": {\n      \"values\": [\n        9628,\n        9624,\n        9628,\n        9629,\n        9622,\n        9622,\n        9625,\n        9626,\n        9629\n      ],\n      \"binarie\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABZCAYAAACKRfKwAAAAAXNSR0IArs4c6QAAA5BJREFUeF7tnEFIFFEYx79vdtzdYW0zI9KI6FBBXYS8pZfYQ1giyApB1EG2rkWXiIiCrh2iriVSQidFWSgI9BLabQNB6NBlL6Ud1HLbTWeneRENwdjM2zezYzvU3/O37xv/7/fN+8/75g0TURvhjxhC/KIAQjjVACEghPvGCCJABIjwNAsoDb/SGDg/cCjTnimQRmmZzzK3zInis+LS3/Ji+UL+AmvcI8snhCivvFsZX1hY2Ax6XX8QMXRpqCeVTo0R0S7ZYJZlXZ0en34VNGHY+JHLIw+Y+WyD379d/rh8Zf7F/NegeSCEX2mACEcZCAEh3I/hIAJEgAjP/YjBi4MnDMO4T0QZ2VpcN+t3Zp7OvJbF9PX1pbP7s7ulfiRp2Wvv1z6XSqW6LC5fyN/VNO20LMYW9lK5XL5Rmi3VmvYRQQeQxQ+PDp/Rdf1RgzErW5tbheJEcTHK3EHH2tFnDQjhTAeEgBDuygQRIAJEeK5WKA2UhhuMKJ1lUIMUNH5HDVXQi2llPITw26pr5ay0MjeIABFu/kCEHxGqnS6VelbpPP1cYruOd40y82HZmMIWi1NjU89V8oaJCd3gUUzWsPPUf66/vftA92MiOikVQoiXk08mryvmDRwGIfxKQ3U7X1FyEOEIBSEghLtmQASI+FeIUO10EVMHCTIarB6LlW+Vm1zjql9cIp0wDMO4RRodk41l2/ab2nrtoSzGtMz6XHFunYiE4qr2Oyy0xVZ8lecDMx8UQsguTKnTpZiv4T3JTyAI0ezTp+IMgQhHaAgBIdx3IxABIkCE5wr975dGbjiXTXJS6izribqmmZpIJBK+hspSfIdKJV9LnGVQCxv3+NDOMu7/WNDrgxDNWuygisc9HkSACDejoYlQOWNFNpnEZBDT92ZLQ6XTpdql8zqPFlqICB/DlTQSCp0u1Z6M13k0CNHsPQJEOApCCAjhvqeBCBDxnxHR29vb1nm0s0M3dU22wGf2Zq4x8SmpCRC0Skz7iMj2jRPEpFEnCUrKxhIkZqur1XuymFQ2dUTX9dvMLN8n8TiPFvqNmagOyau+OkRElUYH94kouk5XM+5MySJuC4IQjiAQAkK4awNEgAgQ4bmooDTiXhqqznLj08aXMJ858sCCc0O5PUk9Kf2upp7R26yqJf2iADpdYZzctt+E3qqLIHeshoAQze5Zxmo6I7gYEAEiIup0RUBjrIZAaTjT8QPjCz5TXqyMqAAAAABJRU5ErkJggg==\",\n      \"color\": \"#b8bb\"\n    }\n  }",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "baee3644-8b72-410a-81dd-46c9220707c4",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "delete account",
+            "url": "http://localhost:7000/accounts/?uuids=690b6837-bc64-4a13-bd06-72343eedf997",
+            "method": "DELETE",
+            "sortNum": 50000,
+            "created": "2024-02-08T14:18:57.408Z",
+            "modified": "2024-02-25T10:34:36.971Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "uuids",
+                    "value": "690b6837-bc64-4a13-bd06-72343eedf997",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "53c5856b-1412-4c9a-9d91-f485d50b2dcd",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "8bde3aa9-fc49-470f-8a0f-ba56b102e0b5",
+            "name": "set Profiles",
+            "url": "http://localhost:7000/accounts/ad952777-3468-4e2a-9e0c-93cd9fba6759/profiles?uuids=81e12753-4491-431f-8286-7955815edea6,83076904-3eca-4489-84b3-4f44b3c63b34",
+            "method": "PUT",
+            "sortNum": 70000,
+            "created": "2024-02-08T14:37:10.499Z",
+            "modified": "2024-02-25T21:30:39.883Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "uuids",
+                    "value": "81e12753-4491-431f-8286-7955815edea6,83076904-3eca-4489-84b3-4f44b3c63b34",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "09efe881-bc16-4823-bfaf-8dd0435ffbb7",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "228a8310-45c0-4bd3-bea3-ca15d4f5c49b",
+            "name": "create profile",
+            "url": "http://localhost:7000/profiles/",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2024-02-08T14:56:07.276Z",
+            "modified": "2024-02-08T14:56:57.902Z",
+            "headers": [],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "  {\n    \"designation\": \"ikul\",\n    \"features\": [\n    ],\n    \"uuid\": \"\",\n    \"color\": \"pink\"\n  }",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "a4ccfc3d-6662-4f65-916b-39d8acf294ff",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "228a8310-45c0-4bd3-bea3-ca15d4f5c49b",
+            "name": "delete profile",
+            "url": "http://localhost:7000/profiles/?uuid=8c80f87b-b4ef-4c20-8ad7-555eda2df4c4",
+            "method": "DELETE",
+            "sortNum": 90000,
+            "created": "2024-02-08T14:58:41.302Z",
+            "modified": "2024-02-08T14:59:06.377Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "uuid",
+                    "value": "8c80f87b-b4ef-4c20-8ad7-555eda2df4c4",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "1025ea66-5474-45d9-88b3-8b2811daa60e",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "6c4f1e73-f0ef-4e11-b401-e336ceed935b",
+            "name": "get features",
+            "url": "http://localhost:7000/features/",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2024-02-08T15:26:47.626Z",
+            "modified": "2024-02-08T15:26:56.346Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "694b6a72-011e-4737-9e37-94eddf811e0e",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "228a8310-45c0-4bd3-bea3-ca15d4f5c49b",
+            "name": "set features",
+            "url": "http://localhost:7000/profiles/d80b4bfa-5332-4a0d-9eae-9bba8a41a69b/features?uuids=257077ae-bc62-4abe-b3de-41488e8708fc",
+            "method": "PUT",
+            "sortNum": 110000,
+            "created": "2024-02-08T15:31:05.770Z",
+            "modified": "2024-02-09T09:04:04.457Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "uuids",
+                    "value": "257077ae-bc62-4abe-b3de-41488e8708fc",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "9b338e9f-e566-46e4-8858-d634193d187a",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "",
+            "name": "informations",
+            "url": "http://localhost:7000/infos/configuration",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2024-02-11T10:08:26.163Z",
+            "modified": "2024-02-11T11:34:47.831Z",
+            "headers": [
+                {
+                    "name": "Origin",
+                    "value": "http://google.fr"
+                },
+                {
+                    "name": "Access-Control-Allow-Methods",
+                    "value": "GET"
+                }
+            ],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "8a49f0f8-e9c2-48c6-a232-9e8c9f64958a",
+            "colId": "80f5ce84-cb29-4bde-87bc-337a27d8f2eb",
+            "containerId": "228a8310-45c0-4bd3-bea3-ca15d4f5c49b",
+            "name": "get profiles",
+            "url": "http://localhost:7000/profiles/",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2024-02-25T21:29:16.761Z",
+            "modified": "2024-02-25T21:29:30.486Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        }
+    ]
+}
