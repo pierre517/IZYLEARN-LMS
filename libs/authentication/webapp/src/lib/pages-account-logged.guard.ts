@@ -1,18 +1,12 @@
 import { Injectable } from '@angular/core'
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  Router,
-  RouterStateSnapshot,
-  UrlTree,
-} from '@angular/router'
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router'
 import { Observable } from 'rxjs'
 import { AuthStateService } from './auth-state.service'
 
 @Injectable({
   providedIn: 'root',
 })
-export class PagesAccountLoggedGuard implements CanActivate {
+export class PagesAccountLoggedGuard  {
   constructor(private s_auth: AuthStateService, private router: Router) {}
 
   canActivate(

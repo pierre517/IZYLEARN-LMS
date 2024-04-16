@@ -6,18 +6,14 @@
   "targets": {
     "build": {
       "executor": "@nrwl/webpack:webpack",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "options": {
         "target": "node",
         "compiler": "tsc",
         "outputPath": "dist/apps/mail",
         "main": "apps/mail/src/main.ts",
         "tsConfig": "apps/mail/tsconfig.app.json",
-        "assets": [
-          "apps/mail/src/assets"
-        ]
+        "assets": ["apps/mail/src/assets"]
       },
       "configurations": {
         "production": {
@@ -49,21 +45,15 @@
       }
     },
     "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": [
-        "{options.outputFile}"
-      ],
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": [
-          "apps/mail/**/*.ts"
-        ]
+        "lintFilePatterns": ["apps/mail/**/*.ts"]
       }
     },
     "test": {
-      "executor": "@nrwl/jest:jest",
-      "outputs": [
-        "coverage/apps/mail"
-      ],
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/mail"],
       "options": {
         "jestConfig": "apps/mail/jest.config.ts",
         "passWithNoTests": true

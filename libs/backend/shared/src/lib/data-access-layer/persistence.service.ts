@@ -47,7 +47,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
       })
     )
   }
-  save(entity: T): Promise<T> {
+  save(entity: T & object): Promise<T> {
     if (
       'uuid' in entity &&
       entity['uuid'] !== undefined &&
@@ -61,7 +61,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
     this.buffer.push({ entity, delete: false })
     return Promise.resolve(entity)
   }
-  saveAll(entities: T[]): Promise<T[]> {
+  saveAll(entities: (T & object)[]): Promise<T[]> {
     entities.forEach((entity) => {
       this.save(entity)
     })
@@ -69,7 +69,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
     return Promise.resolve(entities)
   }
 
-  update(entity: T): Promise<T> {
+  update(entity: T & object): Promise<T> {
     const finded = this._datas.find(
       (data: any) => data.uuid === (entity as any).uuid
     )
@@ -79,7 +79,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
 
     return Promise.resolve(entity)
   }
-  updateAll(entities: T[]): Promise<T[]> {
+  updateAll(entities: (T & object)[]): Promise<T[]> {
     entities.forEach((entity) => {
       this.update(entity)
     })
@@ -163,7 +163,7 @@ export class PersistenceService<T = Persistable> implements Repository<T> {
 
   public flush() {
     this.buffer.forEach((element) => {
-      const entity = element.entity
+      const entity = element.entity as T & object
       if ('uuid' in entity && entity['uuid'] !== undefined) {
         const index = this._datas.findIndex(
           (data: any) => data.uuid === entity['uuid']

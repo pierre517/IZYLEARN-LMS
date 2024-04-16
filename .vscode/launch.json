@@ -5,13 +5,30 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run backend",
+      "name": "Debug all",
       "runtimeExecutable": "yarn",
       "runtimeArgs": [
         "nx",
         "run-many",
         "--target=serve",
-        "--projects=izylearn,api-accounts,api-auth",
+        "--projects=izylearn,api-accounts,api-auth,api-training",
+        "--parallel=4",
+        "--watch",
+        "--configuration=development"
+      ],
+      "request": "launch",
+      "skipFiles": ["<node_internals>/**"],
+      "type": "node",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run api (choose one as project)",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": [
+        "nx",
+        "run-many",
+        "--target=serve",
+        "--projects=api-training",
         "--watch",
         "--configuration=development"
       ],

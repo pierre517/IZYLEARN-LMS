@@ -1,18 +1,13 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { Inject, Injectable } from '@angular/core'
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  Router,
-  RouterStateSnapshot,
-} from '@angular/router'
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import { catchError, map, Observable, of } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
 })
-export class AvailableGuard implements CanActivate {
+export class AvailableGuard  {
   private AUTH_SERVICE = this.appConfig.apiAuthBaseURL
   constructor(
     @Inject(APP_CONFIG) private appConfig: any,

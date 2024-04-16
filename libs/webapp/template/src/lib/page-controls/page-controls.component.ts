@@ -1,4 +1,4 @@
-import { ComponentType } from '@angular/cdk/portal/portal'
+import { ComponentType } from '@angular/cdk/overlay'
 import { Component } from '@angular/core'
 import { ResolveEnd, Router } from '@angular/router'
 import {

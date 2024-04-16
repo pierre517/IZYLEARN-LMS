@@ -5,14 +5,27 @@
     ></izylearn-template-navigation
   ></nb-layout-header>
 
-  <nb-layout-header subheader class="controls"
-    ><izylearn-template-page-controls
-      class="w-100"
-    ></izylearn-template-page-controls
-  ></nb-layout-header>
-
-  <nb-sidebar tag="controls">
-    <izylearn-template-sidebar-controls></izylearn-template-sidebar-controls>
+  <nb-sidebar tag="controls" [state]="menuCollapse">
+    <nb-sidebar-header class="justify-content-end">
+      <button
+        #collapsator
+        nbButton
+        ghost
+        style="margin-left: -1em !important"
+        (click)="menuStateChange()"
+      >
+        <nb-icon
+          [icon]="
+            menuCollapse === 'compacted'
+              ? 'arrowhead-right-outline'
+              : 'arrowhead-left-outline'
+          "
+        ></nb-icon>
+      </button>
+    </nb-sidebar-header>
+    <izylearn-template-sidebar-controls
+      [hidden]="menuCollapse === 'compacted' ? true : false"
+    ></izylearn-template-sidebar-controls>
   </nb-sidebar>
 
   <nb-layout-column>
@@ -20,9 +33,5 @@
       <router-outlet></router-outlet>
     </main>
   </nb-layout-column>
-
-  <nb-layout-footer
-    >dev with <nb-icon icon="heart-outline"></nb-icon> by TDO</nb-layout-footer
-  >
 </nb-layout>
 coucou
