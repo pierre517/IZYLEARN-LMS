@@ -67,7 +67,10 @@
       "@izylearn/webapp/widgets": ["libs/webapp/widgets/src/index.ts"],
       "@izylearn/website/pages": ["libs/website/pages/src/index.ts"],
       "@izylearn/website/sections": ["libs/website/sections/src/index.ts"],
-      "@izyweb": ["libs/website/izyweb/src/index.ts"]
+      "@izyweb": ["libs/website/izyweb/src/index.ts"],
+      "training-courses": [
+        "libs/formations/webapp/training-courses/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]
