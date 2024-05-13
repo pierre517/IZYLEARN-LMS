@@ -4,6 +4,12 @@
   "sourceRoot": "apps/api-accounts/src",
   "projectType": "application",
   "targets": {
+    "run": {
+      "executor": "@nrwl/workspace:run-commands",
+      "options": {
+        "commands": "node ~/izylearn/dist/apps/api-accounts/main.js"
+      }
+    },
     "build": {
       "executor": "@nrwl/webpack:webpack",
       "outputs": ["{options.outputPath}"],

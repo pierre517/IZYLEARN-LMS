@@ -1,3 +1,4 @@
+import { environment } from '@izylearn/backend/shared'
 import {
   CanActivate,
   ExecutionContext,
@@ -6,7 +7,6 @@ import {
 } from '@nestjs/common'
 import { Request } from 'express'
 import { Observable } from 'rxjs'
-import { environment } from '../lib/environments/environment'
 @Injectable()
 export class AuthClientGuard implements CanActivate {
   canActivate(

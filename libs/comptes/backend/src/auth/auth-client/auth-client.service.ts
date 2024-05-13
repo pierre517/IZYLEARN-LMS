@@ -1,9 +1,9 @@
+import { environment } from '@izylearn/backend/shared'
 import { AbstractUser, Account } from '@izylearn/shared/models'
 import { HttpService } from '@nestjs/axios'
 import { Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'
 import { catchError, lastValueFrom, map, of } from 'rxjs'
-import { environment } from '../../lib/environments/environment'
 
 @Injectable()
 export class AuthClientService {
@@ -18,7 +18,7 @@ export class AuthClientService {
       this.httpClient
         .get(environment.authBaseURL + '/user-profile', {
           headers: {
-            origin: environment.baseURL,
+            origin: environment.accountBaseURL,
           },
           params: {
             uuid,
@@ -40,7 +40,7 @@ export class AuthClientService {
           } as AbstractUser,
           {
             headers: {
-              origin: environment.baseURL,
+              origin: environment.accountBaseURL,
             },
           }
         )

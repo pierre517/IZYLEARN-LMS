@@ -1,5 +1,5 @@
 import { ApiAuthConfigService } from '@izylearn/backend/api-auth'
-import { PersistenceService } from '@izylearn/backend/shared'
+import { environment, PersistenceService } from '@izylearn/backend/shared'
 import {
   AbstractUser,
   Account,
@@ -10,7 +10,6 @@ import { HttpService } from '@nestjs/axios'
 import { Inject, Injectable } from '@nestjs/common'
 import { AxiosResponse } from 'axios'
 import { catchError, lastValueFrom, map, of } from 'rxjs'
-import { environment } from '../../lib/environments/environment'
 
 @Injectable()
 export class AccountsClientService {
@@ -62,9 +61,9 @@ export class AccountsClientService {
   async createAdmin(admin: Account): Promise<boolean> {
     return lastValueFrom(
       this.http
-        .post(environment.apiAccountURL + '/auth/admin', admin, {
+        .post(environment.accountBaseURL + '/auth/admin', admin, {
           headers: {
-            origin: environment.baseURL,
+            origin: environment.authBaseURL,
           },
         })
         .pipe(
@@ -96,9 +95,9 @@ export class AccountsClientService {
   async getAccount(user: AbstractUser): Promise<boolean> {
     return lastValueFrom(
       this.http
-        .get<boolean>(environment.apiAccountURL + '/auth/accountExists', {
+        .get<boolean>(environment.accountBaseURL + '/auth/accountExists', {
           headers: {
-            origin: environment.baseURL,
+            origin: environment.authBaseURL,
           },
           params: {
             uuid: user.accountUuid,
@@ -126,9 +125,9 @@ export class AccountsClientService {
   async getFeatures(profileUuid: string): Promise<string[]> {
     return lastValueFrom(
       this.http
-        .get(environment.apiAccountURL + '/auth/features', {
+        .get(environment.accountBaseURL + '/auth/features', {
           headers: {
-            origin: environment.baseURL,
+            origin: environment.authBaseURL,
           },
           params: {
             profileUuid: profileUuid,

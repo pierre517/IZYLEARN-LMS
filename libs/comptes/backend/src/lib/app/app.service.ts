@@ -1,12 +1,9 @@
 import { Accounts, Features, Profiles } from '@izylearn/shared/models'
 import { Injectable } from '@nestjs/common'
 
-import { environment } from '../environments/environment'
-
 @Injectable()
 export class AppService {
   // A supprimer quand IZ-194 est fini
-  private PATH = environment.datasPath
   private accounts: Accounts = []
   private profiles: Profiles = []
   private features: Features = []

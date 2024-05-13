@@ -3,10 +3,10 @@
  * This is only a minimal backend to get started.
  */
 
-import { environment } from '@izylearn/api/accounts'
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 
+import { environment } from '@izylearn/backend/shared'
 import { AppModule } from './app/app.module'
 
 async function bootstrap() {

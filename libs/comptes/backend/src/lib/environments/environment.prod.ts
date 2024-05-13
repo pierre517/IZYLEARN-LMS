@@ -1,3 +1,5 @@
+import { Environment } from '@izylearn/backend/shared'
+
 export const environment = {
   production: true,
   baseURL: 'https://api.izylearn.online/accounts',
@@ -10,4 +12,4 @@ export const environment = {
     'http://172.17.0.1:7002',
   ],
   datasPath: '/root/datas/',
-}
+} as Environment

@@ -5,12 +5,12 @@
   "sourceRoot": "apps/izylearn/src",
   "prefix": "izylearn",
   "targets": {
-    "run-all": {
+    "run-all-dev-dist": {
       "executor": "nx:run-commands",
       "outputs": [],
       "options": {
         "parallel": true,
-        "command": "nx run-many --parallel=10 --output-style=dynamic --target=serve --projects=api-accounts,auth,api-training,izylearn,api-review,api-candidacy,mail --configuration=development"
+        "command": "./run-apps.sh"
       }
     },
     "build": {
