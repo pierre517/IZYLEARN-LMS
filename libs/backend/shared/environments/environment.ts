@@ -1,8 +1,9 @@
 import { config } from 'dotenv'
+import { resolve } from 'path'
 import { env } from 'process'
 
 config({
-  path: '~/izylearn/.env',
+  path: resolve(env.HOME ?? '/root', 'docs/izylearn/.env'),
 })
 export const environment = {
   production: false,
