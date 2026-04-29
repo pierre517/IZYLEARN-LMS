@@ -7,12 +7,18 @@ import {
   LoggedUser,
 } from '@izylearn/shared/models'
 import { AuthStateService } from '@izylearn/webapp/authentication'
-import { NbMenuItem, NbMenuService } from '@nebular/theme'
+import { NbMenuItem, NbMenuService, NbActionsModule, NbContextMenuModule, NbUserModule } from '@nebular/theme'
 
 @Component({
-  selector: 'izylearn-template-navigation',
-  templateUrl: './navigation.component.html',
-  styleUrls: ['./navigation.component.scss'],
+    selector: 'izylearn-template-navigation',
+    templateUrl: './navigation.component.html',
+    styleUrls: ['./navigation.component.scss'],
+    standalone: true,
+    imports: [
+        NbActionsModule,
+        NbContextMenuModule,
+        NbUserModule,
+    ],
 })
 export class NavigationComponent implements OnInit {
   title = ''

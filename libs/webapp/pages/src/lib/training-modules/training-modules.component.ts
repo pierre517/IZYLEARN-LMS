@@ -4,13 +4,26 @@ import {
   FormTrainingModuleComponent,
   TrainingModuleService,
 } from '@izylearn/webapp/training-module'
-import { NbDialogService, NbMenuService } from '@nebular/theme'
+import { NbDialogService, NbMenuService, NbCardModule, NbButtonModule, NbPopoverModule, NbIconModule, NbTooltipModule } from '@nebular/theme'
 import { BehaviorSubject, Observable } from 'rxjs'
+import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe';
+import { NgFor, AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'izylearn-training-modules',
-  templateUrl: './training-modules.component.html',
-  styleUrls: ['./training-modules.component.scss'],
+    selector: 'izylearn-training-modules',
+    templateUrl: './training-modules.component.html',
+    styleUrls: ['./training-modules.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NbButtonModule,
+        NbPopoverModule,
+        NbIconModule,
+        NgFor,
+        NbTooltipModule,
+        AsyncPipe,
+        DateFormatFRPipe,
+    ],
 })
 export class TrainingModulesComponent {
   modules$: Observable<TrainingModules> = this.s_module.modules$

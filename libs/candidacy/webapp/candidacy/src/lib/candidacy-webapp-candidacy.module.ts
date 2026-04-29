@@ -6,8 +6,17 @@ import { NbAlertModule, NbButtonModule, NbCardModule, NbInputModule } from '@neb
 import { CreatePasswordComponent } from './create-password/create-password.component'
 
 @NgModule({
-  imports: [CommonModule,NbCardModule,NbInputModule,NbButtonModule,FormsModule,NbAlertModule,WebappUserInterfaceModule],
-  declarations: [CreatePasswordComponent],
-  exports: [CreatePasswordComponent],
+    imports: [
+
+        CommonModule,
+        NbCardModule,
+        NbInputModule,
+        NbButtonModule,
+        FormsModule,
+        NbAlertModule,
+        WebappUserInterfaceModule,
+        CreatePasswordComponent
+    ],
+    exports: [CreatePasswordComponent],
 })
 export class CandidacyWebappCandidacyModule {}

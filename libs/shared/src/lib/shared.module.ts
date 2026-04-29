@@ -3,8 +3,7 @@ import { NgModule } from '@angular/core'
 import { AccountIconPipe } from './pipes/account-icon.pipe'
 
 @NgModule({
-  imports: [CommonModule],
-  declarations: [AccountIconPipe],
-  exports: [AccountIconPipe],
+    imports: [CommonModule, AccountIconPipe],
+    exports: [AccountIconPipe],
 })
 export class SharedModule {}

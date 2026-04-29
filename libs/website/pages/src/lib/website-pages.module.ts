@@ -6,8 +6,13 @@ import { InscriptionPageComponent } from './inscription-page/inscription-page.co
 import { LandingComponent } from './landing/landing.component'
 
 @NgModule({
-    declarations: [LandingComponent, InscriptionPageComponent],
     exports: [LandingComponent],
-  imports: [CommonModule, WebsiteSectionsModule, FormInscriptionComponent],
+    imports: [
+        CommonModule,
+        WebsiteSectionsModule,
+        FormInscriptionComponent,
+        LandingComponent,
+        InscriptionPageComponent
+    ],
 })
 export class WebsitePagesModule {}

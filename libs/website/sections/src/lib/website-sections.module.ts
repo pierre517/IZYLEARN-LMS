@@ -7,13 +7,15 @@ import { NavbarComponent } from './navbar/navbar.component'
 import { StatsComponent } from './stats/stats.component'
 
 @NgModule({
-  imports: [CommonModule,RouterModule],
-  declarations: [
-    NavbarComponent,
-    StatsComponent,
-    AbstractFeaturesComponent,
-    IzywsTemplatesComponent,
-  ],
-  exports: [NavbarComponent, StatsComponent, AbstractFeaturesComponent],
+    imports: [
+        CommonModule,
+        RouterModule,
+        NavbarComponent,
+        StatsComponent,
+        AbstractFeaturesComponent,
+        IzywsTemplatesComponent
+    ],
+
+    exports: [NavbarComponent, StatsComponent, AbstractFeaturesComponent],
 })
 export class WebsiteSectionsModule {}

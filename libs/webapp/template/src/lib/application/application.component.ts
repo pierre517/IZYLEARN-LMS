@@ -1,10 +1,25 @@
 import { Component, ElementRef, ViewChild } from '@angular/core'
-import { NbSidebarState } from '@nebular/theme'
+import { NbSidebarState, NbLayoutModule, NbSidebarModule, NbButtonModule, NbIconModule } from '@nebular/theme'
+import { RouterOutlet } from '@angular/router';
+import { SidebarControlsComponent } from '../sidebar-controls/sidebar-controls.component';
+import { NavigationComponent } from '../navigation/navigation.component';
+import { NgClass } from '@angular/common';
 
 @Component({
-  selector: 'izylearn-template-app',
-  templateUrl: './application.component.html',
-  styleUrls: ['./application.component.scss'],
+    selector: 'izylearn-template-app',
+    templateUrl: './application.component.html',
+    styleUrls: ['./application.component.scss'],
+    standalone: true,
+    imports: [
+        NbLayoutModule,
+        NgClass,
+        NavigationComponent,
+        NbSidebarModule,
+        NbButtonModule,
+        NbIconModule,
+        SidebarControlsComponent,
+        RouterOutlet,
+    ],
 })
 export class ApplicationComponent {
   menuCollapse: NbSidebarState = 'compacted'

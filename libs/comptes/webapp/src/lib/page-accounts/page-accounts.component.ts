@@ -7,13 +7,38 @@ import {
 } from '@izylearn/shared/models'
 import { AuthService } from '@izylearn/webapp/authentication'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
-import { NbMenuItem, NbPosition } from '@nebular/theme'
+import { NbMenuItem, NbPosition, NbCardModule, NbFormFieldModule, NbInputModule, NbIconModule, NbActionsModule, NbButtonModule, NbTooltipModule, NbContextMenuModule, NbCheckboxModule, NbTagModule, NbSelectModule, NbOptionModule } from '@nebular/theme'
 import { map } from 'rxjs'
+import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component';
+import { FormsModule } from '@angular/forms';
+import { NgClass, NgFor, NgStyle, NgIf, AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'izylearn-accounts',
-  templateUrl: './page-accounts.component.html',
-  styleUrls: ['./page-accounts.component.scss'],
+    selector: 'izylearn-accounts',
+    templateUrl: './page-accounts.component.html',
+    styleUrls: ['./page-accounts.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NgClass,
+        NbFormFieldModule,
+        NbInputModule,
+        FormsModule,
+        NbIconModule,
+        NbActionsModule,
+        NbButtonModule,
+        NbTooltipModule,
+        NbContextMenuModule,
+        NbCheckboxModule,
+        NgFor,
+        NbTagModule,
+        NgStyle,
+        NgIf,
+        AvatarComponent,
+        NbSelectModule,
+        NbOptionModule,
+        AsyncPipe,
+    ],
 })
 export class PageAccountsComponent {
   readonly accounts$ = this.s_repo.accounts$.pipe(

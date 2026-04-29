@@ -12,30 +12,28 @@ import { NxWelcomeComponent } from './nx-welcome.component'
 
 
 @NgModule({
-  declarations: [AppComponent, NxWelcomeComponent],
-  imports: [
-    BrowserModule,
-    HttpClientModule,
-    RouterModule.forRoot(
-      [
+    declarations: [AppComponent],
+    imports: [
+        BrowserModule,
+        HttpClientModule,
+        RouterModule.forRoot([
+            {
+                path: '',
+                component: LandingComponent,
+            },
+            {
+                path: 'inscription',
+                component: InscriptionPageComponent
+            }
+        ], { initialNavigation: 'enabledBlocking' }),
+        NxWelcomeComponent
+    ],
+    providers: [
         {
-          path: '',
-          component: LandingComponent,
+            provide: APP_CONFIG,
+            useValue: environment,
         },
-        {
-          path:'inscription',
-          component: InscriptionPageComponent
-        }
-      ],
-      { initialNavigation: 'enabledBlocking' }
-    )
-  ],
-  providers: [
-    {
-      provide: APP_CONFIG,
-      useValue: environment,
-    },
-  ],
-  bootstrap: [AppComponent],
+    ],
+    bootstrap: [AppComponent],
 })
 export class AppModule {}

@@ -1,11 +1,24 @@
 import { Component } from '@angular/core'
 import { map } from 'rxjs'
 import { AuthStateService } from '../auth-state.service'
+import { NgClass, AsyncPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NbCardModule, NbInputModule, NbButtonModule, NbListModule } from '@nebular/theme';
 
 @Component({
-  selector: 'izylearn-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
+    selector: 'izylearn-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NbInputModule,
+        FormsModule,
+        NgClass,
+        NbButtonModule,
+        NbListModule,
+        AsyncPipe,
+    ],
 })
 export class LoginComponent {
   username!: string

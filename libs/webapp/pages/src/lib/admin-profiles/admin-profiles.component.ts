@@ -9,11 +9,26 @@ import {
   getProfile,
 } from '@izylearn/shared/models'
 import { Subscription } from 'rxjs'
+import { NgFor, NgStyle, NgIf } from '@angular/common';
+import { NbCardModule, NbAccordionModule, NbIconModule, NbCheckboxModule, NbPopoverModule, NbButtonModule, NbTooltipModule } from '@nebular/theme';
 
 @Component({
-  selector: 'izylearn-admin-profiles',
-  templateUrl: './admin-profiles.component.html',
-  styleUrls: ['./admin-profiles.component.scss'],
+    selector: 'izylearn-admin-profiles',
+    templateUrl: './admin-profiles.component.html',
+    styleUrls: ['./admin-profiles.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NbAccordionModule,
+        NgFor,
+        NbIconModule,
+        NgStyle,
+        NbCheckboxModule,
+        NbPopoverModule,
+        NgIf,
+        NbButtonModule,
+        NbTooltipModule,
+    ],
 })
 export class AdminProfilesComponent implements OnDestroy {
   profiles: Profiles = []

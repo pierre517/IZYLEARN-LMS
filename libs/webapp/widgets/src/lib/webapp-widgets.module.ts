@@ -11,16 +11,16 @@ import {
 import { WidgetComponent } from './widget/widget.component'
 
 @NgModule({
-  imports: [
-    CommonModule,
-    NbButtonModule,
-    NbCardModule,
-    NbContextMenuModule,
-    NbIconModule,
-    NbMenuModule,
-    NbTooltipModule,
-  ],
-  declarations: [WidgetComponent],
-  exports: [WidgetComponent],
+    imports: [
+        CommonModule,
+        NbButtonModule,
+        NbCardModule,
+        NbContextMenuModule,
+        NbIconModule,
+        NbMenuModule,
+        NbTooltipModule,
+        WidgetComponent,
+    ],
+    exports: [WidgetComponent],
 })
 export class WebappWidgetsModule {}
