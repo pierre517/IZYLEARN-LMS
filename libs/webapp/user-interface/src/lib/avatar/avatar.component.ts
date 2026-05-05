@@ -2,11 +2,22 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { Avatar, getAvatar } from '@izylearn/shared/models'
 import domtoimage from 'dom-to-image'
 import produce from 'immer'
+import { AccountIconPipe } from '../../../../../shared/src/lib/pipes/account-icon.pipe';
+import { NgFor, NgIf, NgStyle } from '@angular/common';
+import { NbTooltipModule } from '@nebular/theme';
 
 @Component({
-  selector: 'izylearn-avatar',
-  templateUrl: './avatar.component.html',
-  styleUrls: ['./avatar.component.scss'],
+    selector: 'izylearn-avatar',
+    templateUrl: './avatar.component.html',
+    styleUrls: ['./avatar.component.scss'],
+    standalone: true,
+    imports: [
+        NbTooltipModule,
+        NgFor,
+        NgIf,
+        NgStyle,
+        AccountIconPipe,
+    ],
 })
 export class AvatarComponent implements OnInit {
   @Input() avatar: Avatar | undefined

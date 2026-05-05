@@ -7,6 +7,8 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core'
+import { NgStyle } from '@angular/common';
+import { NbCardModule } from '@nebular/theme';
 
 export class WidgetWidth {
   public static HALF = 6
@@ -21,9 +23,11 @@ export interface Widget {
 }
 
 @Component({
-  selector: 'izylearn-widget',
-  templateUrl: './widget.component.html',
-  styleUrls: ['./widget.component.scss'],
+    selector: 'izylearn-widget',
+    templateUrl: './widget.component.html',
+    styleUrls: ['./widget.component.scss'],
+    standalone: true,
+    imports: [NbCardModule, NgStyle],
 })
 export class WidgetComponent implements OnInit {
   @Input() width: WidgetWidth = WidgetWidth.FULL

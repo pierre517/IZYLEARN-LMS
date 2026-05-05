@@ -2,12 +2,14 @@ import { Component } from '@angular/core'
 import { AllFeatures } from '@izylearn/shared/models'
 import { AuthStateService } from '@izylearn/webapp/authentication'
 import { FormTrainingModuleComponent } from '@izylearn/webapp/training-module'
-import { NbDialogService, NbMenuItem, NbMenuService } from '@nebular/theme'
+import { NbDialogService, NbMenuItem, NbMenuService, NbMenuModule } from '@nebular/theme'
 
 @Component({
-  selector: 'izylearn-template-sidebar-controls',
-  templateUrl: './sidebar-controls.component.html',
-  styleUrls: ['./sidebar-controls.component.scss'],
+    selector: 'izylearn-template-sidebar-controls',
+    templateUrl: './sidebar-controls.component.html',
+    styleUrls: ['./sidebar-controls.component.scss'],
+    standalone: true,
+    imports: [NbMenuModule],
 })
 export class SidebarControlsComponent {
   items: NbMenuItem[] = [

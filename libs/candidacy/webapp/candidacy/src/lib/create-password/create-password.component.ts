@@ -1,11 +1,25 @@
 import { Component } from '@angular/core'
 import { createClearAccount } from '@izylearn/shared/models'
 import { RegisterValidationService } from './register-validation.service'
+import { AvatarComponent } from '../../../../../../webapp/user-interface/src/lib/avatar/avatar.component';
+import { FormsModule } from '@angular/forms';
+import { NgIf, NgClass } from '@angular/common';
+import { NbCardModule, NbInputModule, NbButtonModule } from '@nebular/theme';
 
 @Component({
-  selector: 'izylearn-create-password',
-  templateUrl: './create-password.component.html',
-  styleUrls: ['./create-password.component.scss'],
+    selector: 'izylearn-create-password',
+    templateUrl: './create-password.component.html',
+    styleUrls: ['./create-password.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NgIf,
+        NgClass,
+        NbInputModule,
+        FormsModule,
+        AvatarComponent,
+        NbButtonModule,
+    ],
 })
 export class CreatePasswordComponent {
   constructor(private validationService: RegisterValidationService) {}

@@ -1,12 +1,25 @@
 import { Component } from '@angular/core'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
 import { Feature, Features, Profile } from '@izylearn/shared/models'
-import { NbDialogRef } from '@nebular/theme'
+import { NbDialogRef, NbCardModule, NbInputModule, NbCheckboxModule, NbButtonModule, NbTooltipModule } from '@nebular/theme'
+import { FormsModule } from '@angular/forms';
+import { NgClass, NgFor } from '@angular/common';
 
 @Component({
-  selector: 'izylearn-profile-form',
-  templateUrl: './profile-form.component.html',
-  styleUrls: ['./profile-form.component.scss'],
+    selector: 'izylearn-profile-form',
+    templateUrl: './profile-form.component.html',
+    styleUrls: ['./profile-form.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NgClass,
+        NbInputModule,
+        FormsModule,
+        NgFor,
+        NbCheckboxModule,
+        NbButtonModule,
+        NbTooltipModule,
+    ],
 })
 export class ProfileFormComponent {
   profile: Profile = {

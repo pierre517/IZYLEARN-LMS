@@ -5,7 +5,8 @@ import {
   AccountFormComponent,
   ProfileFormComponent,
 } from '@izylearn/webapp/accounts'
-import { NbDialogService } from '@nebular/theme'
+import { NbDialogService, NbButtonModule, NbTooltipModule, NbIconModule } from '@nebular/theme'
+import { NgFor, NgIf } from '@angular/common';
 enum IconPosition {
   LEFT,
   RIGHT,
@@ -67,9 +68,17 @@ const PROFILES_CONTROLS: IzyPageControls = [
 ]
 
 @Component({
-  selector: 'izylearn-template-page-controls',
-  templateUrl: './page-controls.component.html',
-  styleUrls: ['./page-controls.component.scss'],
+    selector: 'izylearn-template-page-controls',
+    templateUrl: './page-controls.component.html',
+    styleUrls: ['./page-controls.component.scss'],
+    standalone: true,
+    imports: [
+        NgFor,
+        NbButtonModule,
+        NbTooltipModule,
+        NgIf,
+        NbIconModule,
+    ],
 })
 export class PageControlsComponent {
   controls: IzyPageControls = []

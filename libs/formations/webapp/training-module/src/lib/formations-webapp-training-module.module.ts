@@ -16,21 +16,21 @@ import { FormTrainingModuleComponent } from './form-training-module/form-trainin
 import { TrainingModuleService } from './training-module.service'
 
 @NgModule({
-  imports: [
-    CommonModule,
-    NbCardModule,
-    NbIconModule,
-    NbInputModule,
-    NbButtonModule,
-    FormsModule,
-    NbSelectModule,
-    NbTagModule,
-    NbTooltipModule,
-    NbTabsetModule,
-    NbCheckboxModule,
-  ],
-  providers: [TrainingModuleService],
-  declarations: [FormTrainingModuleComponent],
-  exports: [FormTrainingModuleComponent],
+    imports: [
+        CommonModule,
+        NbCardModule,
+        NbIconModule,
+        NbInputModule,
+        NbButtonModule,
+        FormsModule,
+        NbSelectModule,
+        NbTagModule,
+        NbTooltipModule,
+        NbTabsetModule,
+        NbCheckboxModule,
+        FormTrainingModuleComponent,
+    ],
+    providers: [TrainingModuleService],
+    exports: [FormTrainingModuleComponent],
 })
 export class TrainingModuleModule {}

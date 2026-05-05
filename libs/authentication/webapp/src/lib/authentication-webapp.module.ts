@@ -15,22 +15,22 @@ import { ErrorUnavailableComponent } from './error-unavailable/error-unavailable
 import { LoginComponent } from './login/login.component'
 
 @NgModule({
-  imports: [
-    CommonModule,
-    NbButtonModule,
-    NbCardModule,
-    NbInputModule,
-    NbListModule,
-    NbSelectModule,
-    NbSpinnerModule,
-    NbDialogModule.forChild({
-      autoFocus: true,
-      hasBackdrop: true,
-    }),
-    FormsModule,
-    HttpClientModule,
-  ],
-  declarations: [LoginComponent, ErrorUnavailableComponent],
-  exports: [LoginComponent, ErrorUnavailableComponent],
+    imports: [
+        CommonModule,
+        NbButtonModule,
+        NbCardModule,
+        NbInputModule,
+        NbListModule,
+        NbSelectModule,
+        NbSpinnerModule,
+        NbDialogModule.forChild({
+            autoFocus: true,
+            hasBackdrop: true,
+        }),
+        FormsModule,
+        HttpClientModule,
+        LoginComponent, ErrorUnavailableComponent,
+    ],
+    exports: [LoginComponent, ErrorUnavailableComponent],
 })
 export class AuthenticationWebappModule {}

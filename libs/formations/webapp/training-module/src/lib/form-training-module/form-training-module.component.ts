@@ -1,12 +1,32 @@
 import { Component, Input } from '@angular/core'
 import { TrainingModules } from '@izylearn/shared/models'
-import { NbDialogRef, NbTagComponent, NbTagInputAddEvent } from '@nebular/theme'
+import { NbDialogRef, NbTagComponent, NbTagInputAddEvent, NbCardModule, NbIconModule, NbTooltipModule, NbTabsetModule, NbInputModule, NbSelectModule, NbOptionModule, NbTagModule, NbCheckboxModule, NbButtonModule } from '@nebular/theme'
 import { TrainingModuleService } from '../training-module.service'
+import { FormsModule } from '@angular/forms';
+import { NgClass, NgFor, NgIf, AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'izylearn-form-training-module',
-  templateUrl: './form-training-module.component.html',
-  styleUrls: ['./form-training-module.component.scss'],
+    selector: 'izylearn-form-training-module',
+    templateUrl: './form-training-module.component.html',
+    styleUrls: ['./form-training-module.component.scss'],
+    standalone: true,
+    imports: [
+        NbCardModule,
+        NgClass,
+        NbIconModule,
+        NbTooltipModule,
+        NbTabsetModule,
+        NbInputModule,
+        FormsModule,
+        NbSelectModule,
+        NgFor,
+        NbOptionModule,
+        NbTagModule,
+        NbCheckboxModule,
+        NgIf,
+        NbButtonModule,
+        AsyncPipe,
+    ],
 })
 export class FormTrainingModuleComponent {
   @Input() module = this.s_module.clearModule()

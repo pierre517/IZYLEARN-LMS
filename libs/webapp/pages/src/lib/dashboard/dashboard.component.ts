@@ -2,11 +2,15 @@ import { ComponentType } from '@angular/cdk/portal'
 import { Component } from '@angular/core'
 import { WidgetWidth } from '@izylearn/webapp/widgets'
 import { UserProfileComponent } from '../user-profile/user-profile.component'
+import { NbCardModule } from '@nebular/theme';
+import { WidgetComponent } from '../../../../widgets/src/lib/widget/widget.component';
 
 @Component({
-  selector: 'izylearn-page-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss'],
+    selector: 'izylearn-page-dashboard',
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss'],
+    standalone: true,
+    imports: [WidgetComponent, NbCardModule],
 })
 export class DashboardComponent {
   dimensions = {

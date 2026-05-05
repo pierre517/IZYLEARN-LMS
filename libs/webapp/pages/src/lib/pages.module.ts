@@ -2,20 +2,20 @@ import { CommonModule } from '@angular/common'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { RouterModule, Routes } from '@angular/router'
-import { ComptesWebappModule } from '@izylearn/webapp/accounts'
+
 import {
   AuthenticationWebappModule,
   AvailableGuard,
   ErrorUnavailableComponent,
   PagesAccountLoggedGuard,
 } from '@izylearn/webapp/authentication'
-import { CandidacyWebappCandidacyModule } from '@izylearn/webapp/candidacy'
+
 import {
   ApplicationComponent,
   WebappTemplateModule,
 } from '@izylearn/webapp/template'
-import { WebappUserInterfaceModule } from '@izylearn/webapp/user-interface'
-import { WebappWidgetsModule } from '@izylearn/webapp/widgets'
+
+
 import {
   NbAccordionModule,
   NbActionsModule,
@@ -81,7 +81,7 @@ const PAGES_ROUTES: Routes = [
 ]
 
 @NgModule({
-  imports: [
+    imports: [
     CommonModule,
     RouterModule.forChild(PAGES_ROUTES),
     WebappTemplateModule,
@@ -100,15 +100,9 @@ const PAGES_ROUTES: Routes = [
     NbTooltipModule,
     NbTreeGridModule,
     FormsModule,
-    WebappWidgetsModule,
-    WebappUserInterfaceModule,
     NbAccordionModule,
     NbPopoverModule,
-    CandidacyWebappCandidacyModule,
-    ComptesWebappModule,
     AuthenticationWebappModule,
-  ],
-  declarations: [
     DashboardComponent,
     ConnectionComponent,
     AccountsComponent,
@@ -121,17 +115,17 @@ const PAGES_ROUTES: Routes = [
     UserSettingsComponent,
     TrainingModulesComponent,
     RegisterValidationPageComponent,
-  ],
-  exports: [
-    DashboardComponent,
-    ConnectionComponent,
-    AccountsComponent,
-    FormationsComponent,
-    ConfigApplicationComponent,
-    ConfigUserinterfaceComponent,
-    UserProfileComponent,
-    RouterModule,
-    RegisterValidationPageComponent,
-  ],
+],
+    exports: [
+        DashboardComponent,
+        ConnectionComponent,
+        AccountsComponent,
+        FormationsComponent,
+        ConfigApplicationComponent,
+        ConfigUserinterfaceComponent,
+        UserProfileComponent,
+        RouterModule,
+        RegisterValidationPageComponent,
+    ],
 })
 export class PagesModule {}
