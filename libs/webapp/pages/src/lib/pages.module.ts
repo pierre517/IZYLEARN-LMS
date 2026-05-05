@@ -2,20 +2,20 @@ import { CommonModule } from '@angular/common'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { RouterModule, Routes } from '@angular/router'
-import { ComptesWebappModule } from '@izylearn/webapp/accounts'
+
 import {
   AuthenticationWebappModule,
   AvailableGuard,
   ErrorUnavailableComponent,
   PagesAccountLoggedGuard,
 } from '@izylearn/webapp/authentication'
-import { CandidacyWebappCandidacyModule } from '@izylearn/webapp/candidacy'
+
 import {
   ApplicationComponent,
   WebappTemplateModule,
 } from '@izylearn/webapp/template'
-import { WebappUserInterfaceModule } from '@izylearn/webapp/user-interface'
-import { WebappWidgetsModule } from '@izylearn/webapp/widgets'
+
+
 import {
   NbAccordionModule,
   NbActionsModule,
@@ -82,44 +82,40 @@ const PAGES_ROUTES: Routes = [
 
 @NgModule({
     imports: [
-        CommonModule,
-        RouterModule.forChild(PAGES_ROUTES),
-        WebappTemplateModule,
-        NbActionsModule,
-        NbButtonModule,
-        NbCardModule,
-        NbCheckboxModule,
-        NbContextMenuModule,
-        NbFormFieldModule,
-        NbIconModule,
-        NbInputModule,
-        NbLayoutModule,
-        NbSelectModule,
-        NbSidebarModule,
-        NbTagModule,
-        NbTooltipModule,
-        NbTreeGridModule,
-        FormsModule,
-        WebappWidgetsModule,
-        WebappUserInterfaceModule,
-        NbAccordionModule,
-        NbPopoverModule,
-        CandidacyWebappCandidacyModule,
-        ComptesWebappModule,
-        AuthenticationWebappModule,
-        DashboardComponent,
-        ConnectionComponent,
-        AccountsComponent,
-        FormationsComponent,
-        ConfigApplicationComponent,
-        ConfigUserinterfaceComponent,
-        UserProfileComponent,
-        CreateAccountComponent,
-        AdminProfilesComponent,
-        UserSettingsComponent,
-        TrainingModulesComponent,
-        RegisterValidationPageComponent,
-    ],
+    CommonModule,
+    RouterModule.forChild(PAGES_ROUTES),
+    WebappTemplateModule,
+    NbActionsModule,
+    NbButtonModule,
+    NbCardModule,
+    NbCheckboxModule,
+    NbContextMenuModule,
+    NbFormFieldModule,
+    NbIconModule,
+    NbInputModule,
+    NbLayoutModule,
+    NbSelectModule,
+    NbSidebarModule,
+    NbTagModule,
+    NbTooltipModule,
+    NbTreeGridModule,
+    FormsModule,
+    NbAccordionModule,
+    NbPopoverModule,
+    AuthenticationWebappModule,
+    DashboardComponent,
+    ConnectionComponent,
+    AccountsComponent,
+    FormationsComponent,
+    ConfigApplicationComponent,
+    ConfigUserinterfaceComponent,
+    UserProfileComponent,
+    CreateAccountComponent,
+    AdminProfilesComponent,
+    UserSettingsComponent,
+    TrainingModulesComponent,
+    RegisterValidationPageComponent,
+],
     exports: [
         DashboardComponent,
         ConnectionComponent,
