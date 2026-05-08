@@ -1,13 +1,13 @@
+import { AsyncPipe, NgFor } from '@angular/common'
 import { Component } from '@angular/core'
-import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
+import { TrainingModule } from '@izylearn/shared/models'
 import {
   FormTrainingModuleComponent,
   TrainingModuleService,
 } from '@izylearn/webapp/training-module'
-import { NbDialogService, NbMenuService, NbCardModule, NbButtonModule, NbPopoverModule, NbIconModule, NbTooltipModule } from '@nebular/theme'
-import { BehaviorSubject, Observable } from 'rxjs'
-import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe';
-import { NgFor, AsyncPipe } from '@angular/common';
+import { NbButtonModule, NbCardModule, NbDialogService, NbIconModule, NbMenuService, NbPopoverModule, NbTooltipModule } from '@nebular/theme'
+import { BehaviorSubject } from 'rxjs'
+import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe'
 
 @Component({
     selector: 'izylearn-training-modules',
@@ -26,7 +26,7 @@ import { NgFor, AsyncPipe } from '@angular/common';
     ],
 })
 export class TrainingModulesComponent {
-  modules$: Observable<TrainingModules> = this.s_module.modules$
+  modules = this.s_module.modules
 
   selected$ = new BehaviorSubject<TrainingModule | undefined>(undefined)
 

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { Inject, Injectable, signal } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import {
   AbstractReviewable,
@@ -7,33 +7,23 @@ import {
   TrainingModules,
 } from '@izylearn/shared/models'
 import { AuthStateService } from '@izylearn/webapp/authentication'
-import {
-  BehaviorSubject,
-  catchError,
-  lastValueFrom,
-  map,
-  Observable,
-  of,
-} from 'rxjs'
+import { catchError, lastValueFrom, map, of } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
 })
 export class TrainingModuleService {
+
   private BASE_URL = this.appConfig.apiFormationsBaseURL
-  private _modules: TrainingModules = []
 
-  private _modules$: BehaviorSubject<TrainingModules> =
-    new BehaviorSubject<TrainingModules>([])
+  private _modules = signal<TrainingModules>([])
 
-  public get modules$(): Observable<TrainingModules> {
-    return this._modules$
-  }
+  readonly modules = this._modules.asReadonly()
 
   private loadDatas() {
     this.http.get(this.BASE_URL + '/training-modules').subscribe({
       next: (result: any) => {
-        this._modules$.next(result)
+        this._modules.set(result)
       },
     })
   }
@@ -61,7 +51,7 @@ export class TrainingModuleService {
 
   add(module: TrainingModule, reviewers: string[] = []): Promise<boolean> {
     if (
-      this._modules.find((m) => m.designation === module.designation) ===
+      this._modules().find((m) => m.designation === module.designation) ===
       undefined
     ) {
       const data =
