@@ -12,14 +12,8 @@ import { InscriptionService } from './services/inscription.service'
 })
 export class FormInscriptionComponent{
 
-  _trainings$ = this.inscriptionService.training$
-  message=""
-  _responseAPI$ = this.inscriptionService.responseAPI$.subscribe({
-    next:(message)=>{
-      this.message = message
-    }
-  }
-  )
+  trainings = this.inscriptionService.trainings
+  message = this.inscriptionService.responseAPI
 
 
   lastname=""

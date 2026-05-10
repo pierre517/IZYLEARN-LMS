@@ -30,7 +30,7 @@
       <div class='LigneInscription'>
         <select style="width:100%" name="uuidTraining" [(ngModel)]="uuidTraining" [ngClass]="{'correct':verifTraining()}">
           <option value="">Choisissez une formation</option>
-          <option *ngFor="let training of _trainings$ | async" value="{{training.uuid}}"  > {{ training.designation }} </option>
+          <option *ngFor="let training of trainings()" value="{{training.uuid}}"  > {{ training.designation }} </option>
         </select>
 
       </div>
@@ -43,7 +43,7 @@
 
     <button type="button"  (click)="onSubmitForm(candidacyForm)" [ngClass]="{'btnDisable':!formControl()}">Valider</button>
   </form>
-  <div class="response" *ngIf="message !== '' ">
+  <div class="response" *ngIf="message() !== '' ">
     <span> Un mail de confirmation vous a été envoyé.<br> Merci d'utiliser le lien fourni pour finaliser votre inscription</span>
   </div>
 </section>
