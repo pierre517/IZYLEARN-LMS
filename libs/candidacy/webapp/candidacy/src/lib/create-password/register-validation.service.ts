@@ -1,5 +1,5 @@
 import { HttpClient, HttpResponse } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { Inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import {
@@ -8,7 +8,7 @@ import {
   createClearAccount,
 } from '@izylearn/shared/models'
 import { BackendMessage } from '@izylearn/webapp/notifications'
-import { BehaviorSubject, combineLatest, Observable } from 'rxjs'
+import { combineLatest } from 'rxjs'
 @Injectable({
   providedIn: 'root',
 })
@@ -16,13 +16,8 @@ export class RegisterValidationService {
   private apiAuthPath = this.appConfig.apiAuthBaseURL
   private apiAccountPath = this.appConfig.apiAccountsBaseURL
   private token = ''
-  private _account$: BehaviorSubject<Account> = new BehaviorSubject<Account>(
-    createClearAccount()
-  )
-
-  public get account$(): Observable<Account> {
-    return this._account$
-  }
+  private _account = signal<Account>(createClearAccount())
+  readonly account = this._account.asReadonly()
 
   constructor(
     private http: HttpClient,
@@ -45,7 +40,7 @@ export class RegisterValidationService {
         headers: { Authorization: 'Bearer ' + this.token },
       })
       .subscribe((account) => {
-        this._account$.next(account)
+        this._account.set(account)
         this.checkFirstTime(account)
       })
   }
