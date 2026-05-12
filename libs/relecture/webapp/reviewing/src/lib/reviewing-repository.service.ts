@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { Injectable, signal } from '@angular/core'
 import {
   Account,
   Accounts,
@@ -7,7 +7,6 @@ import {
   Reviewer,
   TrainingModule
 } from '@izylearn/shared/models'
-import { BehaviorSubject, map, Observable } from 'rxjs'
 
 
 
@@ -15,28 +14,21 @@ import { BehaviorSubject, map, Observable } from 'rxjs'
   providedIn: 'root',
 })
 export class RelectureWebappReviewingRepositoryService {
-  private _documents$ = new BehaviorSubject<Reviewables>(
+  private _documents = signal<Reviewables>(
     JSON.parse(localStorage.getItem('reviewables') || '[]')
   )
-
-  public get documents$(): Observable<Reviewables> {
-    return this._documents$
-  }
+  readonly documents = this._documents.asReadonly()
 
   /**
    * retourne les documents a relire pour le compte passé en argument ( les documents deja validés sont ignorés)
    * @param uuid
    * @returns
    */
-  public notifyAccount(uuid: string): Observable<Reviewables> {
-    return this._documents$.pipe(
-      map((documents) =>
-        documents.filter(
-          (doc) =>
-            doc.draft &&
-            doc.reviewers.find((r) => r.account.uuid === uuid && !r.validate)
-        )
-      )
+  public notifyAccount(uuid: string): Reviewables {
+    return this._documents().filter(
+      (doc) =>
+        doc.draft &&
+        doc.reviewers.find((r) => r.account.uuid === uuid && !r.validate)
     )
   }
 
@@ -58,8 +50,7 @@ export class RelectureWebappReviewingRepositoryService {
     return new Promise((resolve, reject) => {
       if (!validate && !comment)
         reject(`Un commentaire est obligatoire pour un document refusé`)
-      const document = this._documents$
-        .getValue()
+      const document = this._documents()
         .find((r) => r.uuid === trainingModuleUuid)
       if (document) {
         let flag = false
@@ -88,7 +79,7 @@ export class RelectureWebappReviewingRepositoryService {
     author: Account,
     reviewers: Accounts
   ) {
-    const reviewables = this._documents$.getValue()
+    const reviewables = this._documents()
     reviewables.push({
       author,
       reviewers: reviewers.map((account) => {
@@ -104,6 +95,6 @@ export class RelectureWebappReviewingRepositoryService {
       version: trainingModule.version,
     })
     localStorage.setItem('reviewables', JSON.stringify(reviewables))
-    this._documents$.next(reviewables)
+    this._documents.set(reviewables)
   }
 }
