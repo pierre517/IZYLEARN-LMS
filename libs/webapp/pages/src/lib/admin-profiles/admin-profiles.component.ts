@@ -1,16 +1,15 @@
-import { Component, OnDestroy } from '@angular/core'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { NgFor, NgIf, NgStyle } from '@angular/common'
+import { Component, Signal } from '@angular/core'
 import {
   DefaultProfile,
   Feature,
   Features,
   Profile,
   Profiles,
-  getProfile,
+  getProfile
 } from '@izylearn/shared/models'
-import { Subscription } from 'rxjs'
-import { NgFor, NgStyle, NgIf } from '@angular/common';
-import { NbCardModule, NbAccordionModule, NbIconModule, NbCheckboxModule, NbPopoverModule, NbButtonModule, NbTooltipModule } from '@nebular/theme';
+import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { NbAccordionModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbIconModule, NbPopoverModule, NbTooltipModule } from '@nebular/theme'
 
 @Component({
     selector: 'izylearn-admin-profiles',
@@ -30,22 +29,10 @@ import { NbCardModule, NbAccordionModule, NbIconModule, NbCheckboxModule, NbPopo
         NbTooltipModule,
     ],
 })
-export class AdminProfilesComponent implements OnDestroy {
-  profiles: Profiles = []
-  features: Features = []
-
-  private subscriptions = [] as Subscription[]
-
-  constructor(private s_repo: IzyRepositoryService) {
-    this.subscriptions.push(
-      s_repo.profiles$.subscribe((profiles) => (this.profiles = profiles)),
-      s_repo.features$.subscribe((features) => (this.features = features))
-    )
-  }
-
-  ngOnDestroy(): void {
-    this.subscriptions.forEach((sub) => sub.unsubscribe())
-  }
+export class AdminProfilesComponent {
+  profiles: Signal<Profiles> = this.s_repo.profiles
+  features: Signal<Features> = this.s_repo.features
+  constructor(private s_repo: IzyRepositoryService) { }
 
   isAdmin(): string {
     return getProfile(DefaultProfile.ADMINISTRATOR).uuid

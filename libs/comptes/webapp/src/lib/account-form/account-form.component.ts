@@ -1,10 +1,10 @@
-import { Component, Input } from '@angular/core'
+import { NgClass, NgFor } from '@angular/common'
+import { Component, Input, Signal } from '@angular/core'
+import { FormsModule } from '@angular/forms'
 import { Account, createClearAccount, Profiles } from '@izylearn/shared/models'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
-import { NbDialogRef, NbCardModule, NbIconModule, NbTooltipModule, NbButtonModule, NbSelectModule, NbOptionModule, NbCheckboxModule, NbInputModule } from '@nebular/theme'
-import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component';
-import { FormsModule } from '@angular/forms';
-import { NgClass, NgFor } from '@angular/common';
+import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbIconModule, NbInputModule, NbOptionModule, NbSelectModule, NbTooltipModule } from '@nebular/theme'
+import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component'
 
 @Component({
     selector: 'izylearn-account-form',
@@ -29,7 +29,7 @@ import { NgClass, NgFor } from '@angular/common';
 export class AccountFormComponent {
   @Input() account: Account = createClearAccount()
 
-  profiles: Profiles = []
+  profiles: Signal<Profiles> = this.s_repo.profiles
 
   isReviewer = true
 
@@ -37,9 +37,6 @@ export class AccountFormComponent {
     protected dialog: NbDialogRef<any>,
     private s_repo: IzyRepositoryService
   ) {
-    s_repo.profiles$
-      .subscribe((profiles) => (this.profiles = profiles))
-      .unsubscribe()
   }
 
   updateForm(profile: any) {

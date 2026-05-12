@@ -3,7 +3,7 @@
     <nb-card-header>PROFILS / ROLES DE L'APPLICATION IZYLEARN</nb-card-header>
     <nb-card-body>
       <nb-accordion multi exp>
-        <nb-accordion-item *ngFor="let profile of profiles">
+        <nb-accordion-item *ngFor="let profile of profiles()">
           <nb-accordion-item-header>
             <div class="d-flex">
               <div>
@@ -19,7 +19,7 @@
             <div class="row">
               <p class="label">Fonctionnalités :</p>
 
-              <div class="col-4" *ngFor="let feature of features">
+              <div class="col-4" *ngFor="let feature of features()">
                 <nb-checkbox
                   [nbPopover]="featureDescription"
                   nbPopoverTrigger="hover"

@@ -81,21 +81,17 @@ export class AuthService {
         )
       )
       .subscribe((datas) => {
-        this.s_repo.accounts$
-          .subscribe((accounts) => {
-            accounts.map((account) => {
-              if (account.uuid === datas.userProfile.uuid)
-                this._loggedUser$.next({
-                  avatar: account.avatar,
-                  email: account.email,
-                  profile: profile,
-                  username: account.username,
-                  uuid: account.uuid,
-                })
-            })
-            this.router.navigateByUrl('/')
+        const account = this.s_repo.accounts().find((a) => a.uuid === datas.userProfile.uuid)
+        if (account) {
+          this._loggedUser$.next({
+            avatar: account.avatar,
+            email: account.email,
+            profile: profile,
+            username: account.username,
+            uuid: account.uuid,
           })
-          .unsubscribe()
+        }
+        this.router.navigateByUrl('/')
       })
   }
 

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { Inject, Injectable, signal } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import {
   Account,
@@ -10,7 +10,7 @@ import {
   Profiles,
   TrainingModule,
 } from '@izylearn/shared/models'
-import { BehaviorSubject, Observable } from 'rxjs'
+
 
 interface StoreAccount extends Account {
   uuids?: string[]
@@ -36,40 +36,34 @@ declare type StoreTrainingModules = StoreTrainingModule[]
   providedIn: 'root',
 })
 export class IzyRepositoryService {
-  private _accounts$ = new BehaviorSubject<StoreAccounts>([])
-  private _profiles$ = new BehaviorSubject<StoreProfiles>([])
-  private _modules$ = new BehaviorSubject<StoreTrainingModules>([])
-  private _features$ = new BehaviorSubject<StoreFeatures>([])
+  private _accounts = signal<StoreAccounts>([])
+  private _profiles = signal<StoreProfiles>([])
+  private _modules = signal<StoreTrainingModules>([])
+  private _features = signal<StoreFeatures>([])
 
-  public get accounts$(): Observable<Accounts> {
-    return this._accounts$
-  }
+  readonly accounts = this._accounts.asReadonly()
+  readonly profiles = this._profiles.asReadonly()
+  readonly features = this._features.asReadonly()
 
-  public get profiles$(): Observable<Profiles> {
-    return this._profiles$
-  }
-
-  public get features$(): Observable<Features> {
-    return this._features$
-  }
   private API_ACCOUNTS = this.appConfig.apiAccountsBaseURL
+
   constructor(
     @Inject(APP_CONFIG) private appConfig: any,
     private http: HttpClient
   ) {
     http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
       next: (result: Accounts) => {
-        this._accounts$.next(result)
+        this._accounts.set(result)
       },
     })
     http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
       next: (result: Profiles) => {
-        this._profiles$.next(result)
+        this._profiles.set(result)
       },
     })
     http.get<Features>(this.API_ACCOUNTS + '/features').subscribe({
       next: (result: Features) => {
-        this._features$.next(result)
+        this._features.set(result)
       },
     })
   }
@@ -79,7 +73,7 @@ export class IzyRepositoryService {
       next: () => {
         this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
           next: (result: Accounts) => {
-            this._accounts$.next(result)
+            this._accounts.set(result)
           },
         })
       },
@@ -97,7 +91,7 @@ export class IzyRepositoryService {
         next: () => {
           this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
             next: (result: Accounts) => {
-              this._accounts$.next(result)
+              this._accounts.set(result)
             },
           })
         },
@@ -105,7 +99,7 @@ export class IzyRepositoryService {
   }
 
   updateProfileAccounts(profile: Profile) {
-    const accounts = this._accounts$.getValue()
+    const accounts = this._accounts()
     accounts.forEach((account) => {
       if (account.profiles.findIndex((p) => p.uuid === profile.uuid) !== -1) {
         account.profiles = account.profiles.map((p) =>
@@ -117,7 +111,7 @@ export class IzyRepositoryService {
   }
 
   removeProfileAccounts(profile: Profile) {
-    const accounts = this._accounts$.getValue()
+    const accounts = this._accounts()
     accounts.forEach((account) => {
       const index = account.profiles.findIndex((p) => p.uuid === profile.uuid)
       if (index !== -1) {
@@ -132,7 +126,7 @@ export class IzyRepositoryService {
       next: (res) => {
         this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
           next: (result: Profiles) => {
-            this._profiles$.next(result)
+            this._profiles.set(result)
           },
         })
       },
@@ -164,7 +158,7 @@ export class IzyRepositoryService {
         next: () => {
           this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
             next: (result: Profiles) => {
-              this._profiles$.next(result)
+              this._profiles.set(result)
             },
           })
         },
