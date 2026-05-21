@@ -41,7 +41,7 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
 })
 export class PageAccountsComponent {
   readonly accounts: Signal<Accounts> = computed(() =>
-    this.s_repo.accounts().filter((a) => a.uuid !== this.s_auth.loggedUser?.uuid)
+    this.s_repo.accounts().filter((a) => a.uuid !== this.s_auth.loggedUser()?.uuid)
   )
   selectedAccounts: Accounts = []
   selectedAccount: Account = createClearAccount()
