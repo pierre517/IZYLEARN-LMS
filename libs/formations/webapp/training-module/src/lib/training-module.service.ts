@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable, signal } from '@angular/core'
+import { Injectable, inject, signal } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import {
   AbstractReviewable,
@@ -14,9 +14,12 @@ import { catchError, lastValueFrom, map, of } from 'rxjs'
 })
 export class TrainingModuleService {
 
-  private BASE_URL = this.appConfig.apiFormationsBaseURL
 
+  private http = inject(HttpClient)
+  private appConfig = inject<any>(APP_CONFIG)   // ← token : inject<any>(TOKEN)
+  private auth = inject(AuthStateService)
   private _modules = signal<TrainingModules>([])
+  private BASE_URL = this.appConfig.apiFormationsBaseURL
 
   readonly modules = this._modules.asReadonly()
 
@@ -28,11 +31,7 @@ export class TrainingModuleService {
     })
   }
 
-  constructor(
-    private http: HttpClient,
-    @Inject(APP_CONFIG) private appConfig: any,
-    private auth: AuthStateService
-  ) {
+  constructor() {
     this.loadDatas()
   }
 
