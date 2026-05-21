@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { effect, Inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import { LoggedUser, Profile, UserProfile } from '@izylearn/shared/models'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
-import { BehaviorSubject, concatMap, Observable } from 'rxjs'
+import { concatMap } from 'rxjs'
 
 import { v4 as uuid } from 'uuid'
 
@@ -12,15 +12,13 @@ import { v4 as uuid } from 'uuid'
   providedIn: 'root',
 })
 export class AuthService {
-  private _loggedUser$: BehaviorSubject<LoggedUser | undefined>
+  private _loggedUser = signal<LoggedUser | undefined>(
+    localStorage.getItem('logged_user')
+      ? JSON.parse(localStorage.getItem('logged_user')!)
+      : undefined
+  )
 
-  public get loggedUser$(): Observable<LoggedUser | undefined> {
-    return this._loggedUser$
-  }
-
-  public get loggedUser(): LoggedUser | undefined {
-    return this._loggedUser$.getValue()
-  }
+  readonly loggedUser = this._loggedUser.asReadonly()
 
   private fistLaunchRandomValue!: string
 
@@ -30,14 +28,8 @@ export class AuthService {
     private http: HttpClient,
     @Inject(APP_CONFIG) private appConfig: any
   ) {
-    const logged = localStorage.getItem('logged_user')
-    if (logged !== null && logged !== '') {
-      this._loggedUser$ = new BehaviorSubject<LoggedUser | undefined>(
-        JSON.parse(logged)
-      )
-    } else
-      this._loggedUser$ = new BehaviorSubject<LoggedUser | undefined>(undefined)
-    this._loggedUser$.subscribe((logged) => {
+    effect(() => {
+      const logged = this._loggedUser()
       if (logged === undefined) {
         localStorage.removeItem('logged_user')
       } else {
@@ -81,26 +73,22 @@ export class AuthService {
         )
       )
       .subscribe((datas) => {
-        this.s_repo.accounts$
-          .subscribe((accounts) => {
-            accounts.map((account) => {
-              if (account.uuid === datas.userProfile.uuid)
-                this._loggedUser$.next({
-                  avatar: account.avatar,
-                  email: account.email,
-                  profile: profile,
-                  username: account.username,
-                  uuid: account.uuid,
-                })
-            })
-            this.router.navigateByUrl('/')
+        const account = this.s_repo.accounts().find((a) => a.uuid === datas.userProfile.uuid)
+        if (account) {
+          this._loggedUser.set({
+            avatar: account.avatar,
+            email: account.email,
+            profile: profile,
+            username: account.username,
+            uuid: account.uuid,
           })
-          .unsubscribe()
+        }
+        this.router.navigateByUrl('/')
       })
   }
 
   public logout() {
-    this._loggedUser$.next(undefined)
+    this._loggedUser.set(undefined)
     this.router.navigateByUrl('/login')
   }
 

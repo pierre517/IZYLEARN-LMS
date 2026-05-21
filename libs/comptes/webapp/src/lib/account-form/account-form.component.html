@@ -24,7 +24,7 @@
           [(ngModel)]="account.profiles[0]"
           nbTooltip="Choisir un des profils de la liste pour creer un compte"
         >
-          <nb-option *ngFor="let profile of profiles" [value]="profile">{{
+          <nb-option *ngFor="let profile of profiles()" [value]="profile">{{
             profile.designation
           }}</nb-option>
         </nb-select>

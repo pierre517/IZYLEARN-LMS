@@ -39,7 +39,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr class="is-clickable" *ngFor="let module of modules$ | async">
+          <tr *ngFor="let module of modules()">
             <td>
               <button
                 nbButton

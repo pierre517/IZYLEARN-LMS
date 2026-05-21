@@ -1,4 +1,6 @@
-import { Component } from '@angular/core'
+import { NgClass, NgFor, NgIf, NgStyle } from '@angular/common'
+import { Component, computed, Signal } from '@angular/core'
+import { FormsModule } from '@angular/forms'
 import {
   Account,
   Accounts,
@@ -7,11 +9,8 @@ import {
 } from '@izylearn/shared/models'
 import { AuthService } from '@izylearn/webapp/authentication'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
-import { NbMenuItem, NbPosition, NbCardModule, NbFormFieldModule, NbInputModule, NbIconModule, NbActionsModule, NbButtonModule, NbTooltipModule, NbContextMenuModule, NbCheckboxModule, NbTagModule, NbSelectModule, NbOptionModule } from '@nebular/theme'
-import { map } from 'rxjs'
-import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component';
-import { FormsModule } from '@angular/forms';
-import { NgClass, NgFor, NgStyle, NgIf, AsyncPipe } from '@angular/common';
+import { NbActionsModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbContextMenuModule, NbFormFieldModule, NbIconModule, NbInputModule, NbMenuItem, NbOptionModule, NbPosition, NbSelectModule, NbTagModule, NbTooltipModule } from '@nebular/theme'
+import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component'
 
 @Component({
     selector: 'izylearn-accounts',
@@ -37,18 +36,16 @@ import { NgClass, NgFor, NgStyle, NgIf, AsyncPipe } from '@angular/common';
         AvatarComponent,
         NbSelectModule,
         NbOptionModule,
-        AsyncPipe,
+
     ],
 })
 export class PageAccountsComponent {
-  readonly accounts$ = this.s_repo.accounts$.pipe(
-    map((accounts) =>
-      accounts.filter((a) => a.uuid !== this.s_auth.loggedUser?.uuid)
-    )
+  readonly accounts: Signal<Accounts> = computed(() =>
+    this.s_repo.accounts().filter((a) => a.uuid !== this.s_auth.loggedUser()?.uuid)
   )
   selectedAccounts: Accounts = []
   selectedAccount: Account = createClearAccount()
-  profiles: Profiles = []
+  profiles: Signal<Profiles> = this.s_repo.profiles
   affectedProfiles: Profiles = []
   textSearch = ''
   processing: NbMenuItem[] = [
@@ -71,9 +68,7 @@ export class PageAccountsComponent {
   constructor(
     private s_auth: AuthService,
     private s_repo: IzyRepositoryService
-  ) {
-    s_repo.profiles$.subscribe((profiles) => (this.profiles = profiles))
-  }
+  ) { }
 
   select(account: Account) {
     const index = this.selectedAccounts.findIndex(
@@ -103,7 +98,7 @@ export class PageAccountsComponent {
           : account
     }
 
-    this.affectedProfiles = this.profiles.filter((profile) =>
+    this.affectedProfiles = this.profiles().filter((profile) =>
       this.selectedAccount.profiles.find((p) => p.uuid === profile.uuid)
     )
   }

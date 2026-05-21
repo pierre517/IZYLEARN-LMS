@@ -67,7 +67,7 @@
         <tbody>
           <tr
             class="is-clickable"
-            *ngFor="let account of accounts$ | async"
+            *ngFor="let account of accounts()"
             (click)="accountDetail($event, account)"
           >
             <td>
@@ -139,7 +139,7 @@
         fullWidth
         [(selected)]="affectedProfiles"
       >
-        <nb-option *ngFor="let profile of profiles" [value]="profile">{{
+        <nb-option *ngFor="let profile of profiles()" [value]="profile">{{
           profile.designation
         }}</nb-option>
       </nb-select>

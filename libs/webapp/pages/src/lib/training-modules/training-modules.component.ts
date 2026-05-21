@@ -1,13 +1,12 @@
-import { Component } from '@angular/core'
-import { TrainingModule, TrainingModules } from '@izylearn/shared/models'
+import { NgFor } from '@angular/common'
+import { Component, signal } from '@angular/core'
+import { TrainingModule } from '@izylearn/shared/models'
 import {
   FormTrainingModuleComponent,
   TrainingModuleService,
 } from '@izylearn/webapp/training-module'
-import { NbDialogService, NbMenuService, NbCardModule, NbButtonModule, NbPopoverModule, NbIconModule, NbTooltipModule } from '@nebular/theme'
-import { BehaviorSubject, Observable } from 'rxjs'
-import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe';
-import { NgFor, AsyncPipe } from '@angular/common';
+import { NbButtonModule, NbCardModule, NbDialogService, NbIconModule, NbMenuService, NbPopoverModule, NbTooltipModule } from '@nebular/theme'
+import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe'
 
 @Component({
     selector: 'izylearn-training-modules',
@@ -20,15 +19,14 @@ import { NgFor, AsyncPipe } from '@angular/common';
         NbPopoverModule,
         NbIconModule,
         NgFor,
-        NbTooltipModule,
-        AsyncPipe,
+      NbTooltipModule,
         DateFormatFRPipe,
     ],
 })
 export class TrainingModulesComponent {
-  modules$: Observable<TrainingModules> = this.s_module.modules$
+  modules = this.s_module.modules
 
-  selected$ = new BehaviorSubject<TrainingModule | undefined>(undefined)
+  selected = signal<TrainingModule | undefined>(undefined)
 
   constructor(
     private s_module: TrainingModuleService,
@@ -37,7 +35,7 @@ export class TrainingModulesComponent {
   ) {}
 
   select(module: TrainingModule) {
-    this.selected$.next(module)
+    this.selected.set(module)
   }
   edit(module: TrainingModule) {
     this.s_dialog.open(FormTrainingModuleComponent, {

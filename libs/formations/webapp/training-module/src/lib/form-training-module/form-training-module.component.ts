@@ -1,9 +1,8 @@
+import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common'
 import { Component, Input } from '@angular/core'
-import { TrainingModules } from '@izylearn/shared/models'
-import { NbDialogRef, NbTagComponent, NbTagInputAddEvent, NbCardModule, NbIconModule, NbTooltipModule, NbTabsetModule, NbInputModule, NbSelectModule, NbOptionModule, NbTagModule, NbCheckboxModule, NbButtonModule } from '@nebular/theme'
+import { FormsModule } from '@angular/forms'
+import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbIconModule, NbInputModule, NbOptionModule, NbSelectModule, NbTabsetModule, NbTagComponent, NbTagInputAddEvent, NbTagModule, NbTooltipModule } from '@nebular/theme'
 import { TrainingModuleService } from '../training-module.service'
-import { FormsModule } from '@angular/forms';
-import { NgClass, NgFor, NgIf, AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'izylearn-form-training-module',
@@ -30,13 +29,13 @@ import { NgClass, NgFor, NgIf, AsyncPipe } from '@angular/common';
 })
 export class FormTrainingModuleComponent {
   @Input() module = this.s_module.clearModule()
-  modules$ = this.s_module.modules$
+  modules = this.s_module.modules
 
   autovalidate = true
 
   reviewers: string[] = []
 
-  modules: TrainingModules = []
+
   constructor(
     private s_module: TrainingModuleService,
     protected dialogRef: NbDialogRef<any>

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { Inject, Injectable, signal } from '@angular/core'
 import { NgForm } from '@angular/forms'
 import { APP_CONFIG } from '@app/config'
 import {
@@ -7,7 +7,6 @@ import {
   Trainings,
   createNewCandidacy,
 } from '@izylearn/shared/models'
-import { BehaviorSubject, Observable } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -17,20 +16,13 @@ export class InscriptionService {
     this.appConfig.apiTrainingBaseURL + '/training-modules/trainings'
   private urlCandidacy =
     this.appConfig.apiCandidacyBaseURL + '/api-candidacy/new'
-  private _trainings$: BehaviorSubject<Trainings> =
-    new BehaviorSubject<Trainings>([])
   private _candidacy: Candidacy = createNewCandidacy()
 
-  public get training$(): Observable<Trainings> {
-    return this._trainings$
-  }
+  private _trainings = signal<Trainings>([])
+  readonly trainings = this._trainings.asReadonly()
 
-  private _responseAPI$: BehaviorSubject<string> = new BehaviorSubject<string>(
-    ''
-  )
-  public get responseAPI$(): Observable<string> {
-    return this._responseAPI$
-  }
+  private _responseAPI = signal<string>('')
+  readonly responseAPI = this._responseAPI.asReadonly()
 
   //le code postal n'est pas gerer actuelement
   public createCandidacy(form: NgForm) {
@@ -56,7 +48,7 @@ export class InscriptionService {
   private sendCandidacy(candidacy: Candidacy) {
     this.http.post<any>(this.urlCandidacy, candidacy).subscribe({
       next: (result) => {
-        this._responseAPI$.next(result)
+        this._responseAPI.set(result)
       },
     })
   }
@@ -70,7 +62,7 @@ export class InscriptionService {
       })
       .subscribe({
         next: (result: any) => {
-          this._trainings$.next(result)
+          this._trainings.set(result)
         },
       })
   }

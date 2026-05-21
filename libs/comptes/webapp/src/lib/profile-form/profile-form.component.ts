@@ -1,9 +1,9 @@
-import { Component } from '@angular/core'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { NgClass, NgFor } from '@angular/common'
+import { Component, Signal } from '@angular/core'
+import { FormsModule } from '@angular/forms'
 import { Feature, Features, Profile } from '@izylearn/shared/models'
-import { NbDialogRef, NbCardModule, NbInputModule, NbCheckboxModule, NbButtonModule, NbTooltipModule } from '@nebular/theme'
-import { FormsModule } from '@angular/forms';
-import { NgClass, NgFor } from '@angular/common';
+import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbInputModule, NbTooltipModule } from '@nebular/theme'
 
 @Component({
     selector: 'izylearn-profile-form',
@@ -29,15 +29,13 @@ export class ProfileFormComponent {
     uuid: '',
   }
 
-  features: Features = []
+  features: Signal<Features> = this.s_repo.features
 
   constructor(
     private s_repo: IzyRepositoryService,
     protected dialog: NbDialogRef<any>
   ) {
-    s_repo.features$
-      .subscribe((features) => (this.features = features))
-      .unsubscribe()
+
   }
 
   isFormValid(): boolean {

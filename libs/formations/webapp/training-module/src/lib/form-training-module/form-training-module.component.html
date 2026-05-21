@@ -65,7 +65,7 @@
                 name="blockedBy"
               >
                 <nb-option
-                  *ngFor="let m of modules$ | async"
+                  *ngFor="let m of modules()"
                   [value]="{ uuid: m.uuid }"
                   >{{ m.designation }}</nb-option
                 >

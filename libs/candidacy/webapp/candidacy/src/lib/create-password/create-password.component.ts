@@ -1,10 +1,9 @@
+import { NgClass, NgIf } from '@angular/common'
 import { Component } from '@angular/core'
-import { createClearAccount } from '@izylearn/shared/models'
+import { FormsModule } from '@angular/forms'
+import { NbButtonModule, NbCardModule, NbInputModule } from '@nebular/theme'
+import { AvatarComponent } from '../../../../../../webapp/user-interface/src/lib/avatar/avatar.component'
 import { RegisterValidationService } from './register-validation.service'
-import { AvatarComponent } from '../../../../../../webapp/user-interface/src/lib/avatar/avatar.component';
-import { FormsModule } from '@angular/forms';
-import { NgIf, NgClass } from '@angular/common';
-import { NbCardModule, NbInputModule, NbButtonModule } from '@nebular/theme';
 
 @Component({
     selector: 'izylearn-create-password',
@@ -26,16 +25,11 @@ export class CreatePasswordComponent {
 
   password = ''
   confirm = ''
-  _account = createClearAccount()
-  _account$ = this.validationService.account$.subscribe({
-    next: (account) => {
-      this._account = account
-    },
-  })
+  _account = this.validationService.account
 
   create() {
     if (this.formControl()) {
-      this.validationService.savePassword(this._account, this.confirm)
+      this.validationService.savePassword(this._account(), this.confirm)
     }
   }
 

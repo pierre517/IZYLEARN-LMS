@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { Inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import {
@@ -10,7 +10,7 @@ import {
 } from '@izylearn/shared/models'
 import { LoadingComponent } from '@izylearn/webapp/user-interface'
 import { NbDialogService } from '@nebular/theme'
-import { BehaviorSubject, Observable } from 'rxjs'
+
 
 @Injectable({
   providedIn: 'root',
@@ -18,11 +18,8 @@ import { BehaviorSubject, Observable } from 'rxjs'
 export class AuthStateService {
   private AUTH_SERVICE = this.appConfig.apiAuthBaseURL
 
-  private _errorMessage = new BehaviorSubject<string>('')
-
-  public get errorMessage$(): Observable<string> {
-    return this._errorMessage.asObservable()
-  }
+  private _errorMessage = signal<string>('')
+  readonly errorMessage = this._errorMessage.asReadonly()
 
   constructor(
     @Inject(APP_CONFIG) private appConfig: any,
@@ -80,7 +77,7 @@ export class AuthStateService {
           this.router.navigateByUrl('/')
         },
         error: (err) => {
-          this._errorMessage.next(err.error)
+          this._errorMessage.set(err.error)
           this.router.navigateByUrl('/login')
         },
       })
@@ -112,7 +109,7 @@ export class AuthStateService {
           return
         },
         error: (err) => {
-          this._errorMessage.next(err.error)
+          this._errorMessage.set(err.error)
           this.router.navigateByUrl('/login')
         },
       })
