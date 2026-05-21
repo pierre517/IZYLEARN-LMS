@@ -1,12 +1,11 @@
-import { AsyncPipe, NgFor } from '@angular/common'
-import { Component } from '@angular/core'
+import { NgFor } from '@angular/common'
+import { Component, signal } from '@angular/core'
 import { TrainingModule } from '@izylearn/shared/models'
 import {
   FormTrainingModuleComponent,
   TrainingModuleService,
 } from '@izylearn/webapp/training-module'
 import { NbButtonModule, NbCardModule, NbDialogService, NbIconModule, NbMenuService, NbPopoverModule, NbTooltipModule } from '@nebular/theme'
-import { BehaviorSubject } from 'rxjs'
 import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe'
 
 @Component({
@@ -20,15 +19,14 @@ import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format
         NbPopoverModule,
         NbIconModule,
         NgFor,
-        NbTooltipModule,
-        AsyncPipe,
+      NbTooltipModule,
         DateFormatFRPipe,
     ],
 })
 export class TrainingModulesComponent {
   modules = this.s_module.modules
 
-  selected$ = new BehaviorSubject<TrainingModule | undefined>(undefined)
+  selected = signal<TrainingModule | undefined>(undefined)
 
   constructor(
     private s_module: TrainingModuleService,
@@ -37,7 +35,7 @@ export class TrainingModulesComponent {
   ) {}
 
   select(module: TrainingModule) {
-    this.selected$.next(module)
+    this.selected.set(module)
   }
   edit(module: TrainingModule) {
     this.s_dialog.open(FormTrainingModuleComponent, {
