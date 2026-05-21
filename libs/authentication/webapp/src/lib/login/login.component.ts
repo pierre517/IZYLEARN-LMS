@@ -1,9 +1,8 @@
-import { Component } from '@angular/core'
-import { map } from 'rxjs'
+import { NgClass } from '@angular/common'
+import { Component, computed } from '@angular/core'
+import { FormsModule } from '@angular/forms'
+import { NbButtonModule, NbCardModule, NbInputModule, NbListModule } from '@nebular/theme'
 import { AuthStateService } from '../auth-state.service'
-import { NgClass, AsyncPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { NbCardModule, NbInputModule, NbButtonModule, NbListModule } from '@nebular/theme';
 
 @Component({
     selector: 'izylearn-login',
@@ -16,8 +15,7 @@ import { NbCardModule, NbInputModule, NbButtonModule, NbListModule } from '@nebu
         FormsModule,
         NgClass,
         NbButtonModule,
-        NbListModule,
-        AsyncPipe,
+      NbListModule,
     ],
 })
 export class LoginComponent {
@@ -25,12 +23,10 @@ export class LoginComponent {
 
   password!: string
 
-  message$ = this.s_authState.errorMessage$.pipe(
-    map((m: string) =>
-      m !== ''
-        ? 'identifiants incorrects, veuillez recommencer...'
-        : 'Veuillez vous connecter...'
-    )
+  message = computed(() =>
+    this.s_authState.errorMessage() !== ''
+      ? 'identifiants incorrects, veuillez recommencer...'
+      : 'Veuillez vous connecter...'
   )
 
   constructor(private s_authState: AuthStateService) {}
