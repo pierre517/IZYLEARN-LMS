@@ -5,7 +5,7 @@ import {
   HttpRequest,
   HttpResponse,
 } from '@angular/common/http'
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { ActivatedRoute, UrlSegment } from '@angular/router'
 import { NbToastrService } from '@nebular/theme'
 import { Observable, catchError, map, of } from 'rxjs'
@@ -13,7 +13,8 @@ import { BackendMessage, isBackendMessage } from './models'
 
 @Injectable()
 export class NotifToastInterceptor implements HttpInterceptor {
-  constructor(private toastr: NbToastrService, private router: ActivatedRoute) {}
+  private toastr = inject(NbToastrService)
+  private router = inject(ActivatedRoute)
 
   intercept(
     request: HttpRequest<unknown>,
