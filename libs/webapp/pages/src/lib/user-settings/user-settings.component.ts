@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core'
-import { NbCardModule } from '@nebular/theme';
+import { NbCardModule } from '@nebular/theme'
 
 @Component({
     selector: 'izylearn-user-settings',
@@ -9,7 +9,6 @@ import { NbCardModule } from '@nebular/theme';
     imports: [NbCardModule],
 })
 export class UserSettingsComponent implements OnInit {
-  constructor() {}
 
   ngOnInit(): void {}
 }

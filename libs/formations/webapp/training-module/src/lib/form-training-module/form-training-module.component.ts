@@ -1,5 +1,5 @@
-import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common'
-import { Component, Input } from '@angular/core'
+import { NgClass, NgFor, NgIf } from '@angular/common'
+import { Component, Input, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbIconModule, NbInputModule, NbOptionModule, NbSelectModule, NbTabsetModule, NbTagComponent, NbTagInputAddEvent, NbTagModule, NbTooltipModule } from '@nebular/theme'
 import { TrainingModuleService } from '../training-module.service'
@@ -23,23 +23,18 @@ import { TrainingModuleService } from '../training-module.service'
         NbTagModule,
         NbCheckboxModule,
         NgIf,
-        NbButtonModule,
-        AsyncPipe,
+      NbButtonModule,
     ],
 })
 export class FormTrainingModuleComponent {
+  private s_module = inject(TrainingModuleService)
+  protected dialogRef = inject<NbDialogRef<any>>(NbDialogRef)
   @Input() module = this.s_module.clearModule()
   modules = this.s_module.modules
 
   autovalidate = true
 
   reviewers: string[] = []
-
-
-  constructor(
-    private s_module: TrainingModuleService,
-    protected dialogRef: NbDialogRef<any>
-  ) {}
 
   create() {
     this.s_module.add(this.module, this.reviewers).then(() => {

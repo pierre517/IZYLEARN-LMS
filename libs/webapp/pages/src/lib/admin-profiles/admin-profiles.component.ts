@@ -1,5 +1,5 @@
 import { NgFor, NgIf, NgStyle } from '@angular/common'
-import { Component, Signal } from '@angular/core'
+import { Component, Signal, inject } from '@angular/core'
 import {
   DefaultProfile,
   Feature,
@@ -30,9 +30,9 @@ import { NbAccordionModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbIc
     ],
 })
 export class AdminProfilesComponent {
+  private s_repo = inject(IzyRepositoryService)
   profiles: Signal<Profiles> = this.s_repo.profiles
   features: Signal<Features> = this.s_repo.features
-  constructor(private s_repo: IzyRepositoryService) { }
 
   isAdmin(): string {
     return getProfile(DefaultProfile.ADMINISTRATOR).uuid

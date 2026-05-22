@@ -1,5 +1,5 @@
 import { NgFor } from '@angular/common'
-import { Component, signal } from '@angular/core'
+import { Component, inject, signal } from '@angular/core'
 import { TrainingModule } from '@izylearn/shared/models'
 import {
   FormTrainingModuleComponent,
@@ -24,15 +24,11 @@ import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format
     ],
 })
 export class TrainingModulesComponent {
+  private s_module = inject(TrainingModuleService)
+  private menu = inject(NbMenuService)
+  private s_dialog = inject(NbDialogService)
   modules = this.s_module.modules
-
   selected = signal<TrainingModule | undefined>(undefined)
-
-  constructor(
-    private s_module: TrainingModuleService,
-    private menu: NbMenuService,
-    private s_dialog: NbDialogService
-  ) {}
 
   select(module: TrainingModule) {
     this.selected.set(module)

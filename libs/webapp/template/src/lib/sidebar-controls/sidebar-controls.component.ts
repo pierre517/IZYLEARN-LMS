@@ -1,8 +1,8 @@
-import { Component } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { AllFeatures } from '@izylearn/shared/models'
 import { AuthStateService } from '@izylearn/webapp/authentication'
 import { FormTrainingModuleComponent } from '@izylearn/webapp/training-module'
-import { NbDialogService, NbMenuItem, NbMenuService, NbMenuModule } from '@nebular/theme'
+import { NbDialogService, NbMenuItem, NbMenuModule, NbMenuService } from '@nebular/theme'
 
 @Component({
     selector: 'izylearn-template-sidebar-controls',
@@ -12,6 +12,9 @@ import { NbDialogService, NbMenuItem, NbMenuService, NbMenuModule } from '@nebul
     imports: [NbMenuModule],
 })
 export class SidebarControlsComponent {
+  private s_auth = inject(AuthStateService)
+  private s_menu = inject(NbMenuService)
+  private s_dialog = inject(NbDialogService)
   items: NbMenuItem[] = [
     {
       title: 'administration',
@@ -89,14 +92,10 @@ export class SidebarControlsComponent {
     },
   ]
 
-  constructor(
-    private s_auth: AuthStateService,
-    s_menu: NbMenuService,
-    s_dialog: NbDialogService
-  ) {
-    s_menu.onItemClick().subscribe((bag) => {
+  constructor() {
+    this.s_menu.onItemClick().subscribe((bag: any) => {
       if (bag.item.title === 'module') {
-        s_dialog.open(FormTrainingModuleComponent)
+        this.s_dialog.open(FormTrainingModuleComponent)
       }
     })
   }

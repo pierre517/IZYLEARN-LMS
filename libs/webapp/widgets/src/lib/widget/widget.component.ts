@@ -1,4 +1,5 @@
 import { ComponentType } from '@angular/cdk/portal'
+import { NgStyle } from '@angular/common'
 import {
   Component,
   ElementRef,
@@ -6,9 +7,9 @@ import {
   OnInit,
   ViewChild,
   ViewContainerRef,
+  inject
 } from '@angular/core'
-import { NgStyle } from '@angular/common';
-import { NbCardModule } from '@nebular/theme';
+import { NbCardModule } from '@nebular/theme'
 
 export class WidgetWidth {
   public static HALF = 6
@@ -30,6 +31,8 @@ export interface Widget {
     imports: [NbCardModule, NgStyle],
 })
 export class WidgetComponent implements OnInit {
+  private element = inject(ElementRef)
+
   @Input() width: WidgetWidth = WidgetWidth.FULL
 
   @Input() color = 'ffffff'
@@ -44,7 +47,7 @@ export class WidgetComponent implements OnInit {
   })
   dynamic!: ViewContainerRef
 
-  constructor(private element: ElementRef) {}
+
   ngOnInit(): void {
     ;(this.element.nativeElement as HTMLElement).classList.add(
       'col-lg-' + this.width

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core'
-import { NbLayoutModule } from '@nebular/theme';
+import { NbLayoutModule } from '@nebular/theme'
 
 @Component({
     selector: 'izylearn-create-account',
@@ -9,7 +9,6 @@ import { NbLayoutModule } from '@nebular/theme';
     imports: [NbLayoutModule],
 })
 export class CreateAccountComponent implements OnInit {
-  constructor() {}
 
   ngOnInit(): void {}
 }

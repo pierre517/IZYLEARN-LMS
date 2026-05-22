@@ -1,5 +1,5 @@
 import { NgClass, NgFor, NgIf, NgStyle } from '@angular/common'
-import { Component, computed, Signal } from '@angular/core'
+import { Component, computed, inject, Signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
   Account,
@@ -40,11 +40,15 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
     ],
 })
 export class PageAccountsComponent {
+
+  private s_auth = inject(AuthService)
+  private s_repo = inject(IzyRepositoryService)
+
   readonly accounts: Signal<Accounts> = computed(() =>
-    this.s_repo.accounts().filter((a) => a.uuid !== this.s_auth.loggedUser()?.uuid)
-  )
+    this.s_repo.accounts().filter((a) => a.uuid !== this.s_auth.loggedUser()?.uuid))
   selectedAccounts: Accounts = []
   selectedAccount: Account = createClearAccount()
+
   profiles: Signal<Profiles> = this.s_repo.profiles
   affectedProfiles: Profiles = []
   textSearch = ''
@@ -64,11 +68,6 @@ export class PageAccountsComponent {
   columns = ['username', 'email', 'isActive']
 
   cellpadding = 'pb-2'
-
-  constructor(
-    private s_auth: AuthService,
-    private s_repo: IzyRepositoryService
-  ) { }
 
   select(account: Account) {
     const index = this.selectedAccounts.findIndex(

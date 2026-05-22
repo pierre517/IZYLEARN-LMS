@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, inject, OnInit } from '@angular/core'
 import { Router } from '@angular/router'
 import {
   DefaultProfile,
@@ -7,7 +7,7 @@ import {
   LoggedUser,
 } from '@izylearn/shared/models'
 import { AuthStateService } from '@izylearn/webapp/authentication'
-import { NbMenuItem, NbMenuService, NbActionsModule, NbContextMenuModule, NbUserModule } from '@nebular/theme'
+import { NbActionsModule, NbContextMenuModule, NbMenuItem, NbMenuService, NbUserModule } from '@nebular/theme'
 
 @Component({
     selector: 'izylearn-template-navigation',
@@ -21,6 +21,10 @@ import { NbMenuItem, NbMenuService, NbActionsModule, NbContextMenuModule, NbUser
     ],
 })
 export class NavigationComponent implements OnInit {
+
+  private s_auth = inject(AuthStateService)
+  private s_menuitem = inject(NbMenuService)
+  private router = inject(Router)
   title = ''
   show: any
   izy = 'izylearn'
@@ -53,13 +57,9 @@ export class NavigationComponent implements OnInit {
 
   profiles: NbMenuItem[] = []
 
-  constructor(
-    private s_auth: AuthStateService,
-    s_menuitem: NbMenuService,
-    private router: Router
-  ) {
-    this.user = s_auth.getLoggedUser()
-    s_auth.getProfiles().forEach((title, data) => {
+  constructor() {
+    this.user = this.s_auth.getLoggedUser()
+    this.s_auth.getProfiles().forEach((title, data) => {
       if (this.user.profile.uuid != data)
         this.profiles.push({
           title,
@@ -67,7 +67,7 @@ export class NavigationComponent implements OnInit {
         })
     })
 
-    s_menuitem.onItemClick().subscribe((menuitem) => {
+    this.s_menuitem.onItemClick().subscribe((menuitem) => {
       switch (menuitem.tag) {
         case 'switchProfiles':
           this.switchProfiles(menuitem.item)

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common'
 import { HttpClientModule } from '@angular/common/http'
-import { Component } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { FormsModule, NgForm } from '@angular/forms'
 import { InscriptionService } from './services/inscription.service'
 
@@ -11,6 +11,7 @@ import { InscriptionService } from './services/inscription.service'
   standalone:true, imports: [HttpClientModule, CommonModule,FormsModule],providers:[InscriptionService]
 })
 export class FormInscriptionComponent{
+  private inscriptionService = inject(InscriptionService)
 
   trainings = this.inscriptionService.trainings
   message = this.inscriptionService.responseAPI
@@ -78,6 +79,4 @@ export class FormInscriptionComponent{
     }
     return false
   }
-
-  constructor(private inscriptionService: InscriptionService) {}
 }

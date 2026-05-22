@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable, signal } from '@angular/core'
+import { inject, Injectable, signal } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import {
   Account,
@@ -36,6 +36,9 @@ declare type StoreTrainingModules = StoreTrainingModule[]
   providedIn: 'root',
 })
 export class IzyRepositoryService {
+  private appConfig = inject<any>(APP_CONFIG)
+  private http = inject(HttpClient)
+
   private _accounts = signal<StoreAccounts>([])
   private _profiles = signal<StoreProfiles>([])
   private _modules = signal<StoreTrainingModules>([])
@@ -47,21 +50,18 @@ export class IzyRepositoryService {
 
   private API_ACCOUNTS = this.appConfig.apiAccountsBaseURL
 
-  constructor(
-    @Inject(APP_CONFIG) private appConfig: any,
-    private http: HttpClient
-  ) {
-    http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
+  constructor() {
+    this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
       next: (result: Accounts) => {
         this._accounts.set(result)
       },
     })
-    http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
+    this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
       next: (result: Profiles) => {
         this._profiles.set(result)
       },
     })
-    http.get<Features>(this.API_ACCOUNTS + '/features').subscribe({
+    this.http.get<Features>(this.API_ACCOUNTS + '/features').subscribe({
       next: (result: Features) => {
         this._features.set(result)
       },

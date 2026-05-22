@@ -1,8 +1,8 @@
-import { Component } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RegisterValidationService } from '@izylearn/webapp/candidacy'
-import { CreatePasswordComponent } from '../../../../../candidacy/webapp/candidacy/src/lib/create-password/create-password.component';
-import { NbLayoutModule } from '@nebular/theme';
+import { NbLayoutModule } from '@nebular/theme'
+import { CreatePasswordComponent } from '../../../../../candidacy/webapp/candidacy/src/lib/create-password/create-password.component'
 
 @Component({
     selector: 'izylearn-register-validation-page',
@@ -12,10 +12,11 @@ import { NbLayoutModule } from '@nebular/theme';
     imports: [NbLayoutModule, CreatePasswordComponent],
 })
 export class RegisterValidationPageComponent {
-  constructor(private router: ActivatedRoute, validationService: RegisterValidationService) {
+  private router = inject(ActivatedRoute)
+  private validationService = inject(RegisterValidationService)
+  constructor() {
     localStorage.clear()
-    const param = router.snapshot.queryParams
-    validationService.checkToken(param['token'])
+    const param = this.router.snapshot.queryParams
+    this.validationService.checkToken(param['token'])
   }
-
 }

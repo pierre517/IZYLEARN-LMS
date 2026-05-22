@@ -5,14 +5,14 @@ import {
   HttpParams,
   HttpRequest,
 } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import { AbstractReviewable, isReviewable } from '@izylearn/shared/models'
 import { Observable } from 'rxjs'
 
 @Injectable()
 export class ReviewInterceptor implements HttpInterceptor {
-  constructor(@Inject(APP_CONFIG) private appConfig: any) {}
+  private appConfig = inject<any>(APP_CONFIG)
   intercept(
     request: HttpRequest<unknown>,
     next: HttpHandler
