@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable, signal } from '@angular/core'
+import { inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import {
@@ -16,17 +16,15 @@ import { NbDialogService } from '@nebular/theme'
   providedIn: 'root',
 })
 export class AuthStateService {
+  private appConfig = inject<any>(APP_CONFIG)
+  private http = inject(HttpClient)
+  private router = inject(Router)
+  private dialog = inject(NbDialogService)
   private AUTH_SERVICE = this.appConfig.apiAuthBaseURL
 
   private _errorMessage = signal<string>('')
   readonly errorMessage = this._errorMessage.asReadonly()
 
-  constructor(
-    @Inject(APP_CONFIG) private appConfig: any,
-    private http: HttpClient,
-    private router: Router,
-    private dialog: NbDialogService
-  ) {}
 
   getLoggedUser(): LoggedUser {
     const data = localStorage.getItem('logged_user') || undefined

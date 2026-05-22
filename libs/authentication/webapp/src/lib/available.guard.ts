@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http'
-import { Inject, Injectable } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import { catchError, map, Observable, of } from 'rxjs'
@@ -8,12 +8,10 @@ import { catchError, map, Observable, of } from 'rxjs'
   providedIn: 'root',
 })
 export class AvailableGuard  {
+  private appConfig = inject<any>(APP_CONFIG)
+  private http = inject(HttpClient)
+  private router = inject(Router)
   private AUTH_SERVICE = this.appConfig.apiAuthBaseURL
-  constructor(
-    @Inject(APP_CONFIG) private appConfig: any,
-    private http: HttpClient,
-    private router: Router
-  ) {}
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot

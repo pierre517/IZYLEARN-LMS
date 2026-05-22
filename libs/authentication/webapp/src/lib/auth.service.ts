@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { effect, Inject, Injectable, signal } from '@angular/core'
+import { effect, inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import { LoggedUser, Profile, UserProfile } from '@izylearn/shared/models'
@@ -12,6 +12,10 @@ import { v4 as uuid } from 'uuid'
   providedIn: 'root',
 })
 export class AuthService {
+  private s_repo = inject(IzyRepositoryService)
+  private router = inject(Router)
+  private http = inject(HttpClient)
+  private appConfig = inject<any>(APP_CONFIG)
   private _loggedUser = signal<LoggedUser | undefined>(
     localStorage.getItem('logged_user')
       ? JSON.parse(localStorage.getItem('logged_user')!)
@@ -22,12 +26,7 @@ export class AuthService {
 
   private fistLaunchRandomValue!: string
 
-  constructor(
-    private s_repo: IzyRepositoryService,
-    private router: Router,
-    private http: HttpClient,
-    @Inject(APP_CONFIG) private appConfig: any
-  ) {
+  constructor() {
     effect(() => {
       const logged = this._loggedUser()
       if (logged === undefined) {

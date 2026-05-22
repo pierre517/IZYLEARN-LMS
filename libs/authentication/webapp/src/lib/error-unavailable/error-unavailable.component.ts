@@ -7,7 +7,6 @@ import { Component, OnInit } from '@angular/core'
     standalone: true,
 })
 export class ErrorUnavailableComponent implements OnInit {
-  constructor() {}
 
   ngOnInit(): void {}
 }

@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common'
-import { Component, computed } from '@angular/core'
+import { Component, computed, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbInputModule, NbListModule } from '@nebular/theme'
 import { AuthStateService } from '../auth-state.service'
@@ -19,6 +19,8 @@ import { AuthStateService } from '../auth-state.service'
     ],
 })
 export class LoginComponent {
+
+  private s_authState = inject(AuthStateService)
   username!: string
 
   password!: string
@@ -29,7 +31,6 @@ export class LoginComponent {
       : 'Veuillez vous connecter...'
   )
 
-  constructor(private s_authState: AuthStateService) {}
 
   connect(username: string, password: string) {
     this.s_authState.login(username, password)
