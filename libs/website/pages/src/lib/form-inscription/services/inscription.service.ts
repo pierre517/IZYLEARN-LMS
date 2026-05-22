@@ -1,17 +1,19 @@
 import { HttpClient } from '@angular/common/http'
-import { Inject, Injectable, signal } from '@angular/core'
+import { inject, Injectable, signal } from '@angular/core'
 import { NgForm } from '@angular/forms'
 import { APP_CONFIG } from '@app/config'
 import {
   Candidacy,
-  Trainings,
   createNewCandidacy,
+  Trainings,
 } from '@izylearn/shared/models'
 
 @Injectable({
   providedIn: 'root',
 })
 export class InscriptionService {
+  private appConfig = inject<any>(APP_CONFIG)   // ← EN PREMIER
+  private http = inject(HttpClient)
   private urlTraining =
     this.appConfig.apiTrainingBaseURL + '/training-modules/trainings'
   private urlCandidacy =
@@ -67,10 +69,7 @@ export class InscriptionService {
       })
   }
 
-  constructor(
-    private http: HttpClient,
-    @Inject(APP_CONFIG) private appConfig: any
-  ) {
+  constructor() {
     this.loadTraining()
   }
 }
