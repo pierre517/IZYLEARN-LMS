@@ -1,5 +1,5 @@
 import { NgClass, NgFor } from '@angular/common'
-import { Component, Signal } from '@angular/core'
+import { Component, Signal, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { Feature, Features, Profile } from '@izylearn/shared/models'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
@@ -22,21 +22,16 @@ import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbInputMod
     ],
 })
 export class ProfileFormComponent {
+  private s_repo = inject(IzyRepositoryService)
+  protected dialog = inject<NbDialogRef<any>>(NbDialogRef)
   profile: Profile = {
     color: '',
     designation: '',
     features: [],
     uuid: '',
   }
-
   features: Signal<Features> = this.s_repo.features
 
-  constructor(
-    private s_repo: IzyRepositoryService,
-    protected dialog: NbDialogRef<any>
-  ) {
-
-  }
 
   isFormValid(): boolean {
     return this.profile.designation !== '' && this.profile.color !== ''

@@ -1,5 +1,5 @@
 import { NgClass, NgFor } from '@angular/common'
-import { Component, Input, Signal } from '@angular/core'
+import { Component, inject, Input, Signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { Account, createClearAccount, Profiles } from '@izylearn/shared/models'
 import { IzyRepositoryService } from '@izylearn/webapp/repository'
@@ -27,17 +27,11 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
     ],
 })
 export class AccountFormComponent {
+  protected dialog = inject<NbDialogRef<any>>(NbDialogRef)
+  private s_repo = inject(IzyRepositoryService)
   @Input() account: Account = createClearAccount()
-
   profiles: Signal<Profiles> = this.s_repo.profiles
-
   isReviewer = true
-
-  constructor(
-    protected dialog: NbDialogRef<any>,
-    private s_repo: IzyRepositoryService
-  ) {
-  }
 
   updateForm(profile: any) {
     console.log('')
