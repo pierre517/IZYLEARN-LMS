@@ -1,12 +1,12 @@
 import { ComponentType } from '@angular/cdk/overlay'
-import { Component } from '@angular/core'
+import { NgFor, NgIf } from '@angular/common'
+import { Component, inject } from '@angular/core'
 import { ResolveEnd, Router } from '@angular/router'
 import {
   AccountFormComponent,
   ProfileFormComponent,
 } from '@izylearn/webapp/accounts'
-import { NbDialogService, NbButtonModule, NbTooltipModule, NbIconModule } from '@nebular/theme'
-import { NgFor, NgIf } from '@angular/common';
+import { NbButtonModule, NbDialogService, NbIconModule, NbTooltipModule } from '@nebular/theme'
 enum IconPosition {
   LEFT,
   RIGHT,
@@ -81,11 +81,12 @@ const PROFILES_CONTROLS: IzyPageControls = [
     ],
 })
 export class PageControlsComponent {
+  private router = inject(Router)
+  private dialog = inject(NbDialogService)
   controls: IzyPageControls = []
-  constructor(private router: Router, private dialog: NbDialogService) {
+  constructor() {
     this.changeControls(this.router.url)
-
-    this.router.events.subscribe((routerEvents) => {
+    this.router.events.subscribe((routerEvents: any) => {
       if (routerEvents instanceof ResolveEnd) {
         this.changeControls(routerEvents.url)
       }
