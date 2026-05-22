@@ -1,5 +1,5 @@
 import { NgClass, NgIf } from '@angular/common'
-import { Component } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbInputModule } from '@nebular/theme'
 import { AvatarComponent } from '../../../../../../webapp/user-interface/src/lib/avatar/avatar.component'
@@ -21,7 +21,7 @@ import { RegisterValidationService } from './register-validation.service'
     ],
 })
 export class CreatePasswordComponent {
-  constructor(private validationService: RegisterValidationService) {}
+  private validationService = inject(RegisterValidationService)
 
   password = ''
   confirm = ''

@@ -1,5 +1,5 @@
 import { HttpClient, HttpResponse } from '@angular/common/http'
-import { Inject, Injectable, signal } from '@angular/core'
+import { inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import {
@@ -13,17 +13,14 @@ import { combineLatest } from 'rxjs'
   providedIn: 'root',
 })
 export class RegisterValidationService {
+  private appConfig = inject<any>(APP_CONFIG)
+  private http = inject(HttpClient)
+  private route = inject(Router)
   private apiAuthPath = this.appConfig.apiAuthBaseURL
   private apiAccountPath = this.appConfig.apiAccountsBaseURL
   private token = ''
   private _account = signal<Account>(createClearAccount())
   readonly account = this._account.asReadonly()
-
-  constructor(
-    private http: HttpClient,
-    private route: Router,
-    @Inject(APP_CONFIG) private appConfig: any
-  ) {}
 
   checkToken(token: string): void {
     this.http
