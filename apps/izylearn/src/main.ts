@@ -1,18 +1,20 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { enableProdMode, importProvidersFrom } from '@angular/core'
 
 
-import { environment } from './environments/environment';
-import { AppComponent } from './app/app.component';
-import { AppRoutingModule } from './app/app-routing.module';
-import { NbEvaIconsModule } from '@nebular/eva-icons';
-import { NbThemeModule, NbLayoutModule, NbMenuModule, NbDialogModule, NbSidebarModule, NbToastrModule, NbGlobalPhysicalPosition } from '@nebular/theme';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { APP_CONFIG } from '@app/config';
-import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing';
-import { TokenizerInterceptor } from '@izylearn/webapp/authentication';
-import { HTTP_INTERCEPTORS, withInterceptorsFromDi, provideHttpClient } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { BrowserModule, bootstrapApplication } from '@angular/platform-browser'
+import { provideAnimations } from '@angular/platform-browser/animations'
+import { APP_CONFIG } from '@app/config'
+import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing'
+import { TokenizerInterceptor } from '@izylearn/webapp/authentication'
+import { NbEvaIconsModule } from '@nebular/eva-icons'
+import { NbDialogModule, NbGlobalPhysicalPosition, NbLayoutModule, NbMenuModule, NbSidebarModule, NbThemeModule, NbToastrModule } from '@nebular/theme'
+import { provideEffects } from '@ngrx/effects'
+import { provideStore } from '@ngrx/store'
+import { provideStoreDevtools } from '@ngrx/store-devtools'
+import { AppRoutingModule } from './app/app-routing.module'
+import { AppComponent } from './app/app.component'
+import { environment } from './environments/environment'
 
 if (environment.production) {
   enableProdMode();
@@ -44,6 +46,9 @@ bootstrapApplication(AppComponent, {
         },
         provideAnimations(),
         provideHttpClient(withInterceptorsFromDi()),
+        provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
+        provideStore(),
+        provideEffects()
     ]
 })
   .catch((err) => console.error(err));
