@@ -7,10 +7,11 @@ import { provideAnimations } from '@angular/platform-browser/animations'
 import { APP_CONFIG } from '@app/config'
 import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing'
 import { TokenizerInterceptor } from '@izylearn/webapp/authentication'
+import { repositoryEffects, repositoryFeature } from '@izylearn/webapp/repository'
 import { NbEvaIconsModule } from '@nebular/eva-icons'
 import { NbDialogModule, NbGlobalPhysicalPosition, NbLayoutModule, NbMenuModule, NbSidebarModule, NbThemeModule, NbToastrModule } from '@nebular/theme'
 import { provideEffects } from '@ngrx/effects'
-import { provideStore } from '@ngrx/store'
+import { provideState, provideStore } from '@ngrx/store'
 import { provideStoreDevtools } from '@ngrx/store-devtools'
 import { AppRoutingModule } from './app/app-routing.module'
 import { AppComponent } from './app/app.component'
@@ -46,9 +47,10 @@ bootstrapApplication(AppComponent, {
         },
         provideAnimations(),
         provideHttpClient(withInterceptorsFromDi()),
-        provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
         provideStore(),
-        provideEffects()
+        provideEffects(repositoryEffects),
+        provideState(repositoryFeature),
+        provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
     ]
 })
   .catch((err) => console.error(err));

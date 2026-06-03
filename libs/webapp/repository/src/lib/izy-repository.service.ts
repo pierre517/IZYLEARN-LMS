@@ -1,167 +1,65 @@
 import { HttpClient } from '@angular/common/http'
-import { inject, Injectable, signal } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
-import {
-  Account,
-  Accounts,
-  Feature,
-  Features,
-  Profile,
-  Profiles,
-  TrainingModule,
-} from '@izylearn/shared/models'
+import { Account, Feature, Profile, TrainingModule } from '@izylearn/shared/models'
 
+// Exportées pour être utilisées dans les fichiers store
+export interface StoreAccount extends Account { uuids?: string[] }
+export type StoreAccounts = StoreAccount[]
 
-interface StoreAccount extends Account {
-  uuids?: string[]
-}
-declare type StoreAccounts = StoreAccount[]
+export interface StoreProfile extends Profile { uuids?: string[] }
+export type StoreProfiles = StoreProfile[]
 
-interface StoreProfile extends Profile {
-  uuids?: string[]
-}
-declare type StoreProfiles = StoreProfile[]
+export interface StoreFeature extends Feature { uuids?: string[] }
+export type StoreFeatures = StoreFeature[]
 
-interface StoreFeature extends Feature {
-  uuids?: string[]
-}
-declare type StoreFeatures = StoreFeature[]
+export interface StoreTrainingModule extends TrainingModule { uuids?: string[] }
+export type StoreTrainingModules = StoreTrainingModule[]
 
-interface StoreTrainingModule extends TrainingModule {
-  uuids?: string[]
-}
-declare type StoreTrainingModules = StoreTrainingModule[]
-
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class IzyRepositoryService {
   private appConfig = inject<any>(APP_CONFIG)
   private http = inject(HttpClient)
-
-  private _accounts = signal<StoreAccounts>([])
-  private _profiles = signal<StoreProfiles>([])
-  private _modules = signal<StoreTrainingModules>([])
-  private _features = signal<StoreFeatures>([])
-
-  readonly accounts = this._accounts.asReadonly()
-  readonly profiles = this._profiles.asReadonly()
-  readonly features = this._features.asReadonly()
-
   private API_ACCOUNTS = this.appConfig.apiAccountsBaseURL
 
-  constructor() {
-    this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
-      next: (result: Accounts) => {
-        this._accounts.set(result)
-      },
-    })
-    this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
-      next: (result: Profiles) => {
-        this._profiles.set(result)
-      },
-    })
-    this.http.get<Features>(this.API_ACCOUNTS + '/features').subscribe({
-      next: (result: Features) => {
-        this._features.set(result)
-      },
-    })
+  // Chaque méthode retourne un Observable — c'est l'effect qui souscrit
+  getAccounts() {
+    return this.http.get<StoreAccounts>(this.API_ACCOUNTS + '/accounts')
+  }
+
+  getProfiles() {
+    return this.http.get<StoreProfiles>(this.API_ACCOUNTS + '/profiles')
+  }
+
+  getFeatures() {
+    return this.http.get<StoreFeatures>(this.API_ACCOUNTS + '/features')
   }
 
   upsertAccount(account: StoreAccount) {
-    this.http.post(this.API_ACCOUNTS + '/accounts', account).subscribe({
-      next: () => {
-        this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
-          next: (result: Accounts) => {
-            this._accounts.set(result)
-          },
-        })
-      },
-    })
+    return this.http.post(this.API_ACCOUNTS + '/accounts', account)
   }
 
-  removeAccounts(accounts: Accounts) {
-    this.http
-      .delete(this.API_ACCOUNTS + '/accounts', {
-        params: {
-          uuids: accounts.map((a) => a.uuid),
-        },
-      })
-      .subscribe({
-        next: () => {
-          this.http.get<Accounts>(this.API_ACCOUNTS + '/accounts').subscribe({
-            next: (result: Accounts) => {
-              this._accounts.set(result)
-            },
-          })
-        },
-      })
-  }
-
-  updateProfileAccounts(profile: Profile) {
-    const accounts = this._accounts()
-    accounts.forEach((account) => {
-      if (account.profiles.findIndex((p) => p.uuid === profile.uuid) !== -1) {
-        account.profiles = account.profiles.map((p) =>
-          p.uuid === profile.uuid ? profile : p
-        )
-        this.upsertAccount(account)
-      }
-    })
-  }
-
-  removeProfileAccounts(profile: Profile) {
-    const accounts = this._accounts()
-    accounts.forEach((account) => {
-      const index = account.profiles.findIndex((p) => p.uuid === profile.uuid)
-      if (index !== -1) {
-        account.profiles.splice(index, 1)
-        this.upsertAccount(account)
-      }
+  removeAccounts(accounts: StoreAccounts) {
+    return this.http.delete(this.API_ACCOUNTS + '/accounts', {
+      params: { uuids: accounts.map((a) => a.uuid) },
     })
   }
 
   addProfile(profile: Profile) {
-    this.http.post(this.API_ACCOUNTS + '/profiles', profile).subscribe({
-      next: (res) => {
-        this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
-          next: (result: Profiles) => {
-            this._profiles.set(result)
-          },
-        })
-      },
-    })
+    return this.http.post(this.API_ACCOUNTS + '/profiles', profile)
   }
 
   upsertProfile(profile: Profile) {
-    this.http
-      .put(
-        this.API_ACCOUNTS + '/profiles/' + profile.uuid + '/features',
-        {},
-        {
-          params: {
-            uuids: profile.features.map((f) => f.uuid),
-          },
-        }
-      )
-      .subscribe()
+    return this.http.put(
+      this.API_ACCOUNTS + '/profiles/' + profile.uuid + '/features',
+      {},
+      { params: { uuids: profile.features.map((f) => f.uuid) } }
+    )
   }
 
   removeProfile(profile: Profile) {
-    this.http
-      .delete(this.API_ACCOUNTS + '/profiles/', {
-        params: {
-          uuid: profile.uuid,
-        },
-      })
-      .subscribe({
-        next: () => {
-          this.http.get<Profiles>(this.API_ACCOUNTS + '/profiles').subscribe({
-            next: (result: Profiles) => {
-              this._profiles.set(result)
-            },
-          })
-        },
-      })
+    return this.http.delete(this.API_ACCOUNTS + '/profiles/', {
+      params: { uuid: profile.uuid },
+    })
   }
 }

@@ -3,7 +3,8 @@ import { effect, inject, Injectable, signal } from '@angular/core'
 import { Router } from '@angular/router'
 import { APP_CONFIG } from '@app/config'
 import { LoggedUser, Profile, UserProfile } from '@izylearn/shared/models'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { repositoryFeature } from '@izylearn/webapp/repository'
+import { Store } from '@ngrx/store'
 import { concatMap } from 'rxjs'
 
 import { v4 as uuid } from 'uuid'
@@ -12,7 +13,8 @@ import { v4 as uuid } from 'uuid'
   providedIn: 'root',
 })
 export class AuthService {
-  private s_repo = inject(IzyRepositoryService)
+  private store = inject(Store)
+  private allAccounts = this.store.selectSignal(repositoryFeature.selectAccounts)
   private router = inject(Router)
   private http = inject(HttpClient)
   private appConfig = inject<any>(APP_CONFIG)
@@ -72,7 +74,7 @@ export class AuthService {
         )
       )
       .subscribe((datas) => {
-        const account = this.s_repo.accounts().find((a) => a.uuid === datas.userProfile.uuid)
+        const account = this.allAccounts().find((a) => a.uuid === datas.userProfile.uuid)
         if (account) {
           this._loggedUser.set({
             avatar: account.avatar,
