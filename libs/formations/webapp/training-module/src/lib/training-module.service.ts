@@ -6,7 +6,8 @@ import {
   TrainingModule,
   TrainingModules,
 } from '@izylearn/shared/models'
-import { AuthStateService } from '@izylearn/webapp/authentication'
+import { authFeature } from '@izylearn/webapp/authentication'
+import { Store } from '@ngrx/store'
 import { catchError, lastValueFrom, map, of } from 'rxjs'
 
 @Injectable({
@@ -17,7 +18,8 @@ export class TrainingModuleService {
 
   private http = inject(HttpClient)
   private appConfig = inject<any>(APP_CONFIG)   // ← token : inject<any>(TOKEN)
-  private auth = inject(AuthStateService)
+  private store = inject(Store)
+  private loggedUser = this.store.selectSignal(authFeature.selectLoggedUser)
   private _modules = signal<TrainingModules>([])
   private BASE_URL = this.appConfig.apiFormationsBaseURL
 
@@ -57,7 +59,7 @@ export class TrainingModuleService {
         reviewers.length === 0
           ? module
           : ({
-              author: this.auth.getLoggedUser().uuid,
+            author: this.loggedUser()?.uuid ?? '',
               reviewers,
               reviewable: module,
             } as AbstractReviewable<TrainingModule>)

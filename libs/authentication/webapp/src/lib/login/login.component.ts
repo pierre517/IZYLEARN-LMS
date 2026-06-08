@@ -2,7 +2,9 @@ import { NgClass } from '@angular/common'
 import { Component, computed, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbInputModule, NbListModule } from '@nebular/theme'
-import { AuthStateService } from '../auth-state.service'
+import { Store } from '@ngrx/store'
+import { authActions } from '../store/auth.actions'
+import { authFeature } from '../store/auth.reducer'
 
 @Component({
     selector: 'izylearn-login',
@@ -19,29 +21,24 @@ import { AuthStateService } from '../auth-state.service'
     ],
 })
 export class LoginComponent {
-
-  private s_authState = inject(AuthStateService)
+  private store = inject(Store)
   username!: string
-
   password!: string
-
+  private errorMessage = this.store.selectSignal(authFeature.selectErrorMessage)
   message = computed(() =>
-    this.s_authState.errorMessage() !== ''
+    this.errorMessage() !== ''
       ? 'identifiants incorrects, veuillez recommencer...'
       : 'Veuillez vous connecter...'
   )
 
-
   connect(username: string, password: string) {
-    this.s_authState.login(username, password)
+    this.store.dispatch(authActions.login({ username, password }))
   }
 
   formControl(): boolean {
     return !(
-      this.username !== undefined &&
-      this.username !== '' &&
-      this.password !== undefined &&
-      this.password !== ''
+      this.username !== undefined && this.username !== '' &&
+      this.password !== undefined && this.password !== ''
     )
   }
 }

@@ -7,7 +7,7 @@ import {
   createClearAccount,
   Profiles,
 } from '@izylearn/shared/models'
-import { AuthService } from '@izylearn/webapp/authentication'
+import { authFeature } from '@izylearn/webapp/authentication'
 import { repositoryActions, repositoryFeature } from '@izylearn/webapp/repository'
 import { NbActionsModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbContextMenuModule, NbFormFieldModule, NbIconModule, NbInputModule, NbMenuItem, NbOptionModule, NbPosition, NbSelectModule, NbTagModule, NbTooltipModule } from '@nebular/theme'
 import { Store } from '@ngrx/store'
@@ -42,12 +42,13 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
 })
 export class PageAccountsComponent {
 
-  private s_auth = inject(AuthService)
+
   private store = inject(Store)
+  private loggedUser = this.store.selectSignal(authFeature.selectLoggedUser)
   // selectSignal() retourne un Signal<T> — utilisable directement dans computed()
   private allAccounts = this.store.selectSignal(repositoryFeature.selectAccounts)
   readonly accounts = computed(() =>
-    this.allAccounts().filter((a) => a.uuid !== this.s_auth.loggedUser()?.uuid))
+    this.allAccounts().filter((a) => a.uuid !== this.loggedUser()?.uuid))
   selectedAccounts: Accounts = []
   selectedAccount: Account = createClearAccount()
 

@@ -2,11 +2,11 @@ import { enableProdMode, importProvidersFrom } from '@angular/core'
 
 
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser'
+import { bootstrapApplication, BrowserModule } from '@angular/platform-browser'
 import { provideAnimations } from '@angular/platform-browser/animations'
 import { APP_CONFIG } from '@app/config'
 import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing'
-import { TokenizerInterceptor } from '@izylearn/webapp/authentication'
+import { authEffects, authFeature, TokenizerInterceptor } from '@izylearn/webapp/authentication'
 import { repositoryEffects, repositoryFeature } from '@izylearn/webapp/repository'
 import { NbEvaIconsModule } from '@nebular/eva-icons'
 import { NbDialogModule, NbGlobalPhysicalPosition, NbLayoutModule, NbMenuModule, NbSidebarModule, NbThemeModule, NbToastrModule } from '@nebular/theme'
@@ -49,6 +49,8 @@ bootstrapApplication(AppComponent, {
         provideHttpClient(withInterceptorsFromDi()),
         provideStore(),
         provideEffects(repositoryEffects),
+        provideEffects(authEffects),
+        provideState(authFeature),
         provideState(repositoryFeature),
         provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
     ]
