@@ -1,14 +1,15 @@
 import { enableProdMode, importProvidersFrom } from '@angular/core'
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic'
 
 
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { BrowserModule, bootstrapApplication } from '@angular/platform-browser'
+import { provideRouter, withEnabledBlockingInitialNavigation } from '@angular/router'
+import { APP_CONFIG } from '@app/config'
+import { InscriptionPageComponent, LandingComponent, inscriptionEffects, inscriptionFeature } from '@izylearn/website/pages'
+import { provideEffects } from '@ngrx/effects'
+import { provideState, provideStore } from '@ngrx/store'
+import { AppComponent } from './app/app.component'
 import { environment } from './environments/environment'
-import { AppComponent } from './app/app.component';
-import { LandingComponent, InscriptionPageComponent } from '@izylearn/website/pages';
-import { withEnabledBlockingInitialNavigation, provideRouter } from '@angular/router';
-import { withInterceptorsFromDi, provideHttpClient } from '@angular/common/http';
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { APP_CONFIG } from '@app/config';
 
 if (environment.production) {
   enableProdMode()
@@ -22,6 +23,9 @@ bootstrapApplication(AppComponent, {
             useValue: environment,
         },
         provideHttpClient(withInterceptorsFromDi()),
+        provideStore(),
+        provideEffects(inscriptionEffects),
+        provideState(inscriptionFeature),
         provideRouter([
             {
                 path: '',

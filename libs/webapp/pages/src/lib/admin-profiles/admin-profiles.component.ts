@@ -1,15 +1,14 @@
 import { NgFor, NgIf, NgStyle } from '@angular/common'
-import { Component, Signal, inject } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import {
   DefaultProfile,
   Feature,
-  Features,
   Profile,
-  Profiles,
   getProfile
 } from '@izylearn/shared/models'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { repositoryActions, repositoryFeature } from '@izylearn/webapp/repository'
 import { NbAccordionModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbIconModule, NbPopoverModule, NbTooltipModule } from '@nebular/theme'
+import { Store } from '@ngrx/store'
 
 @Component({
     selector: 'izylearn-admin-profiles',
@@ -30,9 +29,9 @@ import { NbAccordionModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbIc
     ],
 })
 export class AdminProfilesComponent {
-  private s_repo = inject(IzyRepositoryService)
-  profiles: Signal<Profiles> = this.s_repo.profiles
-  features: Signal<Features> = this.s_repo.features
+  private store = inject(Store)
+  profiles = this.store.selectSignal(repositoryFeature.selectProfiles)
+  features = this.store.selectSignal(repositoryFeature.selectFeatures)
 
   isAdmin(): string {
     return getProfile(DefaultProfile.ADMINISTRATOR).uuid
@@ -47,10 +46,10 @@ export class AdminProfilesComponent {
     const index = profile.features.findIndex((f) => f.uuid === feature.uuid)
     if (index === -1) profile.features.push(feature)
     else profile.features.splice(index, 1)
-    this.s_repo.upsertProfile(profile)
+    this.store.dispatch(repositoryActions.upsertProfile({ profile }))
   }
 
   remove(profile: Profile) {
-    this.s_repo.removeProfile(profile)
+    this.store.dispatch(repositoryActions.removeProfile({ profile }))
   }
 }

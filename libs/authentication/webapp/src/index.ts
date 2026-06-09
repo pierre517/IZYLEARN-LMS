@@ -1,8 +1,10 @@
-export * from './lib/auth-state.service'
-export * from './lib/auth.service'
 export * from './lib/authentication-webapp.module'
 export * from './lib/available.guard'
 export * from './lib/error-unavailable/error-unavailable.component'
 export * from './lib/login/login.component'
 export * from './lib/pages-account-logged.guard'
+export * from './lib/store/auth.actions'
+export * from './lib/store/auth.effects'
+export * from './lib/store/auth.reducer'
 export * from './lib/tokenizer.interceptor'
+

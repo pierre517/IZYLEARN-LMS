@@ -1,5 +1,5 @@
 import { NgClass, NgFor, NgIf, NgStyle } from '@angular/common'
-import { Component, computed, inject, Signal } from '@angular/core'
+import { Component, computed, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
   Account,
@@ -7,9 +7,10 @@ import {
   createClearAccount,
   Profiles,
 } from '@izylearn/shared/models'
-import { AuthService } from '@izylearn/webapp/authentication'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { authFeature } from '@izylearn/webapp/authentication'
+import { repositoryActions, repositoryFeature } from '@izylearn/webapp/repository'
 import { NbActionsModule, NbButtonModule, NbCardModule, NbCheckboxModule, NbContextMenuModule, NbFormFieldModule, NbIconModule, NbInputModule, NbMenuItem, NbOptionModule, NbPosition, NbSelectModule, NbTagModule, NbTooltipModule } from '@nebular/theme'
+import { Store } from '@ngrx/store'
 import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component'
 
 @Component({
@@ -41,15 +42,17 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
 })
 export class PageAccountsComponent {
 
-  private s_auth = inject(AuthService)
-  private s_repo = inject(IzyRepositoryService)
 
-  readonly accounts: Signal<Accounts> = computed(() =>
-    this.s_repo.accounts().filter((a) => a.uuid !== this.s_auth.loggedUser()?.uuid))
+  private store = inject(Store)
+  private loggedUser = this.store.selectSignal(authFeature.selectLoggedUser)
+  // selectSignal() retourne un Signal<T> — utilisable directement dans computed()
+  private allAccounts = this.store.selectSignal(repositoryFeature.selectAccounts)
+  readonly accounts = computed(() =>
+    this.allAccounts().filter((a) => a.uuid !== this.loggedUser()?.uuid))
   selectedAccounts: Accounts = []
   selectedAccount: Account = createClearAccount()
 
-  profiles: Signal<Profiles> = this.s_repo.profiles
+  profiles = this.store.selectSignal(repositoryFeature.selectProfiles)
   affectedProfiles: Profiles = []
   textSearch = ''
   processing: NbMenuItem[] = [
@@ -80,7 +83,7 @@ export class PageAccountsComponent {
     console.log()
   }
   removeAccounts() {
-    this.s_repo.removeAccounts(this.selectedAccounts)
+    this.store.dispatch(repositoryActions.removeAccounts({ accounts: this.selectedAccounts }))
   }
 
   accountDetail(event: Event, account: Account) {
@@ -104,6 +107,6 @@ export class PageAccountsComponent {
 
   save() {
     this.selectedAccount.profiles = this.affectedProfiles
-    this.s_repo.upsertAccount(this.selectedAccount)
+    this.store.dispatch(repositoryActions.upsertAccount({ account: this.selectedAccount }))
   }
 }

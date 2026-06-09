@@ -2,6 +2,11 @@ import { NgClass, NgFor, NgIf } from '@angular/common'
 import { Component, Input, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbIconModule, NbInputModule, NbOptionModule, NbSelectModule, NbTabsetModule, NbTagComponent, NbTagInputAddEvent, NbTagModule, NbTooltipModule } from '@nebular/theme'
+import { Actions, ofType } from '@ngrx/effects'
+import { Store } from '@ngrx/store'
+import { take } from 'rxjs'
+import { modulesActions } from '../store/modules.actions'
+import { modulesFeature } from '../store/modules.reducer'
 import { TrainingModuleService } from '../training-module.service'
 
 @Component({
@@ -28,20 +33,26 @@ import { TrainingModuleService } from '../training-module.service'
 })
 export class FormTrainingModuleComponent {
   private s_module = inject(TrainingModuleService)
+  private store = inject(Store)
+  private actions$ = inject(Actions)
   protected dialogRef = inject<NbDialogRef<any>>(NbDialogRef)
   @Input() module = this.s_module.clearModule()
-  modules = this.s_module.modules
+  modules = this.store.selectSignal(modulesFeature.selectModules)
 
   autovalidate = true
-
   reviewers: string[] = []
 
   create() {
-    this.s_module.add(this.module, this.reviewers).then(() => {
+    this.store.dispatch(modulesActions.addModule({ module: this.module, reviewers: this.reviewers }))
+    this.actions$.pipe(
+      ofType(modulesActions.addModuleSuccess, modulesActions.addModuleFailure),
+      take(1)
+    ).subscribe(() => {
       this.clear()
       this.dialogRef.close()
     })
   }
+
   clear() {
     this.module = this.s_module.clearModule()
   }

@@ -2,38 +2,57 @@ import { CommonModule } from '@angular/common'
 import { HttpClientModule } from '@angular/common/http'
 import { Component, inject } from '@angular/core'
 import { FormsModule, NgForm } from '@angular/forms'
-import { InscriptionService } from './services/inscription.service'
+import { Candidacy, createNewCandidacy } from '@izylearn/shared/models'
+import { Store } from '@ngrx/store'
+import { inscriptionActions } from '../store/inscription.actions'
+import { inscriptionFeature } from '../store/inscription.reducer'
 
 @Component({
   selector: 'izylearn-form-inscription',
   templateUrl: './form-inscription.component.html',
   styleUrls: ['./form-inscription.component.scss'],
-  standalone:true, imports: [HttpClientModule, CommonModule,FormsModule],providers:[InscriptionService]
+  standalone: true,
+  imports: [HttpClientModule, CommonModule, FormsModule],
 })
-export class FormInscriptionComponent{
-  private inscriptionService = inject(InscriptionService)
+export class FormInscriptionComponent {
+  private store = inject(Store)
 
-  trainings = this.inscriptionService.trainings
-  message = this.inscriptionService.responseAPI
+  trainings = this.store.selectSignal(inscriptionFeature.selectTrainings)
+  message = this.store.selectSignal(inscriptionFeature.selectResponseAPI)
 
+  lastname = ''
+  firstname = ''
+  tel = ''
+  mail = ''
+  num = ''
+  street = ''
+  complement = ''
+  postal = ''
+  town = ''
+  uuidTraining = ''
+  info = ''
 
-  lastname=""
-  firstname=""
-  tel=""
-  mail=""
-  num=""
-  street=""
-  complement=""
-  postal=""
-  town=""
-  uuidTraining=""
-  info=""
-  /**
-   * methode liée au bouton validation
-   * @param form a revoir, je ne recup plus les info la
-   */
-  onSubmitForm(form: NgForm){
-    this.inscriptionService.createCandidacy(form)
+  onSubmitForm(form: NgForm) {
+    const candidacy: Candidacy = {
+      ...createNewCandidacy(),
+      lastname: form.value.lastname,
+      firstname: form.value.firstname,
+      email: form.value.mail,
+      tel: form.value.tel,
+      adress:
+        form.value.num +
+        '/' +
+        form.value.street +
+        '/' +
+        form.value.complement +
+        '/' +
+        form.value.town +
+        '/' +
+        form.value.postal,
+      uuidTraining: form.value.uuidTraining,
+      info: form.value.info,
+    }
+    this.store.dispatch(inscriptionActions.sendCandidacy({ candidacy }))
   }
 
 

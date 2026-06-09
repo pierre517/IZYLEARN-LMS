@@ -1,9 +1,10 @@
 import { NgClass, NgFor } from '@angular/common'
-import { Component, Signal, inject } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { Feature, Features, Profile } from '@izylearn/shared/models'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { Feature, Profile } from '@izylearn/shared/models'
+import { repositoryActions, repositoryFeature } from '@izylearn/webapp/repository'
 import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbInputModule, NbTooltipModule } from '@nebular/theme'
+import { Store } from '@ngrx/store'
 
 @Component({
     selector: 'izylearn-profile-form',
@@ -22,7 +23,7 @@ import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbInputMod
     ],
 })
 export class ProfileFormComponent {
-  private s_repo = inject(IzyRepositoryService)
+  private store = inject(Store)
   protected dialog = inject<NbDialogRef<any>>(NbDialogRef)
   profile: Profile = {
     color: '',
@@ -30,14 +31,14 @@ export class ProfileFormComponent {
     features: [],
     uuid: '',
   }
-  features: Signal<Features> = this.s_repo.features
+  features = this.store.selectSignal(repositoryFeature.selectFeatures)
 
 
   isFormValid(): boolean {
     return this.profile.designation !== '' && this.profile.color !== ''
   }
   addProfile(next: boolean) {
-    this.s_repo.addProfile(this.profile)
+    this.store.dispatch(repositoryActions.addProfile({ profile: this.profile }))
     if (!next) this.dialog.close()
   }
   clear() {

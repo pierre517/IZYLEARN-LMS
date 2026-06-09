@@ -3,9 +3,11 @@ import { Component, inject, signal } from '@angular/core'
 import { TrainingModule } from '@izylearn/shared/models'
 import {
   FormTrainingModuleComponent,
-  TrainingModuleService,
+  modulesActions,
+  modulesFeature,
 } from '@izylearn/webapp/training-module'
 import { NbButtonModule, NbCardModule, NbDialogService, NbIconModule, NbMenuService, NbPopoverModule, NbTooltipModule } from '@nebular/theme'
+import { Store } from '@ngrx/store'
 import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format-fr.pipe'
 
 @Component({
@@ -24,10 +26,10 @@ import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format
     ],
 })
 export class TrainingModulesComponent {
-  private s_module = inject(TrainingModuleService)
+  private store = inject(Store)
   private menu = inject(NbMenuService)
   private s_dialog = inject(NbDialogService)
-  modules = this.s_module.modules
+  modules = this.store.selectSignal(modulesFeature.selectModules)
   selected = signal<TrainingModule | undefined>(undefined)
 
   select(module: TrainingModule) {
@@ -40,7 +42,6 @@ export class TrainingModulesComponent {
       },
     })
   }
-
   switchVersion(module: TrainingModule) {
     console.log('version up')
   }
@@ -48,6 +49,6 @@ export class TrainingModulesComponent {
     console.log('archiver')
   }
   remove(module: TrainingModule) {
-    this.s_module.remove(module.uuid)
+    this.store.dispatch(modulesActions.removeModule({ uuid: module.uuid }))
   }
 }

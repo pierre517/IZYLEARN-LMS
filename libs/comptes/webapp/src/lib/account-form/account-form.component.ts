@@ -1,9 +1,10 @@
 import { NgClass, NgFor } from '@angular/common'
-import { Component, inject, Input, Signal } from '@angular/core'
+import { Component, inject, Input } from '@angular/core' // ← Signal supprimé
 import { FormsModule } from '@angular/forms'
-import { Account, createClearAccount, Profiles } from '@izylearn/shared/models'
-import { IzyRepositoryService } from '@izylearn/webapp/repository'
+import { Account, createClearAccount } from '@izylearn/shared/models'
+import { repositoryActions, repositoryFeature } from '@izylearn/webapp/repository' // ← IzyRepositoryService remplacé
 import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbIconModule, NbInputModule, NbOptionModule, NbSelectModule, NbTooltipModule } from '@nebular/theme'
+import { Store } from '@ngrx/store' // ← nouveau
 import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/avatar/avatar.component'
 
 @Component({
@@ -28,9 +29,9 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
 })
 export class AccountFormComponent {
   protected dialog = inject<NbDialogRef<any>>(NbDialogRef)
-  private s_repo = inject(IzyRepositoryService)
+  private store = inject(Store)                                     // ← s_repo remplacé
   @Input() account: Account = createClearAccount()
-  profiles: Signal<Profiles> = this.s_repo.profiles
+  profiles = this.store.selectSignal(repositoryFeature.selectProfiles)  // ← type inféré, Signal<> supprimé
   isReviewer = true
 
   updateForm(profile: any) {
@@ -51,7 +52,7 @@ export class AccountFormComponent {
 
   addAccount(next: boolean) {
     this.account.creation = new Date()
-    this.s_repo.upsertAccount(this.account)
+    this.store.dispatch(repositoryActions.upsertAccount({ account: this.account }))  // ← dispatch remplace upsertAccount
     this.clear()
     if (!next) this.dialog.close()
   }
