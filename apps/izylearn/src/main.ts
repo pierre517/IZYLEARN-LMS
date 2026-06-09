@@ -8,6 +8,7 @@ import { APP_CONFIG } from '@app/config'
 import { ReviewInterceptor } from '@izylearn/relecture/webapp/reviewing'
 import { authEffects, authFeature, TokenizerInterceptor } from '@izylearn/webapp/authentication'
 import { repositoryEffects, repositoryFeature } from '@izylearn/webapp/repository'
+import { modulesEffects, modulesFeature } from '@izylearn/webapp/training-module'
 import { NbEvaIconsModule } from '@nebular/eva-icons'
 import { NbDialogModule, NbGlobalPhysicalPosition, NbLayoutModule, NbMenuModule, NbSidebarModule, NbThemeModule, NbToastrModule } from '@nebular/theme'
 import { provideEffects } from '@ngrx/effects'
@@ -53,6 +54,8 @@ bootstrapApplication(AppComponent, {
         provideState(authFeature),
         provideState(repositoryFeature),
         provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
+        provideEffects(modulesEffects),
+        provideState(modulesFeature),
     ]
 })
   .catch((err) => console.error(err));
