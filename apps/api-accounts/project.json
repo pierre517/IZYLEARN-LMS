@@ -11,11 +11,12 @@
       }
     },
     "build": {
-      "executor": "@nrwl/webpack:webpack",
+      "executor": "@nx/webpack:webpack",
       "outputs": ["{options.outputPath}"],
       "options": {
         "target": "node",
         "compiler": "tsc",
+        "isolatedConfig": false,
         "outputPath": "dist/apps/api-accounts",
         "main": "apps/api-accounts/src/main.ts",
         "tsConfig": "apps/api-accounts/tsconfig.app.json",

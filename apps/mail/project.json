@@ -5,11 +5,12 @@
   "projectType": "application",
   "targets": {
     "build": {
-      "executor": "@nrwl/webpack:webpack",
+      "executor": "@nx/webpack:webpack",
       "outputs": ["{options.outputPath}"],
       "options": {
         "target": "node",
         "compiler": "tsc",
+        "isolatedConfig": false,
         "outputPath": "dist/apps/mail",
         "main": "apps/mail/src/main.ts",
         "tsConfig": "apps/mail/tsconfig.app.json",
