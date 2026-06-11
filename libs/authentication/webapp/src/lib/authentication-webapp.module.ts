@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common'
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { NgModule } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
@@ -14,9 +14,7 @@ import {
 import { ErrorUnavailableComponent } from './error-unavailable/error-unavailable.component'
 import { LoginComponent } from './login/login.component'
 
-@NgModule({
-    imports: [
-        CommonModule,
+@NgModule({ exports: [LoginComponent, ErrorUnavailableComponent], imports: [CommonModule,
         NbButtonModule,
         NbCardModule,
         NbInputModule,
@@ -28,9 +26,5 @@ import { LoginComponent } from './login/login.component'
             hasBackdrop: true,
         }),
         FormsModule,
-        HttpClientModule,
-        LoginComponent, ErrorUnavailableComponent,
-    ],
-    exports: [LoginComponent, ErrorUnavailableComponent],
-})
+        LoginComponent, ErrorUnavailableComponent], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AuthenticationWebappModule {}

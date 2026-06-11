@@ -1,10 +1,4 @@
-import {
-  HttpEvent,
-  HttpHandler,
-  HttpInterceptor,
-  HttpRequest,
-  HttpResponse,
-} from '@angular/common/http'
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HttpResponse } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
 import { ActivatedRoute, UrlSegment } from '@angular/router'
 import { NbToastrService } from '@nebular/theme'
