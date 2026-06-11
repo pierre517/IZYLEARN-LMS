@@ -5,7 +5,7 @@
   "projectType": "application",
   "targets": {
     "run": {
-      "executor": "@nrwl/workspace:run-commands",
+      "executor": "@nx/workspace:run-commands",
       "options": {
         "commands": "node ~/izylearn/dist/apps/api-accounts/main.js"
       }
@@ -42,7 +42,7 @@
       }
     },
     "serve": {
-      "executor": "@nrwl/js:node",
+      "executor": "@nx/js:node",
       "options": {
         "buildTarget": "api-accounts:build"
       },

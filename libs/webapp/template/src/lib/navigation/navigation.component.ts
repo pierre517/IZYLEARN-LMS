@@ -1,3 +1,4 @@
+import { NgIf } from '@angular/common'
 import { Component, effect, inject, OnInit } from '@angular/core'
 import { Router } from '@angular/router'
 import {
@@ -16,6 +17,7 @@ import { Store } from '@ngrx/store'
     styleUrls: ['./navigation.component.scss'],
     standalone: true,
     imports: [
+      NgIf,
         NbActionsModule,
         NbContextMenuModule,
         NbUserModule,
