@@ -34,6 +34,7 @@
     <div class="col">
       <nb-actions class="justify-content-end" style="margin-right: 1.15em">
         <nb-action
+          *ngIf="profiles.length > 0"
           [nbContextMenu]="profiles"
           nbContextMenuTag="switchProfiles"
           icon="people-outline"
