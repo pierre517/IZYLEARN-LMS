@@ -2363,17 +2363,17 @@
   resolved "https://registry.yarnpkg.com/@lukeed/csprng/-/csprng-1.1.0.tgz#1e3e4bd05c1cc7a0b2ddbd8a03f39f6e4b5e6cfe"
   integrity sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==
 
-"@nebular/eva-icons@9.1.0-rc.8":
-  version "9.1.0-rc.8"
-  resolved "https://registry.yarnpkg.com/@nebular/eva-icons/-/eva-icons-9.1.0-rc.8.tgz#c9c7dbf6d44e53144feb8bda8ed0690c463c87b7"
-  integrity sha512-XGU0DbMzv8H/akFhleBHSjsZmo+WX3WCs9hsVOKnxku+IfCEw+c2bU+K1MB6BGqm1chmhmIv3jKEGMoSH5JHfg==
+"@nebular/eva-icons@12.0.0":
+  version "12.0.0"
+  resolved "https://registry.yarnpkg.com/@nebular/eva-icons/-/eva-icons-12.0.0.tgz#acf0b3102f4c5aa300f3b9793d800daedf706c1c"
+  integrity sha512-YB2xGhRyhgvppvZ+I9hGS5q8LS3u0gOKml3KYeDMA/Rf8h3erFVn5ZEK/KBqoVh9khIY6OHj305RqiLXA25j7Q==
   dependencies:
     tslib "^2.3.0"
 
-"@nebular/theme@9.1.0-rc.8":
-  version "9.1.0-rc.8"
-  resolved "https://registry.yarnpkg.com/@nebular/theme/-/theme-9.1.0-rc.8.tgz#208f3a071ab888a6648b717498b0e72fc683eb9b"
-  integrity sha512-kml9ynB1CSEv+FrI6YHkLo2QmF37LKLpXJz34O5kYWZZAQrbtWmzjV6v2ny9WvrGf1+RaZY1BVe2x5wZIZzeZg==
+"@nebular/theme@12.0.0":
+  version "12.0.0"
+  resolved "https://registry.yarnpkg.com/@nebular/theme/-/theme-12.0.0.tgz#38e621a44e578a41a1ed4e0d150b8b05802947d1"
+  integrity sha512-CHmOUODjKxBNHc0LD2Rct5nGkseErMHQuLY5lwXFTbQ7oD/TZTWbFGurFYJShppFF+9Q6qJGodJ+nI6mTUQYBQ==
   dependencies:
     tslib "^2.3.0"
 
