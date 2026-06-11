@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common'
-import { HttpClientModule } from '@angular/common/http'
 import { Component, inject } from '@angular/core'
 import { FormsModule, NgForm } from '@angular/forms'
 import { Candidacy, createNewCandidacy } from '@izylearn/shared/models'
@@ -12,7 +11,7 @@ import { inscriptionFeature } from '../store/inscription.reducer'
   templateUrl: './form-inscription.component.html',
   styleUrls: ['./form-inscription.component.scss'],
   standalone: true,
-  imports: [HttpClientModule, CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule],
 })
 export class FormInscriptionComponent {
   private store = inject(Store)

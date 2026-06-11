@@ -1,10 +1,4 @@
-import {
-  HttpEvent,
-  HttpHandler,
-  HttpInterceptor,
-  HttpParams,
-  HttpRequest,
-} from '@angular/common/http'
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpParams, HttpRequest } from '@angular/common/http'
 import { inject, Injectable } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import { AbstractReviewable, isReviewable } from '@izylearn/shared/models'

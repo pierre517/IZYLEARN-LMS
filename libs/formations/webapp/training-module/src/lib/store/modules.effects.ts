@@ -3,7 +3,8 @@ import { inject } from '@angular/core'
 import { APP_CONFIG } from '@app/config'
 import { AbstractReviewable, TrainingModule, TrainingModules } from '@izylearn/shared/models'
 import { authFeature } from '@izylearn/webapp/authentication'
-import { Actions, ROOT_EFFECTS_INIT, concatLatestFrom, createEffect, ofType } from '@ngrx/effects'
+import { Actions, ROOT_EFFECTS_INIT, createEffect, ofType } from '@ngrx/effects'
+import { concatLatestFrom } from '@ngrx/operators'
 import { Store } from '@ngrx/store'
 import { catchError, map, of, switchMap } from 'rxjs'
 import { modulesActions } from './modules.actions'
@@ -39,7 +40,7 @@ export const addModule$ = createEffect(
       concatLatestFrom(() => store.select(authFeature.selectLoggedUser)),
       concatLatestFrom(() => store.select(modulesFeature.selectModules)),
       switchMap(([[{ module, reviewers }, loggedUser], modules]) => {
-        if (modules.find((m) => m.designation === module.designation) !== undefined) {
+        if (modules.find((m: TrainingModule) => m.designation === module.designation) !== undefined) {
           return of(modulesActions.addModuleFailure({ error: 'Module déjà existant' }))
         }
         const data: TrainingModule | AbstractReviewable<TrainingModule> =
