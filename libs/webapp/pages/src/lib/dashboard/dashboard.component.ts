@@ -9,8 +9,7 @@ import { WidgetComponent } from '../../../../widgets/src/lib/widget/widget.compo
     selector: 'izylearn-page-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
-    standalone: true,
-    imports: [WidgetComponent, NbCardModule],
+    imports: [WidgetComponent, NbCardModule]
 })
 export class DashboardComponent {
   dimensions = {

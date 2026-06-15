@@ -5,8 +5,7 @@ import { NbCardModule } from '@nebular/theme'
     selector: 'izylearn-user-settings',
     templateUrl: './user-settings.component.html',
     styleUrls: ['./user-settings.component.scss'],
-    standalone: true,
-    imports: [NbCardModule],
+    imports: [NbCardModule]
 })
 export class UserSettingsComponent implements OnInit {
 

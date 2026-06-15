@@ -17,7 +17,6 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
     selector: 'izylearn-accounts',
     templateUrl: './page-accounts.component.html',
     styleUrls: ['./page-accounts.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NgClass,
@@ -37,8 +36,7 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
         AvatarComponent,
         NbSelectModule,
         NbOptionModule,
-
-    ],
+    ]
 })
 export class PageAccountsComponent {
 

@@ -1,0 +1,995 @@
+[NX Daemon Server] - 2026-06-15T13:44:37.519Z - Started listening on: /tmp/2a94e2045fa34ce56b71/d.sock
+[NX Daemon Server] - 2026-06-15T13:44:37.521Z - [WATCHER]: Subscribed to changes within: /home/pierre/docs/izylearn (native)
+[NX Daemon Server] - 2026-06-15T13:44:37.529Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:37.531Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-06-15T13:44:37.550Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:37.550Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:37.552Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:37.563Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:37.701Z - Time taken for 'Load Nx Plugin: /home/pierre/docs/izylearn/node_modules/nx/src/plugins/package-json' 143.2207010006532ms
+[NX Daemon Server] - 2026-06-15T13:44:37.701Z - Time taken for 'Load Nx Plugin: /home/pierre/docs/izylearn/node_modules/nx/src/plugins/project-json/build-nodes/project-json' 141.8191529996693ms
+[NX Daemon Server] - 2026-06-15T13:44:37.710Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-06-15T13:44:37.711Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:44:37.711Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:44:37.726Z - Time taken for 'loadNxPlugins' 156.10435499995947ms
+[NX Daemon Server] - 2026-06-15T13:44:38.239Z - Time taken for 'build-project-configs' 506.1995130004361ms
+[NX Daemon Server] - 2026-06-15T13:44:38.537Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-06-15T13:44:38.539Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:38.542Z - Time taken for 'total for creating and serializing project graph' 986.5883369995281ms
+[NX Daemon Server] - 2026-06-15T13:44:38.546Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:38.546Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 987. Response time: 7.
+[NX Daemon Server] - 2026-06-15T13:44:38.552Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:38.553Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:38.685Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:38.686Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:38.687Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:38.689Z - Time taken for 'total for creating and serializing project graph' 0.4899240005761385ms
+[NX Daemon Server] - 2026-06-15T13:44:38.689Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:38.690Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:38.690Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:38.695Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:38.696Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:38.698Z - Time taken for 'total for creating and serializing project graph' 0.31275499984622ms
+[NX Daemon Server] - 2026-06-15T13:44:38.699Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:38.699Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:38.704Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:39.707Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:44:39.708Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:39.709Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:39.711Z - Time taken for 'total for creating and serializing project graph' 0.2906349999830127ms
+[NX Daemon Server] - 2026-06-15T13:44:39.711Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:39.712Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:39.712Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:39.717Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:39.718Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:39.817Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:39.818Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:39.821Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:39.822Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:39.822Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:39.824Z - Time taken for 'total for creating and serializing project graph' 0.30615399964153767ms
+[NX Daemon Server] - 2026-06-15T13:44:39.825Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:39.826Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:44:39.830Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:39.830Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:39.832Z - Time taken for 'total for creating and serializing project graph' 0.2107179993763566ms
+[NX Daemon Server] - 2026-06-15T13:44:39.833Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:39.833Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:39.837Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:43.842Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:44:43.843Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:43.843Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:43.845Z - Time taken for 'total for creating and serializing project graph' 0.28405300062149763ms
+[NX Daemon Server] - 2026-06-15T13:44:43.845Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:43.846Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:43.846Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:43.851Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:43.852Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:43.960Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:43.961Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:43.962Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:43.962Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:43.964Z - Time taken for 'total for creating and serializing project graph' 0.2664900003001094ms
+[NX Daemon Server] - 2026-06-15T13:44:43.964Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:43.965Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:43.965Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:43.970Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:43.970Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:43.972Z - Time taken for 'total for creating and serializing project graph' 0.20940899942070246ms
+[NX Daemon Server] - 2026-06-15T13:44:43.973Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:43.973Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:43.978Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:52.235Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:44:52.237Z - [WATCHER]: package.json was modified
+[NX Daemon Server] - 2026-06-15T13:44:52.238Z - [REQUEST]: Responding to the client. File watch changed
+[NX Daemon Server] - 2026-06-15T13:44:52.238Z - Done responding to the client File watch changed
+[NX Daemon Server] - 2026-06-15T13:44:52.238Z - Handled FILE-WATCH-CHANGED. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:44:52.239Z - Time taken for 'changed-projects' 0.6709659993648529ms
+[NX Daemon Server] - 2026-06-15T13:44:52.339Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-06-15T13:44:52.339Z - [REQUEST]: package.json
+[NX Daemon Server] - 2026-06-15T13:44:52.339Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:44:52.349Z - Time taken for 'hash changed files from watcher' 1.0988679993897676ms
+[NX Daemon Server] - 2026-06-15T13:44:52.373Z - Time taken for 'build-project-configs' 21.61106999963522ms
+[NX Daemon Server] - 2026-06-15T13:44:52.424Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-06-15T13:44:52.425Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX Daemon Server] - 2026-06-15T13:44:52.425Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-06-15T13:44:52.425Z - Time taken for 'total execution time for createProjectGraph()' 38.86754900030792ms
+[NX Daemon Server] - 2026-06-15T13:44:52.981Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:44:52.982Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:52.982Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:52.985Z - Time taken for 'total for creating and serializing project graph' 0.2723989998921752ms
+[NX Daemon Server] - 2026-06-15T13:44:52.985Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:52.986Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:52.986Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:44:52.991Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:52.992Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:53.113Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:53.114Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:53.115Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:53.115Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.117Z - Time taken for 'total for creating and serializing project graph' 0.23442899994552135ms
+[NX Daemon Server] - 2026-06-15T13:44:53.117Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:53.118Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.118Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:53.123Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:53.123Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.126Z - Time taken for 'total for creating and serializing project graph' 0.2510479995980859ms
+[NX Daemon Server] - 2026-06-15T13:44:53.126Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.126Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:53.131Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:53.243Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:44:53.244Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:53.244Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.247Z - Time taken for 'total for creating and serializing project graph' 0.495363000780344ms
+[NX Daemon Server] - 2026-06-15T13:44:53.247Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:53.249Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.249Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-06-15T13:44:53.256Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:53.257Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:53.438Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:53.439Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:53.439Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:53.440Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.445Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.446Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 6.
+[NX Daemon Server] - 2026-06-15T13:44:53.446Z - Time taken for 'total for creating and serializing project graph' 0.3329849997535348ms
+[NX Daemon Server] - 2026-06-15T13:44:53.446Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:53.450Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:53.450Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.453Z - Time taken for 'total for creating and serializing project graph' 0.3940439997240901ms
+[NX Daemon Server] - 2026-06-15T13:44:53.453Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:53.453Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:53.460Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:54.464Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:44:54.464Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:54.465Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:54.466Z - Time taken for 'total for creating and serializing project graph' 0.2246539993211627ms
+[NX Daemon Server] - 2026-06-15T13:44:54.467Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:54.467Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:54.467Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:44:54.471Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:54.472Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:54.586Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:54.587Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:54.588Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:54.588Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:54.590Z - Time taken for 'total for creating and serializing project graph' 0.23486199975013733ms
+[NX Daemon Server] - 2026-06-15T13:44:54.591Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:54.593Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:54.593Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-06-15T13:44:54.598Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:54.598Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:54.601Z - Time taken for 'total for creating and serializing project graph' 0.47493600007146597ms
+[NX Daemon Server] - 2026-06-15T13:44:54.602Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:54.602Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:44:54.606Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:58.609Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:44:58.610Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:58.610Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:58.613Z - Time taken for 'total for creating and serializing project graph' 0.29415700025856495ms
+[NX Daemon Server] - 2026-06-15T13:44:58.613Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:58.614Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:58.614Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:44:58.619Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:44:58.620Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:44:58.741Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:58.743Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:44:58.744Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:58.744Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:58.746Z - Time taken for 'total for creating and serializing project graph' 0.2964989999309182ms
+[NX Daemon Server] - 2026-06-15T13:44:58.747Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:44:58.747Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:58.747Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:58.752Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:44:58.753Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:44:58.755Z - Time taken for 'total for creating and serializing project graph' 0.29379899986088276ms
+[NX Daemon Server] - 2026-06-15T13:44:58.756Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:44:58.756Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:44:58.760Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:45:06.675Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:45:06.676Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:45:06.676Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-06-15T13:45:06.676Z - [WATCHER]: Stopping the watcher for /home/pierre/docs/izylearn (sources)
+[NX Daemon Server] - 2026-06-15T13:45:06.676Z - [WATCHER]: Stopping the watcher for /home/pierre/docs/izylearn (outputs)
+[NX Daemon Server] - 2026-06-15T13:45:08.402Z - Started listening on: /tmp/2a94e2045fa34ce56b71/d.sock
+[NX Daemon Server] - 2026-06-15T13:45:08.404Z - [WATCHER]: Subscribed to changes within: /home/pierre/docs/izylearn (native)
+[NX Daemon Server] - 2026-06-15T13:45:08.413Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:45:08.414Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-06-15T13:45:08.430Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:45:08.431Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:45:08.433Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:45:08.446Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:45:08.588Z - Time taken for 'Load Nx Plugin: /home/pierre/docs/izylearn/node_modules/nx/src/plugins/project-json/build-nodes/project-json' 145.13985600043088ms
+[NX Daemon Server] - 2026-06-15T13:45:08.600Z - Time taken for 'Load Nx Plugin: /home/pierre/docs/izylearn/node_modules/nx/src/plugins/package-json' 160.18373099993914ms
+[NX Daemon Server] - 2026-06-15T13:45:08.608Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-06-15T13:45:08.609Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:45:08.609Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:45:08.631Z - Time taken for 'loadNxPlugins' 172.41137900017202ms
+[NX Daemon Server] - 2026-06-15T13:45:08.904Z - Time taken for 'build-project-configs' 266.4228109996766ms
+[NX Daemon Server] - 2026-06-15T13:45:08.978Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-06-15T13:45:08.980Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:45:08.983Z - Time taken for 'total for creating and serializing project graph' 547.0189309995621ms
+[NX Daemon Server] - 2026-06-15T13:45:08.986Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:45:08.986Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 547. Response time: 6.
+[NX Daemon Server] - 2026-06-15T13:45:08.993Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:45:08.994Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:45:09.139Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:45:09.140Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:45:09.140Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:45:09.143Z - Time taken for 'total for creating and serializing project graph' 0.4725140007212758ms
+[NX Daemon Server] - 2026-06-15T13:45:09.143Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:45:09.144Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:45:09.144Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:45:09.150Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:45:09.150Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:45:09.152Z - Time taken for 'total for creating and serializing project graph' 0.3137530004605651ms
+[NX Daemon Server] - 2026-06-15T13:45:09.153Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:45:09.153Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:45:09.158Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:46:41.687Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:46:41.687Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-06-15T13:46:50.765Z - Started listening on: /tmp/2a94e2045fa34ce56b71/d.sock
+[NX Daemon Server] - 2026-06-15T13:46:50.767Z - [WATCHER]: Subscribed to changes within: /home/pierre/docs/izylearn (native)
+[NX Daemon Server] - 2026-06-15T13:46:50.769Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:46:50.769Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:46:50.771Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:46:50.772Z - [REQUEST]: Responding to the client. Shutdown initiated
+[NX Daemon Server] - 2026-06-15T13:46:50.772Z - Done responding to the client Shutdown initiated
+[NX Daemon Server] - 2026-06-15T13:46:50.772Z - Handled FORCE_SHUTDOWN. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:46:50.773Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-06-15T13:46:50.773Z - [WATCHER]: Stopping the watcher for /home/pierre/docs/izylearn (sources)
+[NX Daemon Server] - 2026-06-15T13:46:50.773Z - [WATCHER]: Stopping the watcher for /home/pierre/docs/izylearn (outputs)
+[NX Daemon Server] - 2026-06-15T13:47:07.577Z - Started listening on: /tmp/2a94e2045fa34ce56b71/d.sock
+[NX Daemon Server] - 2026-06-15T13:47:07.579Z - [WATCHER]: Subscribed to changes within: /home/pierre/docs/izylearn (native)
+[NX Daemon Server] - 2026-06-15T13:47:07.580Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:07.581Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-06-15T13:47:07.594Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:07.595Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:07.596Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:07.605Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:07.720Z - Time taken for 'Load Nx Plugin: /home/pierre/docs/izylearn/node_modules/nx/src/plugins/js' 123.02300199959427ms
+[NX Daemon Server] - 2026-06-15T13:47:07.722Z - Time taken for 'Load Nx Plugin: /home/pierre/docs/izylearn/node_modules/nx/src/plugins/project-json/build-nodes/project-json' 119.66359900031239ms
+[NX Daemon Server] - 2026-06-15T13:47:07.725Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-06-15T13:47:07.725Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:47:07.725Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:47:07.738Z - Time taken for 'loadNxPlugins' 127.00402700062841ms
+[NX Daemon Server] - 2026-06-15T13:47:07.777Z - Time taken for 'build-project-configs' 27.20363000035286ms
+[NX Daemon Server] - 2026-06-15T13:47:08.035Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-06-15T13:47:08.037Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:08.040Z - Time taken for 'total for creating and serializing project graph' 440.9418250005692ms
+[NX Daemon Server] - 2026-06-15T13:47:08.041Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:08.041Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 441. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:47:08.048Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:47:08.049Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:47:08.176Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:08.176Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:08.177Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:08.179Z - Time taken for 'total for creating and serializing project graph' 0.24461300019174814ms
+[NX Daemon Server] - 2026-06-15T13:47:08.179Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:08.180Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:08.180Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:47:08.184Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:08.184Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:08.187Z - Time taken for 'total for creating and serializing project graph' 0.26255799923092127ms
+[NX Daemon Server] - 2026-06-15T13:47:08.187Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:08.187Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:47:08.192Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:09.195Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:47:09.196Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:09.196Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:09.198Z - Time taken for 'total for creating and serializing project graph' 0.23963299952447414ms
+[NX Daemon Server] - 2026-06-15T13:47:09.198Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:09.198Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:09.198Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:47:09.202Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:47:09.202Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:47:09.284Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:09.284Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:09.285Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:09.286Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:09.287Z - Time taken for 'total for creating and serializing project graph' 0.22787300031632185ms
+[NX Daemon Server] - 2026-06-15T13:47:09.288Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:09.288Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:09.288Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:47:09.292Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:09.292Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:09.295Z - Time taken for 'total for creating and serializing project graph' 0.17932600062340498ms
+[NX Daemon Server] - 2026-06-15T13:47:09.296Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:09.296Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:47:09.299Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:13.303Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:47:13.305Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:13.305Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:13.307Z - Time taken for 'total for creating and serializing project graph' 0.2232710001990199ms
+[NX Daemon Server] - 2026-06-15T13:47:13.307Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:13.308Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:13.308Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:47:13.312Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:47:13.312Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:47:13.397Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:13.398Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:13.399Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:13.399Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:13.401Z - Time taken for 'total for creating and serializing project graph' 0.301638999953866ms
+[NX Daemon Server] - 2026-06-15T13:47:13.401Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:13.401Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:13.401Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:47:13.406Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:13.406Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:13.408Z - Time taken for 'total for creating and serializing project graph' 0.24881100002676249ms
+[NX Daemon Server] - 2026-06-15T13:47:13.408Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:13.408Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:47:13.411Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:22.415Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:47:22.416Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:22.416Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:22.418Z - Time taken for 'total for creating and serializing project graph' 0.1995500000193715ms
+[NX Daemon Server] - 2026-06-15T13:47:22.418Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:22.418Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:22.418Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:47:22.422Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:47:22.422Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:47:22.505Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:22.506Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:47:22.506Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:22.506Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:22.509Z - Time taken for 'total for creating and serializing project graph' 0.2293110005557537ms
+[NX Daemon Server] - 2026-06-15T13:47:22.509Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:47:22.509Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:22.509Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:47:22.513Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:47:22.513Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:47:22.515Z - Time taken for 'total for creating and serializing project graph' 0.19009399972856045ms
+[NX Daemon Server] - 2026-06-15T13:47:22.516Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:47:22.516Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:47:22.519Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:48:08.820Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:48:08.821Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:48:08.821Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:48:08.823Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:48:08.823Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:48:08.823Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:48:08.825Z - Time taken for 'total for creating and serializing project graph' 0.2783899996429682ms
+[NX Daemon Server] - 2026-06-15T13:48:08.826Z - Established a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-06-15T13:48:08.826Z - Closed a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:48:08.826Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:48:08.827Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:48:08.829Z - Time taken for 'total for creating and serializing project graph' 0.18330600019544363ms
+[NX Daemon Server] - 2026-06-15T13:48:08.830Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:48:08.831Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 8.
+[NX Daemon Server] - 2026-06-15T13:48:08.833Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:48:08.833Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 6.
+[NX Daemon Server] - 2026-06-15T13:48:08.874Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:48:08.875Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:48:08.875Z - Handled HASH_TASKS. Handling time: 15. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:48:08.882Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:48:08.882Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:48:08.883Z - Handled HASH_TASKS. Handling time: 6. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:48:09.053Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:48:09.054Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:48:09.054Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:48:09.058Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:48:09.058Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:48:09.058Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:48:09.846Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:48:12.424Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:48:12.425Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:48:12.425Z - Handled RECORD_OUTPUTS_HASH. Handling time: 3. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:48:12.443Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:48:12.443Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:48:12.443Z - Handled RECORD_OUTPUTS_HASH. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:48:12.446Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:48:12.574Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:48:12.575Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:48:12.575Z - Handled PROCESS_IN_BACKGROUND. Handling time: 111. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:48:12.576Z - Uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:48:12.576Z - Done uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:48:12.577Z - Sending EndRun request
+[NX Daemon Server] - 2026-06-15T13:48:12.637Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:48:12.637Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:48:12.637Z - Handled PROCESS_IN_BACKGROUND. Handling time: 6. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:48:12.637Z - Uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:48:12.637Z - Done uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:48:12.638Z - Sending EndRun request
+[NX Daemon Server] - 2026-06-15T13:48:12.852Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (/home/pierre/docs/izylearn/.nx/cache/cloud/2606.12.01/lib/daemon/process-run-end.js:1:1038025)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[NX Daemon Server] - 2026-06-15T13:48:12.855Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (/home/pierre/docs/izylearn/.nx/cache/cloud/2606.12.01/lib/daemon/process-run-end.js:1:1038025)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[NX Daemon Server] - 2026-06-15T13:48:12.899Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:48:12.909Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:48:13.476Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:48:13.477Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:48:13.477Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:48:13.479Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:48:13.479Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:48:13.482Z - Time taken for 'total for creating and serializing project graph' 0.25372300017625093ms
+[NX Daemon Server] - 2026-06-15T13:48:13.483Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:48:13.483Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:48:13.513Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:48:13.513Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:48:13.513Z - Handled HASH_TASKS. Handling time: 6. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:48:13.692Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:48:13.692Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:48:13.692Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:48:13.804Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:48:13.804Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:48:13.804Z - Handled RECORD_OUTPUTS_HASH. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:48:13.929Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:48:13.929Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:48:13.930Z - Handled PROCESS_IN_BACKGROUND. Handling time: 6. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:48:13.930Z - Uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:48:13.930Z - Done uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:48:13.930Z - Sending EndRun request
+[NX Daemon Server] - 2026-06-15T13:48:14.168Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (/home/pierre/docs/izylearn/.nx/cache/cloud/2606.12.01/lib/daemon/process-run-end.js:1:1038025)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[NX Daemon Server] - 2026-06-15T13:48:14.204Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:13.491Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX Daemon Server] - 2026-06-15T13:49:13.492Z - [REQUEST]: Responding to the client. File watch changed
+[NX Daemon Server] - 2026-06-15T13:49:13.493Z - Done responding to the client File watch changed
+[NX Daemon Server] - 2026-06-15T13:49:13.493Z - Handled FILE-WATCH-CHANGED. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:49:13.493Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:13.493Z - Time taken for 'changed-projects' 0.5322940004989505ms
+[NX Daemon Server] - 2026-06-15T13:49:13.593Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-06-15T13:49:13.593Z - [REQUEST]: apps/website/project.json,apps/izylearn/project.json
+[NX Daemon Server] - 2026-06-15T13:49:13.593Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:49:13.601Z - Time taken for 'hash changed files from watcher' 1.115825000219047ms
+[NX Daemon Server] - 2026-06-15T13:49:13.631Z - Time taken for 'build-project-configs' 23.049829999916255ms
+[NX Daemon Server] - 2026-06-15T13:49:13.702Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-06-15T13:49:13.702Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-06-15T13:49:13.702Z - Time taken for 'total execution time for createProjectGraph()' 63.59023000020534ms
+[NX Daemon Server] - 2026-06-15T13:49:14.497Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:14.497Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:14.498Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:14.500Z - Time taken for 'total for creating and serializing project graph' 0.24923399928957224ms
+[NX Daemon Server] - 2026-06-15T13:49:14.500Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:14.501Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:14.501Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:49:14.507Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:14.507Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:14.631Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:14.632Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:14.633Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:14.633Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:14.635Z - Time taken for 'total for creating and serializing project graph' 0.2289340002462268ms
+[NX Daemon Server] - 2026-06-15T13:49:14.635Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:14.635Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:14.635Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:14.639Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:14.639Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:14.641Z - Time taken for 'total for creating and serializing project graph' 0.19531999994069338ms
+[NX Daemon Server] - 2026-06-15T13:49:14.641Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:14.641Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:14.645Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:15.648Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:15.648Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:15.649Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:15.650Z - Time taken for 'total for creating and serializing project graph' 0.20132899936288595ms
+[NX Daemon Server] - 2026-06-15T13:49:15.651Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:15.651Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:15.651Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:15.655Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:15.655Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:15.757Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:15.758Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:15.759Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:15.759Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:15.762Z - Time taken for 'total for creating and serializing project graph' 0.22988400049507618ms
+[NX Daemon Server] - 2026-06-15T13:49:15.762Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:15.763Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:15.763Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:49:15.766Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:15.767Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:15.768Z - Time taken for 'total for creating and serializing project graph' 0.19373000040650368ms
+[NX Daemon Server] - 2026-06-15T13:49:15.769Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:15.769Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:15.772Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:19.778Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:19.778Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:19.778Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:19.780Z - Time taken for 'total for creating and serializing project graph' 0.2180140009149909ms
+[NX Daemon Server] - 2026-06-15T13:49:19.780Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:19.781Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:19.781Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:49:19.785Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:19.785Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:19.873Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:19.874Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:19.875Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:19.875Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:19.877Z - Time taken for 'total for creating and serializing project graph' 0.23581000044941902ms
+[NX Daemon Server] - 2026-06-15T13:49:19.877Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:19.878Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:19.878Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:49:19.881Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:19.882Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:19.885Z - Time taken for 'total for creating and serializing project graph' 0.30196799989789724ms
+[NX Daemon Server] - 2026-06-15T13:49:19.885Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:19.886Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:49:19.889Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:28.893Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:28.894Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:28.894Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:28.895Z - Time taken for 'total for creating and serializing project graph' 0.20375100057572126ms
+[NX Daemon Server] - 2026-06-15T13:49:28.896Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:28.896Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:28.896Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:28.900Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:28.900Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:28.989Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:28.990Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:28.990Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:28.991Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:28.993Z - Time taken for 'total for creating and serializing project graph' 0.2067849999293685ms
+[NX Daemon Server] - 2026-06-15T13:49:28.993Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:28.994Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:28.994Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:49:28.997Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:28.998Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:29.000Z - Time taken for 'total for creating and serializing project graph' 0.1730960002169013ms
+[NX Daemon Server] - 2026-06-15T13:49:29.000Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:29.000Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:29.003Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:44.296Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX Daemon Server] - 2026-06-15T13:49:44.296Z - [REQUEST]: Responding to the client. File watch changed
+[NX Daemon Server] - 2026-06-15T13:49:44.296Z - Done responding to the client File watch changed
+[NX Daemon Server] - 2026-06-15T13:49:44.296Z - Handled FILE-WATCH-CHANGED. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:44.297Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:44.297Z - Time taken for 'changed-projects' 0.2211569994688034ms
+[NX Daemon Server] - 2026-06-15T13:49:44.398Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-06-15T13:49:44.398Z - [REQUEST]: apps/website/project.json,apps/izylearn/project.json
+[NX Daemon Server] - 2026-06-15T13:49:44.398Z - [REQUEST]: 
+[NX Daemon Server] - 2026-06-15T13:49:44.409Z - Time taken for 'hash changed files from watcher' 1.5056019993498921ms
+[NX Daemon Server] - 2026-06-15T13:49:44.438Z - Time taken for 'build-project-configs' 26.58007900044322ms
+[NX Daemon Server] - 2026-06-15T13:49:44.477Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-06-15T13:49:44.478Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX Daemon Server] - 2026-06-15T13:49:44.478Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-06-15T13:49:44.478Z - Time taken for 'total execution time for createProjectGraph()' 29.46270199958235ms
+[NX Daemon Server] - 2026-06-15T13:49:45.301Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:45.301Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:45.302Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:45.304Z - Time taken for 'total for creating and serializing project graph' 0.2646449999883771ms
+[NX Daemon Server] - 2026-06-15T13:49:45.304Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:45.304Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:45.304Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:45.309Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:45.310Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:45.407Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:45.408Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:45.409Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:45.409Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:45.411Z - Time taken for 'total for creating and serializing project graph' 0.22570500057190657ms
+[NX Daemon Server] - 2026-06-15T13:49:45.411Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:45.412Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:45.412Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:49:45.416Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:45.417Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:45.418Z - Time taken for 'total for creating and serializing project graph' 0.24238499999046326ms
+[NX Daemon Server] - 2026-06-15T13:49:45.419Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:45.419Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:45.423Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:46.428Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:46.428Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:46.429Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:46.431Z - Time taken for 'total for creating and serializing project graph' 0.2586099999025464ms
+[NX Daemon Server] - 2026-06-15T13:49:46.431Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:46.431Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:46.431Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:46.435Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:46.436Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:46.521Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:46.525Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:46.525Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:46.525Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:46.528Z - Time taken for 'total for creating and serializing project graph' 0.21727500017732382ms
+[NX Daemon Server] - 2026-06-15T13:49:46.528Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:46.529Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:46.529Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:49:46.532Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:46.533Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:46.534Z - Time taken for 'total for creating and serializing project graph' 0.20024099946022034ms
+[NX Daemon Server] - 2026-06-15T13:49:46.535Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:46.535Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:46.538Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:50.542Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:50.542Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:50.543Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:50.545Z - Time taken for 'total for creating and serializing project graph' 0.2525239996612072ms
+[NX Daemon Server] - 2026-06-15T13:49:50.545Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:50.545Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:50.545Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX Daemon Server] - 2026-06-15T13:49:50.549Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:50.550Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:50.635Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:50.636Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:50.637Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:50.637Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:50.639Z - Time taken for 'total for creating and serializing project graph' 0.21394599974155426ms
+[NX Daemon Server] - 2026-06-15T13:49:50.639Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-06-15T13:49:50.640Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:50.640Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX Daemon Server] - 2026-06-15T13:49:50.644Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:50.645Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:50.647Z - Time taken for 'total for creating and serializing project graph' 0.1752319997176528ms
+[NX Daemon Server] - 2026-06-15T13:49:50.649Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:50.649Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:49:50.653Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:52.075Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:52.075Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:52.076Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:52.076Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:52.077Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:52.078Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:52.078Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:52.080Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:52.080Z - Time taken for 'total for creating and serializing project graph' 0.21011099964380264ms
+[NX Daemon Server] - 2026-06-15T13:49:52.081Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:52.081Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:52.083Z - Time taken for 'total for creating and serializing project graph' 0.17167000006884336ms
+[NX Daemon Server] - 2026-06-15T13:49:52.085Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:52.085Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:49:52.086Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:52.086Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 8.
+[NX Daemon Server] - 2026-06-15T13:49:52.126Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:49:52.127Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:49:52.127Z - Handled HASH_TASKS. Handling time: 18. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:49:52.134Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:49:52.134Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:49:52.134Z - Handled HASH_TASKS. Handling time: 7. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:52.288Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:49:52.288Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:49:52.289Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:49:52.296Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:49:52.297Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:49:52.297Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:49:52.304Z - [REQUEST]: Responding to the client. outputsHashesMatch
+[NX Daemon Server] - 2026-06-15T13:49:52.304Z - Done responding to the client outputsHashesMatch
+[NX Daemon Server] - 2026-06-15T13:49:52.304Z - Handled OUTPUTS_HASHES_MATCH. Handling time: 3. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:52.307Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:49:52.307Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:49:52.307Z - Handled RECORD_OUTPUTS_HASH. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:52.312Z - [REQUEST]: Responding to the client. outputsHashesMatch
+[NX Daemon Server] - 2026-06-15T13:49:52.312Z - Done responding to the client outputsHashesMatch
+[NX Daemon Server] - 2026-06-15T13:49:52.312Z - Handled OUTPUTS_HASHES_MATCH. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:52.317Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:49:52.318Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-06-15T13:49:52.318Z - Handled RECORD_OUTPUTS_HASH. Handling time: 3. Response time: 1.
+[NX Daemon Server] - 2026-06-15T13:49:52.340Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:49:52.340Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:49:52.340Z - Handled PROCESS_IN_BACKGROUND. Handling time: 8. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:52.340Z - Uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:49:52.341Z - Done uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:49:52.341Z - Sending EndRun request
+[NX Daemon Server] - 2026-06-15T13:49:52.370Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:49:52.370Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX Daemon Server] - 2026-06-15T13:49:52.370Z - Handled PROCESS_IN_BACKGROUND. Handling time: 7. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:52.371Z - Uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:49:52.371Z - Done uploading file artifacts
+[NX Daemon Server] - 2026-06-15T13:49:52.372Z - Sending EndRun request
+[NX Daemon Server] - 2026-06-15T13:49:52.590Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (/home/pierre/docs/izylearn/.nx/cache/cloud/2606.12.01/lib/daemon/process-run-end.js:1:1038025)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[NX Daemon Server] - 2026-06-15T13:49:52.598Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (/home/pierre/docs/izylearn/.nx/cache/cloud/2606.12.01/lib/daemon/process-run-end.js:1:1038025)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[NX Daemon Server] - 2026-06-15T13:49:52.691Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:52.692Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:53.234Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:53.235Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-06-15T13:49:53.235Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:53.237Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:53.237Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:53.239Z - Time taken for 'total for creating and serializing project graph' 0.21074299979954958ms
+[NX Daemon Server] - 2026-06-15T13:49:53.242Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:53.242Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-06-15T13:49:53.267Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:49:53.267Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-06-15T13:49:53.268Z - Handled HASH_TASKS. Handling time: 6. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:53.466Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:49:53.466Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX Daemon Server] - 2026-06-15T13:49:53.466Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-06-15T13:49:53.673Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:53.673Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:53.674Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:53.676Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:53.676Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:53.678Z - Time taken for 'total for creating and serializing project graph' 0.2566580008715391ms
+[NX Daemon Server] - 2026-06-15T13:49:53.679Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:53.680Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 4.
+[NX Daemon Server] - 2026-06-15T13:49:54.274Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:58.738Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:58.796Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:58.854Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:58.920Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:58.972Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:59.658Z - Established a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-06-15T13:49:59.660Z - Closed a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:59.662Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:59.662Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:59.666Z - Time taken for 'total for creating and serializing project graph' 0.45669199991971254ms
+[NX Daemon Server] - 2026-06-15T13:49:59.675Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:59.676Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 14.
+[NX Daemon Server] - 2026-06-15T13:49:59.682Z - [REQUEST]: Responding to the client with an error. Invalid payload from the client Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+Error: Unsupported payload sent to daemon server: {"type":"REQUEST_FILE_DATA"}
+    at handleMessage (/home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:167:104)
+    at /home/pierre/docs/izylearn/node_modules/nx/src/daemon/server/server.js:72:15
+    at Socket.<anonymous> (/home/pierre/docs/izylearn/node_modules/nx/src/utils/consume-messages-from-socket.js:13:17)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:190:23)
+[NX Daemon Server] - 2026-06-15T13:49:59.683Z - Done responding to the client null
+[NX Daemon Server] - 2026-06-15T13:49:59.708Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:59.765Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:59.821Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:59.823Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:59.823Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:59.824Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:59.827Z - Time taken for 'total for creating and serializing project graph' 0.30934400018304586ms
+[NX Daemon Server] - 2026-06-15T13:49:59.827Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:49:59.829Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:59.829Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 5.
+[NX Daemon Server] - 2026-06-15T13:49:59.832Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:49:59.836Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-06-15T13:49:59.836Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-06-15T13:49:59.839Z - Time taken for 'total for creating and serializing project graph' 0.3310709996148944ms
+[NX Daemon Server] - 2026-06-15T13:49:59.841Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-06-15T13:49:59.841Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-06-15T13:49:59.851Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-06-15T13:49:59.884Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:00.087Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:00.193Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:00.249Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:00.319Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:00.383Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:00.466Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:01.799Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:02.601Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:02.655Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:02.708Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:02.790Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:02.888Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:02.993Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:03.110Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:03.390Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.188Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.344Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.413Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.513Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.671Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.725Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:04.946Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.000Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.056Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.139Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.328Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.386Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.439Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.492Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.555Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.610Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.677Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.806Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.859Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.911Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:05.965Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.021Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.073Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.126Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.203Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.270Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.322Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.376Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.429Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.481Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.545Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.598Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.663Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.715Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.806Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.863Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.915Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:06.969Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.025Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.084Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.148Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.242Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.349Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.403Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.459Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.516Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.568Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.638Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.701Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.799Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.853Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.906Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:07.965Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:08.021Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:08.121Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:08.179Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:08.232Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:15.523Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:15.575Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:50:15.656Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-06-15T13:53:49.659Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-06-15T13:53:49.703Z - Closed a connection. Number of open connections: 2

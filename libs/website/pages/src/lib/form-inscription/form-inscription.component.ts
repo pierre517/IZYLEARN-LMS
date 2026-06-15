@@ -7,11 +7,10 @@ import { inscriptionActions } from '../store/inscription.actions'
 import { inscriptionFeature } from '../store/inscription.reducer'
 
 @Component({
-  selector: 'izylearn-form-inscription',
-  templateUrl: './form-inscription.component.html',
-  styleUrls: ['./form-inscription.component.scss'],
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+    selector: 'izylearn-form-inscription',
+    templateUrl: './form-inscription.component.html',
+    styleUrls: ['./form-inscription.component.scss'],
+    imports: [CommonModule, FormsModule]
 })
 export class FormInscriptionComponent {
   private store = inject(Store)

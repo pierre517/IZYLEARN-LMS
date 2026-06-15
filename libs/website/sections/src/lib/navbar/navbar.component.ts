@@ -5,8 +5,7 @@ import { RouterLinkActive, RouterLink } from '@angular/router';
     selector: 'izyws-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.css'],
-    standalone: true,
-    imports: [RouterLinkActive, RouterLink],
+    imports: [RouterLinkActive, RouterLink]
 })
 export class NavbarComponent implements OnInit {
   constructor() {}

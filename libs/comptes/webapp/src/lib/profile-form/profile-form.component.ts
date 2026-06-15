@@ -10,7 +10,6 @@ import { Store } from '@ngrx/store'
     selector: 'izylearn-profile-form',
     templateUrl: './profile-form.component.html',
     styleUrls: ['./profile-form.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NgClass,
@@ -20,7 +19,7 @@ import { Store } from '@ngrx/store'
         NbCheckboxModule,
         NbButtonModule,
         NbTooltipModule,
-    ],
+    ]
 })
 export class ProfileFormComponent {
   private store = inject(Store)

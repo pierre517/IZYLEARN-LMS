@@ -27,8 +27,7 @@ export interface Widget {
     selector: 'izylearn-widget',
     templateUrl: './widget.component.html',
     styleUrls: ['./widget.component.scss'],
-    standalone: true,
-    imports: [NbCardModule, NgStyle],
+    imports: [NbCardModule, NgStyle]
 })
 export class WidgetComponent implements OnInit {
   private element = inject(ElementRef)

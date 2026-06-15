@@ -9,7 +9,6 @@ import { RegisterValidationService } from './register-validation.service'
     selector: 'izylearn-create-password',
     templateUrl: './create-password.component.html',
     styleUrls: ['./create-password.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NgIf,
@@ -18,7 +17,7 @@ import { RegisterValidationService } from './register-validation.service'
         FormsModule,
         AvatarComponent,
         NbButtonModule,
-    ],
+    ]
 })
 export class CreatePasswordComponent {
   private validationService = inject(RegisterValidationService)

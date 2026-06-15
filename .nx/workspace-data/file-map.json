@@ -1,0 +1,5470 @@
+{
+  "version": "6.0",
+  "nxVersion": "19.8.14",
+  "deps": {
+    "@angular/animations": "^19.0.0",
+    "@angular/cdk": "^19.0.0",
+    "@angular/common": "^19.0.0",
+    "@angular/compiler": "^19.0.0",
+    "@angular/core": "^19.0.0",
+    "@angular/forms": "^19.0.0",
+    "@angular/platform-browser": "^19.0.0",
+    "@angular/platform-browser-dynamic": "^19.0.0",
+    "@angular/router": "^19.0.0",
+    "@nebular/eva-icons": "15.0.0",
+    "@nebular/theme": "15.0.0",
+    "@nestjs-modules/mailer": "^1.9.1",
+    "@nestjs/axios": "2.0.0",
+    "@nestjs/common": "10.3.7",
+    "@nestjs/core": "10.3.7",
+    "@nestjs/jwt": "10.0.2",
+    "@nestjs/platform-express": "10.3.7",
+    "@nestjs/typeorm": "9.0.1",
+    "@ngrx/effects": "19",
+    "@ngrx/operators": "19",
+    "@ngrx/store": "19",
+    "@ngrx/store-devtools": "19",
+    "@nx/angular": "19.8.14",
+    "@nx/nest": "19.8.14",
+    "@types/dom-to-image": "2.6.4",
+    "@types/ejs": "^3.0.3",
+    "@types/pug": "2.0.6",
+    "@types/sqlite3": "3.1.8",
+    "axios": "1.6.8",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.0",
+    "dom-to-image": "2.6.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.2",
+    "env-cmd": "^10.1.0",
+    "eva-icons": "1.1.3",
+    "fs": "0.0.2",
+    "handlebars": "^4.7.6",
+    "immer": "9.0.16",
+    "moment": "2.29.4",
+    "nodemailer": "^6.9.4",
+    "pug": "^3.0.1",
+    "reflect-metadata": "^0.1.13",
+    "rxjs": "7.8.1",
+    "tslib": "^2.3.0",
+    "typeorm": "0.3.12",
+    "uuid": "9.0.0",
+    "ws": "8.11.0",
+    "zone.js": "~0.15.0",
+    "@angular-devkit/build-angular": "^19.0.0",
+    "@angular-devkit/core": "^19.0.0",
+    "@angular-devkit/schematics": "^19.0.0",
+    "@angular-eslint/eslint-plugin": "^19.0.0",
+    "@angular-eslint/eslint-plugin-template": "^19.0.0",
+    "@angular-eslint/template-parser": "^19.0.0",
+    "@angular/cli": "^19.0.0",
+    "@angular/compiler-cli": "^19.0.0",
+    "@angular/language-service": "^19.0.0",
+    "@nestjs/schematics": "10.1.1",
+    "@nestjs/testing": "10.3.7",
+    "@nx/cypress": "19.8.14",
+    "@nx/eslint": "19.8.14",
+    "@nx/eslint-plugin": "19.8.14",
+    "@nx/jest": "19.8.14",
+    "@nx/js": "19.8.14",
+    "@nx/node": "19.8.14",
+    "@nx/workspace": "19.8.14",
+    "@schematics/angular": "^19.0.0",
+    "@swc-node/register": "~1.6.7",
+    "@swc/core": "~1.3.85",
+    "@types/jest": "29.4.4",
+    "@types/node": "18.16.9",
+    "@types/uuid": "^8.3.4",
+    "@typescript-eslint/eslint-plugin": "5.62.0",
+    "@typescript-eslint/parser": "5.62.0",
+    "concurrently": "^8.2.2",
+    "cypress": "^13.0.0",
+    "eslint": "8.46.0",
+    "eslint-config-prettier": "9.1.0",
+    "eslint-plugin-cypress": "2.15.2",
+    "jest": "29.4.3",
+    "jest-environment-jsdom": "29.4.3",
+    "jest-preset-angular": "14.5.3",
+    "jsonc-eslint-parser": "^2.1.0",
+    "nx": "19.8.14",
+    "prettier": "^2.6.2",
+    "ts-jest": "29.1.2",
+    "ts-node": "10.9.1",
+    "typescript": "5.5.4",
+    "@ngrx/eslint-plugin": "^19.0.0"
+  },
+  "pathMappings": {
+    "@app/config": [
+      "libs/shared/src/lib/app-config/index.ts"
+    ],
+    "@izylearn/api/accounts": [
+      "libs/comptes/backend/src/index.ts"
+    ],
+    "@izylearn/backend/accounts": [
+      "libs/comptes/backend/src/index.ts"
+    ],
+    "@izylearn/backend/api-auth": [
+      "libs/backend/api-auth/src/index.ts"
+    ],
+    "@izylearn/backend/authentication": [
+      "libs/authentication/backend/src/index.ts"
+    ],
+    "@izylearn/backend/candidacy": [
+      "libs/candidacy/backend/candidacy/src/index.ts"
+    ],
+    "@izylearn/backend/izy-exception": [
+      "libs/backend/izy-exception/src/index.ts"
+    ],
+    "@izylearn/backend/shared": [
+      "libs/backend/shared/src/index.ts"
+    ],
+    "@izylearn/backend/training-module": [
+      "libs/formations/backend/training-module/src/index.ts"
+    ],
+    "@izylearn/backendAuth": [
+      "libs/backend-auth/src/index.ts"
+    ],
+    "@izylearn/formations/webapp/training-module": [
+      "libs/formations/webapp/training-module/src/index.ts"
+    ],
+    "@izylearn/mail/backend/mail": [
+      "libs/mail/backend/mail/src/index.ts"
+    ],
+    "@izylearn/relecture/backend/reviewing": [
+      "libs/relecture/backend/reviewing/src/index.ts"
+    ],
+    "@izylearn/relecture/webapp/reviewing": [
+      "libs/relecture/webapp/reviewing/src/index.ts"
+    ],
+    "@izylearn/shared": [
+      "libs/shared/src/index.ts"
+    ],
+    "@izylearn/shared/models": [
+      "libs/shared/src/lib/models/src/index.ts"
+    ],
+    "@izylearn/webapp/accounts": [
+      "libs/comptes/webapp/src/index.ts"
+    ],
+    "@izylearn/webapp/authentication": [
+      "libs/authentication/webapp/src/index.ts"
+    ],
+    "@izylearn/webapp/candidacy": [
+      "libs/candidacy/webapp/candidacy/src/index.ts"
+    ],
+    "@izylearn/webapp/notifications": [
+      "libs/webapp/notifications/src/index.ts"
+    ],
+    "@izylearn/webapp/pages": [
+      "libs/webapp/pages/src/index.ts"
+    ],
+    "@izylearn/webapp/repository": [
+      "libs/webapp/repository/src/index.ts"
+    ],
+    "@izylearn/webapp/template": [
+      "libs/webapp/template/src/index.ts"
+    ],
+    "@izylearn/webapp/training-module": [
+      "libs/formations/webapp/training-module/src/index.ts"
+    ],
+    "@izylearn/webapp/user-interface": [
+      "libs/webapp/user-interface/src/index.ts"
+    ],
+    "@izylearn/webapp/widgets": [
+      "libs/webapp/widgets/src/index.ts"
+    ],
+    "@izylearn/website/pages": [
+      "libs/website/pages/src/index.ts"
+    ],
+    "@izylearn/website/sections": [
+      "libs/website/sections/src/index.ts"
+    ],
+    "@izyweb": [
+      "libs/website/izyweb/src/index.ts"
+    ],
+    "training-courses": [
+      "libs/formations/webapp/training-courses/src/index.ts"
+    ]
+  },
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": "jest.config.ts",
+        "hash": "8934013352002371476"
+      },
+      {
+        "file": "jest.preset.js",
+        "hash": "3931559196781041203"
+      },
+      {
+        "file": "libs/candidacy/backend/environments/environment.ts",
+        "hash": "224067022555207439"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "11132469850453371534"
+      },
+      {
+        "file": "thunder-client/collection_api-accounts.json",
+        "hash": "16327431592434743795"
+      },
+      {
+        "file": ".env.dist",
+        "hash": "1281978221547968217"
+      },
+      {
+        "file": "changes-logs/docs-angular-16-to-17-migration.md",
+        "hash": "3668548417340540746"
+      },
+      {
+        "file": ".prettierignore",
+        "hash": "5366125615757242730"
+      },
+      {
+        "file": "changes-logs/docs-signals-migration.md",
+        "hash": "8980097402419083179"
+      },
+      {
+        "file": "dockerfiles/node_modules.dockerfile",
+        "hash": "2251212336081313183"
+      },
+      {
+        "file": ".eslintrc.json",
+        "hash": "14565977118627658522"
+      },
+      {
+        "file": "migrations.json",
+        "hash": "515286254796242874"
+      },
+      {
+        "file": ".editorconfig",
+        "hash": "5443105041930014821"
+      },
+      {
+        "file": ".vscode/launch.json",
+        "hash": "5376274113773689068"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "235626400633494639"
+      },
+      {
+        "file": "apps/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "libs/mail/backend/environments/environment.prod.ts",
+        "hash": "13475288165948472144"
+      },
+      {
+        "file": "libs/mail/backend/environments/environment.ts",
+        "hash": "224067022555207439"
+      },
+      {
+        "file": "yarn.lock",
+        "hash": "1861916434151168619"
+      },
+      {
+        "file": "libs/candidacy/backend/environments/environment.prod.ts",
+        "hash": "13475288165948472144"
+      },
+      {
+        "file": "thunder-client/collection_api-auth.json",
+        "hash": "7429399382672425240"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "16168323439053702593"
+      },
+      {
+        "file": "bitbucket-pipelines.yml",
+        "hash": "1296888068069415554"
+      },
+      {
+        "file": "run-apps.sh",
+        "hash": "8885930634626019781"
+      },
+      {
+        "file": "libs/formations/backend/environments/environment.prod.ts",
+        "hash": "10783004627680687634"
+      },
+      {
+        "file": "libs/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "hash": "11179355733973880872"
+      },
+      {
+        "file": "package.json",
+        "hash": "2176572066048298527"
+      },
+      {
+        "file": "changes-logs/docs-ngrx-store-migration.md",
+        "hash": "1702667462936897301"
+      },
+      {
+        "file": "thunder-client/collection_password.json",
+        "hash": "18145720929679905778"
+      },
+      {
+        "file": ".eslintignore",
+        "hash": "7663861978715868291"
+      },
+      {
+        "file": "libs/formations/backend/environments/environment.ts",
+        "hash": "3570596196298232593"
+      },
+      {
+        "file": "tools/tsconfig.tools.json",
+        "hash": "16088922570277978783"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "10233640992612431502"
+      },
+      {
+        "file": "changes-logs/docs-angular-17-to-18-migration.md",
+        "hash": "1342164872297867667"
+      },
+      {
+        "file": "changes-logs/docs-inject-migration.md",
+        "hash": "7607392749801357766"
+      },
+      {
+        "file": "nx.json",
+        "hash": "8896893632748656289"
+      },
+      {
+        "file": "readme.MD",
+        "hash": "7411800213792536176"
+      }
+    ],
+    "projectFileMap": {
+      ".-relecture-webapp-reviewing": [
+        {
+          "file": "libs/relecture/webapp/reviewing/.eslintrc.json",
+          "hash": "12275948937820601531"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/README.md",
+          "hash": "4292639020622029725"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/jest.config.ts",
+          "hash": "11667462732943513118"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/project.json",
+          "hash": "1849177490057014433"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/src/index.ts",
+          "hash": "14770425368688934206"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/src/lib/review.interceptor.spec.ts",
+          "hash": "17283434369660429742",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/src/lib/review.interceptor.ts",
+          "hash": "8513813723814200626",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared",
+            "shared-src-lib-models",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/src/lib/reviewing-repository.service.spec.ts",
+          "hash": "6371115522741370452"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/src/lib/reviewing-repository.service.ts",
+          "hash": "2455068137012168671",
+          "deps": [
+            "npm:@angular/core",
+            "shared-src-lib-models"
+          ]
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/tsconfig.json",
+          "hash": "8437624626968268972"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/tsconfig.lib.json",
+          "hash": "9212655189575798366"
+        },
+        {
+          "file": "libs/relecture/webapp/reviewing/tsconfig.spec.json",
+          "hash": "11015122191017681620"
+        }
+      ],
+      "webapp-notifications": [
+        {
+          "file": "libs/webapp/notifications/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/webapp/notifications/README.md",
+          "hash": "12065340539219610842"
+        },
+        {
+          "file": "libs/webapp/notifications/jest.config.ts",
+          "hash": "13209233168289875865"
+        },
+        {
+          "file": "libs/webapp/notifications/project.json",
+          "hash": "13780847839644141658"
+        },
+        {
+          "file": "libs/webapp/notifications/src/index.ts",
+          "hash": "4774879972724646548"
+        },
+        {
+          "file": "libs/webapp/notifications/src/lib/models.ts",
+          "hash": "2816185018543498895"
+        },
+        {
+          "file": "libs/webapp/notifications/src/lib/notif-toast.interceptor.spec.ts",
+          "hash": "8880742349602702606"
+        },
+        {
+          "file": "libs/webapp/notifications/src/lib/notif-toast.interceptor.ts",
+          "hash": "3146229019754559640",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:@nebular/theme",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/webapp/notifications/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/webapp/notifications/tsconfig.json",
+          "hash": "7543350890240712"
+        },
+        {
+          "file": "libs/webapp/notifications/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/webapp/notifications/tsconfig.spec.json",
+          "hash": "3244421341483603138"
+        }
+      ],
+      "website-sections": [
+        {
+          "file": "libs/website/sections/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/website/sections/README.md",
+          "hash": "13091752568597219458"
+        },
+        {
+          "file": "libs/website/sections/jest.config.ts",
+          "hash": "15452032969372922835"
+        },
+        {
+          "file": "libs/website/sections/project.json",
+          "hash": "17317295937924934347"
+        },
+        {
+          "file": "libs/website/sections/src/index.ts",
+          "hash": "4650206348679184373"
+        },
+        {
+          "file": "libs/website/sections/src/lib/abstract-features/abstract-features.component.css",
+          "hash": "16346301043894743921"
+        },
+        {
+          "file": "libs/website/sections/src/lib/abstract-features/abstract-features.component.css.map",
+          "hash": "12135328167976374184"
+        },
+        {
+          "file": "libs/website/sections/src/lib/abstract-features/abstract-features.component.html",
+          "hash": "1786415681737305653"
+        },
+        {
+          "file": "libs/website/sections/src/lib/abstract-features/abstract-features.component.scss",
+          "hash": "15404720778053990797"
+        },
+        {
+          "file": "libs/website/sections/src/lib/abstract-features/abstract-features.component.spec.ts",
+          "hash": "10679113382383757325"
+        },
+        {
+          "file": "libs/website/sections/src/lib/abstract-features/abstract-features.component.ts",
+          "hash": "3302104504102143451",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/website/sections/src/lib/izyws-templates/izyws-templates.component.css",
+          "hash": "13556508055463207471"
+        },
+        {
+          "file": "libs/website/sections/src/lib/izyws-templates/izyws-templates.component.css.map",
+          "hash": "15908435491821142808"
+        },
+        {
+          "file": "libs/website/sections/src/lib/izyws-templates/izyws-templates.component.html",
+          "hash": "11426606436456741435"
+        },
+        {
+          "file": "libs/website/sections/src/lib/izyws-templates/izyws-templates.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/website/sections/src/lib/izyws-templates/izyws-templates.component.spec.ts",
+          "hash": "18343589819213929166"
+        },
+        {
+          "file": "libs/website/sections/src/lib/izyws-templates/izyws-templates.component.ts",
+          "hash": "3735786258620858690",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/website/sections/src/lib/navbar/navbar.component.css",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/website/sections/src/lib/navbar/navbar.component.html",
+          "hash": "17499077000507580656"
+        },
+        {
+          "file": "libs/website/sections/src/lib/navbar/navbar.component.spec.ts",
+          "hash": "6199148102524658377"
+        },
+        {
+          "file": "libs/website/sections/src/lib/navbar/navbar.component.ts",
+          "hash": "16628441428802178837",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "libs/website/sections/src/lib/stats/stats.component.css",
+          "hash": "5281260679450388004"
+        },
+        {
+          "file": "libs/website/sections/src/lib/stats/stats.component.css.map",
+          "hash": "6630074493685136772"
+        },
+        {
+          "file": "libs/website/sections/src/lib/stats/stats.component.html",
+          "hash": "10196149627099306672"
+        },
+        {
+          "file": "libs/website/sections/src/lib/stats/stats.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/website/sections/src/lib/stats/stats.component.spec.ts",
+          "hash": "8274740204123322701"
+        },
+        {
+          "file": "libs/website/sections/src/lib/stats/stats.component.ts",
+          "hash": "15160475846496047463",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/website/sections/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/website/sections/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/website/sections/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/website/sections/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "website-pages": [
+        {
+          "file": "libs/website/pages/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/website/pages/README.md",
+          "hash": "6694731361399567159"
+        },
+        {
+          "file": "libs/website/pages/jest.config.ts",
+          "hash": "2531749454755255316"
+        },
+        {
+          "file": "libs/website/pages/project.json",
+          "hash": "14838805470446520623"
+        },
+        {
+          "file": "libs/website/pages/src/index.ts",
+          "hash": "4420912136830565467"
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/form-inscription.component.css",
+          "hash": "1369416141495757519"
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/form-inscription.component.css.map",
+          "hash": "7781523578760251872"
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/form-inscription.component.html",
+          "hash": "11518319555667472884"
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/form-inscription.component.scss",
+          "hash": "3128769187286371726"
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/form-inscription.component.spec.ts",
+          "hash": "8864592328879743237"
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/form-inscription.component.ts",
+          "hash": "18108291905906814574",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/website/pages/src/lib/form-inscription/services/inscription.service.spec.ts",
+          "hash": "2230391551513882509"
+        },
+        {
+          "file": "libs/website/pages/src/lib/inscription-page/inscription-page.component.html",
+          "hash": "17109664689124455125"
+        },
+        {
+          "file": "libs/website/pages/src/lib/inscription-page/inscription-page.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/website/pages/src/lib/inscription-page/inscription-page.component.spec.ts",
+          "hash": "10265442746214253574"
+        },
+        {
+          "file": "libs/website/pages/src/lib/inscription-page/inscription-page.component.ts",
+          "hash": "432062622319382751",
+          "deps": [
+            "npm:@angular/core",
+            "website-sections"
+          ]
+        },
+        {
+          "file": "libs/website/pages/src/lib/landing/landing.component.css",
+          "hash": "5796993878065903575"
+        },
+        {
+          "file": "libs/website/pages/src/lib/landing/landing.component.css.map",
+          "hash": "12054181616372557766"
+        },
+        {
+          "file": "libs/website/pages/src/lib/landing/landing.component.html",
+          "hash": "14333374985164386605"
+        },
+        {
+          "file": "libs/website/pages/src/lib/landing/landing.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/website/pages/src/lib/landing/landing.component.spec.ts",
+          "hash": "3440451914959932133"
+        },
+        {
+          "file": "libs/website/pages/src/lib/landing/landing.component.ts",
+          "hash": "17249160074312776041",
+          "deps": [
+            "npm:@angular/core",
+            "website-sections"
+          ]
+        },
+        {
+          "file": "libs/website/pages/src/lib/store/inscription.actions.ts",
+          "hash": "6469543955127993485",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/website/pages/src/lib/store/inscription.effects.ts",
+          "hash": "15664931971808893584",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared",
+            "shared-src-lib-models",
+            "npm:@ngrx/effects",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/website/pages/src/lib/store/inscription.reducer.ts",
+          "hash": "12719552774951442986",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/website/pages/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/website/pages/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/website/pages/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/website/pages/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "webapp-pages": [
+        {
+          "file": "libs/webapp/pages/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/webapp/pages/README.md",
+          "hash": "10310778461245055273"
+        },
+        {
+          "file": "libs/webapp/pages/jest.config.ts",
+          "hash": "8438142447473636083"
+        },
+        {
+          "file": "libs/webapp/pages/project.json",
+          "hash": "12922977543113606206"
+        },
+        {
+          "file": "libs/webapp/pages/src/index.ts",
+          "hash": "1044944369932467005"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/accounts/accounts.component.css",
+          "hash": "1279262523531572714"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/accounts/accounts.component.css.map",
+          "hash": "18328027425190394660"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/accounts/accounts.component.html",
+          "hash": "10979376255781408919"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/accounts/accounts.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/accounts/accounts.component.spec.ts",
+          "hash": "8586151826964595781"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/accounts/accounts.component.ts",
+          "hash": "7529541262381366796",
+          "deps": [
+            "npm:@angular/core",
+            "comptes-webapp"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/admin-profiles/admin-profiles.component.css",
+          "hash": "2052212197767085879"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/admin-profiles/admin-profiles.component.css.map",
+          "hash": "18032446427018824949"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/admin-profiles/admin-profiles.component.html",
+          "hash": "13226648496938740845"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/admin-profiles/admin-profiles.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/admin-profiles/admin-profiles.component.spec.ts",
+          "hash": "15561941208267491311"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/admin-profiles/admin-profiles.component.ts",
+          "hash": "16055198531037834428",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared-src-lib-models",
+            "webapp-repository",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-application/config-application.component.css",
+          "hash": "5023791602653202377"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-application/config-application.component.css.map",
+          "hash": "6370186801288239813"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-application/config-application.component.html",
+          "hash": "17317100044827175011"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-application/config-application.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-application/config-application.component.spec.ts",
+          "hash": "16739456695253613895"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-application/config-application.component.ts",
+          "hash": "16042835798054641128",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-userinterface/config-userinterface.component.css",
+          "hash": "2822476202670945317"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-userinterface/config-userinterface.component.css.map",
+          "hash": "16273595791103265828"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-userinterface/config-userinterface.component.html",
+          "hash": "355641447182130132"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-userinterface/config-userinterface.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-userinterface/config-userinterface.component.spec.ts",
+          "hash": "13676954556705842360"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/config-userinterface/config-userinterface.component.ts",
+          "hash": "6734828440137185718",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/connection/connection.component.css",
+          "hash": "17007341091373619730"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/connection/connection.component.css.map",
+          "hash": "1589456592728753293"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/connection/connection.component.html",
+          "hash": "7284902113150325829"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/connection/connection.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/connection/connection.component.spec.ts",
+          "hash": "12615618004074343764"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/connection/connection.component.ts",
+          "hash": "3630540343753036954",
+          "deps": [
+            "npm:@angular/core",
+            "authentication-webapp",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/create-account/create-account.component.css",
+          "hash": "4770039487502549856"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/create-account/create-account.component.css.map",
+          "hash": "1819335281821706841"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/create-account/create-account.component.html",
+          "hash": "10185723434043119853"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/create-account/create-account.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/create-account/create-account.component.spec.ts",
+          "hash": "7622541027947337872"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/create-account/create-account.component.ts",
+          "hash": "3405548115406302449",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/dashboard/dashboard.component.css",
+          "hash": "2520248488459220403"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/dashboard/dashboard.component.css.map",
+          "hash": "4547110053688627572"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/dashboard/dashboard.component.html",
+          "hash": "2571043435802957144"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/dashboard/dashboard.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/dashboard/dashboard.component.spec.ts",
+          "hash": "8823798187949479973"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/dashboard/dashboard.component.ts",
+          "hash": "727749859948667",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/core",
+            "webapp-widgets",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/formations/formations.component.css",
+          "hash": "10931941397475622633"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/formations/formations.component.css.map",
+          "hash": "3656043718910956380"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/formations/formations.component.html",
+          "hash": "16226253339806749192"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/formations/formations.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/formations/formations.component.spec.ts",
+          "hash": "681957829164596683"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/formations/formations.component.ts",
+          "hash": "3874211723942399428",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/pages.module.ts",
+          "hash": "17487734471986933496",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/router",
+            "authentication-webapp",
+            "webapp-template",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/register-validation-page/register-validation-page.component.html",
+          "hash": "4137311882973795933"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/register-validation-page/register-validation-page.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/register-validation-page/register-validation-page.component.spec.ts",
+          "hash": "1256811518844838289"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/register-validation-page/register-validation-page.component.ts",
+          "hash": "16762481347855310230",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "candidacy-webapp-candidacy",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/register-validation-page/register-validation-page.service.spec.ts",
+          "hash": "8255417549856299928"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/training-modules/training-modules.component.css",
+          "hash": "817657368176032205"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/training-modules/training-modules.component.css.map",
+          "hash": "761710111307505001"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/training-modules/training-modules.component.html",
+          "hash": "12762447359623525120"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/training-modules/training-modules.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/training-modules/training-modules.component.spec.ts",
+          "hash": "13450253646564214222"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/training-modules/training-modules.component.ts",
+          "hash": "3555439183304960206",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared-src-lib-models",
+            "formations-webapp-training-module",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store",
+            "webapp-user-interface"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-profile/user-profile.component.css",
+          "hash": "3729065071512566907"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-profile/user-profile.component.css.map",
+          "hash": "4146584091247257143"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-profile/user-profile.component.html",
+          "hash": "14367853891452237285"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-profile/user-profile.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-profile/user-profile.component.spec.ts",
+          "hash": "4961589081637079902"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-profile/user-profile.component.ts",
+          "hash": "7879623089191902920",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-settings/user-settings.component.css",
+          "hash": "1170069645753072117"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-settings/user-settings.component.css.map",
+          "hash": "6743676289298293934"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-settings/user-settings.component.html",
+          "hash": "13097438849854078251"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-settings/user-settings.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-settings/user-settings.component.spec.ts",
+          "hash": "1338104295113036776"
+        },
+        {
+          "file": "libs/webapp/pages/src/lib/user-settings/user-settings.component.ts",
+          "hash": "3805940962139644446",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/webapp/pages/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/webapp/pages/tsconfig.lib.json",
+          "hash": "9377582853711049553"
+        },
+        {
+          "file": "libs/webapp/pages/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "candidacy-backend-candidacy": [
+        {
+          "file": "libs/candidacy/backend/candidacy/.eslintrc.json",
+          "hash": "15754961097349354736"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/README.md",
+          "hash": "2626934655164563094"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/jest.config.ts",
+          "hash": "12800765293324497189"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/project.json",
+          "hash": "17370035961550666352"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/candidacy-repository/candidacy-repository.service.spec.ts",
+          "hash": "10501155744117878772",
+          "deps": [
+            "-backend--izy-exception",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/candidacy-repository/candidacy-repository.service.ts",
+          "hash": "2314029623188017778",
+          "deps": [
+            "-backend--izy-exception",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/candidacy/candidacy.controller.spec.ts",
+          "hash": "714729968129734615"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/candidacy/candidacy.controller.ts",
+          "hash": "13632726497811789236",
+          "deps": [
+            "-backend--izy-exception",
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/client/account-client/account-client.service.spec.ts",
+          "hash": "2846664330973477593",
+          "deps": [
+            "-backend--izy-exception",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/testing",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/client/account-client/account-client.service.ts",
+          "hash": "14602758024115611237",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/client/auth-client/auth-client.service.spec.ts",
+          "hash": "13643187259716165828",
+          "deps": [
+            "-backend--izy-exception",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/testing",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/client/auth-client/auth-client.service.ts",
+          "hash": "3959734790941487606",
+          "deps": [
+            "-backend--izy-exception",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/client/mail-client/mail-client.service.spec.ts",
+          "hash": "5718994043142802315",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/testing",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/client/mail-client/mail-client.service.ts",
+          "hash": "15635393927047838252",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/index.ts",
+          "hash": "13954601180585136672"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/src/lib/candidacy-backend--candidacy.module.ts",
+          "hash": "5813555738778784154",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/tsconfig.json",
+          "hash": "157411580919174458"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/tsconfig.lib.json",
+          "hash": "14955604052160211498"
+        },
+        {
+          "file": "libs/candidacy/backend/candidacy/tsconfig.spec.json",
+          "hash": "15045361163000427424"
+        }
+      ],
+      "webapp-repository": [
+        {
+          "file": "libs/webapp/repository/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/webapp/repository/README.md",
+          "hash": "5268224752401849521"
+        },
+        {
+          "file": "libs/webapp/repository/jest.config.ts",
+          "hash": "5972211242288205699"
+        },
+        {
+          "file": "libs/webapp/repository/project.json",
+          "hash": "9190569679785081480"
+        },
+        {
+          "file": "libs/webapp/repository/src/index.ts",
+          "hash": "14235594847302145075"
+        },
+        {
+          "file": "libs/webapp/repository/src/lib/izy-repository.service.spec.ts",
+          "hash": "13621753821215747021"
+        },
+        {
+          "file": "libs/webapp/repository/src/lib/izy-repository.service.ts",
+          "hash": "10326930542866250772",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared",
+            "shared-src-lib-models"
+          ]
+        },
+        {
+          "file": "libs/webapp/repository/src/lib/store/repository.actions.ts",
+          "hash": "10072133165227705884",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/webapp/repository/src/lib/store/repository.effects.ts",
+          "hash": "6711733111024654411",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@ngrx/effects",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/webapp/repository/src/lib/store/repository.reducer.ts",
+          "hash": "11310940815633608373",
+          "deps": [
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/webapp/repository/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/webapp/repository/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/webapp/repository/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/webapp/repository/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "mail-backend--mail": [
+        {
+          "file": "libs/mail/backend/mail/.eslintrc.json",
+          "hash": "15754961097349354736"
+        },
+        {
+          "file": "libs/mail/backend/mail/README.md",
+          "hash": "5273871785854077634"
+        },
+        {
+          "file": "libs/mail/backend/mail/jest.config.ts",
+          "hash": "11229371265944353531"
+        },
+        {
+          "file": "libs/mail/backend/mail/project.json",
+          "hash": "8233636714568516102"
+        },
+        {
+          "file": "libs/mail/backend/mail/src/api-mail/api-mail.controller.spec.ts",
+          "hash": "3477046111267481978"
+        },
+        {
+          "file": "libs/mail/backend/mail/src/api-mail/api-mail.controller.ts",
+          "hash": "9408075851765814787",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/mail/backend/mail/src/index.ts",
+          "hash": "1207740265270332638"
+        },
+        {
+          "file": "libs/mail/backend/mail/src/lib/mail-backend--mail.module.ts",
+          "hash": "13164887357052846591",
+          "deps": [
+            "npm:@nestjs-modules/mailer",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/mail/backend/mail/src/mail-repository/mail-repository.service.spec.ts",
+          "hash": "18297797944330172908"
+        },
+        {
+          "file": "libs/mail/backend/mail/src/mail-repository/mail-repository.service.ts",
+          "hash": "15747773460776987866",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs-modules/mailer",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/mail/backend/mail/tsconfig.json",
+          "hash": "157411580919174458"
+        },
+        {
+          "file": "libs/mail/backend/mail/tsconfig.lib.json",
+          "hash": "14955604052160211498"
+        },
+        {
+          "file": "libs/mail/backend/mail/tsconfig.spec.json",
+          "hash": "15045361163000427424"
+        }
+      ],
+      "webapp-template": [
+        {
+          "file": "libs/webapp/template/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/webapp/template/README.md",
+          "hash": "9398481581680268768"
+        },
+        {
+          "file": "libs/webapp/template/jest.config.ts",
+          "hash": "243513088277227968"
+        },
+        {
+          "file": "libs/webapp/template/project.json",
+          "hash": "15303476302201842244"
+        },
+        {
+          "file": "libs/webapp/template/src/index.ts",
+          "hash": "17189974676001820393"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/application/application.component.css",
+          "hash": "6815731069872541017"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/application/application.component.css.map",
+          "hash": "6811534225050394029"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/application/application.component.html",
+          "hash": "6991260017639903910"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/application/application.component.scss",
+          "hash": "18155504439772165995"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/application/application.component.spec.ts",
+          "hash": "3838383947779159416"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/application/application.component.ts",
+          "hash": "7060435117425919117",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme",
+            "npm:@angular/router",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "libs/webapp/template/src/lib/navigation/navigation.component.css",
+          "hash": "5362984687056649096"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/navigation/navigation.component.css.map",
+          "hash": "14516749200682502953"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/navigation/navigation.component.html",
+          "hash": "16761160019627578497"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/navigation/navigation.component.scss",
+          "hash": "6196668227536985992"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/navigation/navigation.component.spec.ts",
+          "hash": "10617865013291714383"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/navigation/navigation.component.ts",
+          "hash": "11648107275975848687",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "shared-src-lib-models",
+            "authentication-webapp",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/webapp/template/src/lib/page-controls/page-controls.component.css",
+          "hash": "3958621502852886200"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/page-controls/page-controls.component.css.map",
+          "hash": "176188555033338742"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/page-controls/page-controls.component.html",
+          "hash": "8329671440201995919"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/page-controls/page-controls.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/page-controls/page-controls.component.spec.ts",
+          "hash": "15346123940984660288"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/page-controls/page-controls.component.ts",
+          "hash": "16982975452242908544",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "comptes-webapp",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/template/src/lib/sidebar-controls/sidebar-controls.component.css",
+          "hash": "11168121471439244219"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/sidebar-controls/sidebar-controls.component.css.map",
+          "hash": "14865769981345259734"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/sidebar-controls/sidebar-controls.component.html",
+          "hash": "4875567844653592594"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/sidebar-controls/sidebar-controls.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/sidebar-controls/sidebar-controls.component.spec.ts",
+          "hash": "12984231540098184645"
+        },
+        {
+          "file": "libs/webapp/template/src/lib/sidebar-controls/sidebar-controls.component.ts",
+          "hash": "3358434209767802064",
+          "deps": [
+            "npm:@angular/core",
+            "shared-src-lib-models",
+            "authentication-webapp",
+            "formations-webapp-training-module",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/webapp/template/src/lib/webapp-template.module.ts",
+          "hash": "10820941791333136383",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/template/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/webapp/template/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/webapp/template/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/webapp/template/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "api-auth": [
+        {
+          "file": "apps/api-auth/.eslintrc.json",
+          "hash": "13800677001662881425"
+        },
+        {
+          "file": "apps/api-auth/dockerfile",
+          "hash": "14203765178700276580"
+        },
+        {
+          "file": "apps/api-auth/jest.config.ts",
+          "hash": "377640422121368599"
+        },
+        {
+          "file": "apps/api-auth/project.json",
+          "hash": "2881343939347542587"
+        },
+        {
+          "file": "apps/api-auth/src/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-auth/src/app/app.module.ts",
+          "hash": "12746856046829013586",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt",
+            "authentication-backend",
+            "npm:@nestjs/axios"
+          ]
+        },
+        {
+          "file": "apps/api-auth/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-auth/src/environments/environment.prod.ts",
+          "hash": "10323306365130993582"
+        },
+        {
+          "file": "apps/api-auth/src/environments/environment.ts",
+          "hash": "14277437256417738479"
+        },
+        {
+          "file": "apps/api-auth/src/main.ts",
+          "hash": "3168544157112956721",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core",
+            "backend-shared"
+          ]
+        },
+        {
+          "file": "apps/api-auth/tsconfig.app.json",
+          "hash": "2393985059800155187"
+        },
+        {
+          "file": "apps/api-auth/tsconfig.json",
+          "hash": "9214820933160915425"
+        },
+        {
+          "file": "apps/api-auth/tsconfig.spec.json",
+          "hash": "10595040461224341030"
+        }
+      ],
+      "webapp-user-interface": [
+        {
+          "file": "libs/webapp/user-interface/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/webapp/user-interface/README.md",
+          "hash": "3089846153383211064"
+        },
+        {
+          "file": "libs/webapp/user-interface/jest.config.ts",
+          "hash": "9408294672908389739"
+        },
+        {
+          "file": "libs/webapp/user-interface/project.json",
+          "hash": "17108818396657716762"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/index.ts",
+          "hash": "9922787311112662014"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/avatar/avatar.component.css",
+          "hash": "9639398818956699702"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/avatar/avatar.component.css.map",
+          "hash": "10314637284092271376"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/avatar/avatar.component.html",
+          "hash": "10789625355226352203"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/avatar/avatar.component.scss",
+          "hash": "1244487711426843766"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/avatar/avatar.component.spec.ts",
+          "hash": "4646923243730203545"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/avatar/avatar.component.ts",
+          "hash": "8085112480524202092",
+          "deps": [
+            "npm:@angular/core",
+            "shared-src-lib-models",
+            "npm:dom-to-image",
+            "npm:immer",
+            "shared",
+            "npm:@angular/common",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/date-format-fr.pipe.spec.ts",
+          "hash": "1018519024058870654"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/date-format-fr.pipe.ts",
+          "hash": "17818477683741853664",
+          "deps": [
+            "npm:@angular/core",
+            "npm:moment"
+          ]
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/loading/loading.component.html",
+          "hash": "2269693978534016505"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/loading/loading.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/loading/loading.component.spec.ts",
+          "hash": "15583279300994004430",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/webapp/user-interface/src/lib/loading/loading.component.ts",
+          "hash": "7084497968857580495",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/user-interface/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/webapp/user-interface/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/webapp/user-interface/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/webapp/user-interface/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "izylearn": [
+        {
+          "file": "apps/izylearn/.eslintrc.json",
+          "hash": "13094577011549233935"
+        },
+        {
+          "file": "apps/izylearn/dockerfile",
+          "hash": "8909316253780980341"
+        },
+        {
+          "file": "apps/izylearn/jest.config.ts",
+          "hash": "16439648443640319405"
+        },
+        {
+          "file": "apps/izylearn/project.json",
+          "hash": "8495729761854316809"
+        },
+        {
+          "file": "apps/izylearn/src/android-chrome-192x192.png",
+          "hash": "11940790784979340791"
+        },
+        {
+          "file": "apps/izylearn/src/android-chrome-192x192.png:Zone.Identifier",
+          "hash": "10945325988254404517"
+        },
+        {
+          "file": "apps/izylearn/src/android-chrome-512x512.png",
+          "hash": "5024026806919139432"
+        },
+        {
+          "file": "apps/izylearn/src/android-chrome-512x512.png:Zone.Identifier",
+          "hash": "10945325988254404517"
+        },
+        {
+          "file": "apps/izylearn/src/app/app-routing.module.ts",
+          "hash": "14183276034032368070",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            [
+              "webapp-pages",
+              "dynamic"
+            ]
+          ]
+        },
+        {
+          "file": "apps/izylearn/src/app/app.component.css",
+          "hash": "4425643702172340359"
+        },
+        {
+          "file": "apps/izylearn/src/app/app.component.css.map",
+          "hash": "10991459243114162306"
+        },
+        {
+          "file": "apps/izylearn/src/app/app.component.html",
+          "hash": "17816966185630879015"
+        },
+        {
+          "file": "apps/izylearn/src/app/app.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/izylearn/src/app/app.component.spec.ts",
+          "hash": "10842136137186223310",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "apps/izylearn/src/app/app.component.ts",
+          "hash": "2918961921669728661",
+          "deps": [
+            "npm:@angular/core",
+            "npm:moment",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/izylearn/src/apple-touch-icon.png",
+          "hash": "3633533509413408841"
+        },
+        {
+          "file": "apps/izylearn/src/apple-touch-icon.png:Zone.Identifier",
+          "hash": "10945325988254404517"
+        },
+        {
+          "file": "apps/izylearn/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/izylearn/src/assets/accounts.json",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/izylearn/src/assets/datas.json",
+          "hash": "167874540280192428"
+        },
+        {
+          "file": "apps/izylearn/src/assets/izylearn-logo.png",
+          "hash": "10721471696420074667"
+        },
+        {
+          "file": "apps/izylearn/src/assets/modules.json",
+          "hash": "167874540280192428"
+        },
+        {
+          "file": "apps/izylearn/src/environments/environment.prod.ts",
+          "hash": "957991228041526452"
+        },
+        {
+          "file": "apps/izylearn/src/environments/environment.ts",
+          "hash": "10166091430837487319"
+        },
+        {
+          "file": "apps/izylearn/src/favicon-16x16.png",
+          "hash": "13401738608147808223"
+        },
+        {
+          "file": "apps/izylearn/src/favicon-16x16.png:Zone.Identifier",
+          "hash": "10945325988254404517"
+        },
+        {
+          "file": "apps/izylearn/src/favicon-32x32.png",
+          "hash": "5772753084070804085"
+        },
+        {
+          "file": "apps/izylearn/src/favicon-32x32.png:Zone.Identifier",
+          "hash": "10945325988254404517"
+        },
+        {
+          "file": "apps/izylearn/src/favicon.ico",
+          "hash": "5154680655053461054"
+        },
+        {
+          "file": "apps/izylearn/src/favicon.ico:Zone.Identifier",
+          "hash": "10945325988254404517"
+        },
+        {
+          "file": "apps/izylearn/src/index.html",
+          "hash": "11678268203943456622"
+        },
+        {
+          "file": "apps/izylearn/src/main.ts",
+          "hash": "15542447677193607876",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/platform-browser",
+            "shared",
+            ".-relecture-webapp-reviewing",
+            "authentication-webapp",
+            "webapp-repository",
+            "formations-webapp-training-module",
+            "npm:@nebular/eva-icons",
+            "npm:@nebular/theme",
+            "npm:@ngrx/effects",
+            "npm:@ngrx/store",
+            "npm:@ngrx/store-devtools"
+          ]
+        },
+        {
+          "file": "apps/izylearn/src/polyfills.ts",
+          "hash": "13952578668946952738",
+          "deps": [
+            "npm:zone.js"
+          ]
+        },
+        {
+          "file": "apps/izylearn/src/styles.scss",
+          "hash": "3574481831555864863"
+        },
+        {
+          "file": "apps/izylearn/src/test-setup.ts",
+          "hash": "17711435995618823417",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "apps/izylearn/src/themes.scss",
+          "hash": "4591020644702589207"
+        },
+        {
+          "file": "apps/izylearn/tsconfig.app.json",
+          "hash": "843825367431694819"
+        },
+        {
+          "file": "apps/izylearn/tsconfig.editor.json",
+          "hash": "6367495026318685054"
+        },
+        {
+          "file": "apps/izylearn/tsconfig.json",
+          "hash": "17981161305287108769"
+        },
+        {
+          "file": "apps/izylearn/tsconfig.spec.json",
+          "hash": "6658172359945877284"
+        }
+      ],
+      "comptes-backend": [
+        {
+          "file": "libs/comptes/backend/.eslintrc.json",
+          "hash": "9703569748258640057"
+        },
+        {
+          "file": "libs/comptes/backend/README.md",
+          "hash": "6446136146378163324"
+        },
+        {
+          "file": "libs/comptes/backend/jest.config.ts",
+          "hash": "10926245363592187681"
+        },
+        {
+          "file": "libs/comptes/backend/project.json",
+          "hash": "12358624673200381356"
+        },
+        {
+          "file": "libs/comptes/backend/src/accounts/accounts-repository.service.spec.ts",
+          "hash": "9859243965724993307",
+          "deps": [
+            "-backend--izy-exception",
+            "shared-src-lib-models",
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/accounts/accounts-repository.service.ts",
+          "hash": "12808994156905933032",
+          "deps": [
+            "-backend--izy-exception",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/accounts/accounts.controller.spec.ts",
+          "hash": "10691283874851638830"
+        },
+        {
+          "file": "libs/comptes/backend/src/accounts/accounts.controller.ts",
+          "hash": "1042667813527258174",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/auth/auth-client.guard.spec.ts",
+          "hash": "11037553942818229824"
+        },
+        {
+          "file": "libs/comptes/backend/src/auth/auth-client.guard.ts",
+          "hash": "7474523742141384243",
+          "deps": [
+            "backend-shared",
+            "npm:@nestjs/common",
+            "npm:express",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/auth/auth-client/auth-client.service.spec.ts",
+          "hash": "15043717512510301394",
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/testing",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/auth/auth-client/auth-client.service.ts",
+          "hash": "44971061805089166",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:axios",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/auth/auth/auth.controller.spec.ts",
+          "hash": "15510208698366119374"
+        },
+        {
+          "file": "libs/comptes/backend/src/auth/auth/auth.controller.ts",
+          "hash": "15239103229820162671",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/candidacy/candidacy.controller.spec.ts",
+          "hash": "848344358168775791"
+        },
+        {
+          "file": "libs/comptes/backend/src/candidacy/candidacy.controller.ts",
+          "hash": "169692840185481865",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/features/features-repository.service.spec.ts",
+          "hash": "10571817006631943598"
+        },
+        {
+          "file": "libs/comptes/backend/src/features/features-repository.service.ts",
+          "hash": "857917975448768815",
+          "deps": [
+            "-backend--izy-exception",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/features/features.controller.spec.ts",
+          "hash": "2700798344478214618",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/features/features.controller.ts",
+          "hash": "12488508823092310123",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/index.ts",
+          "hash": "13138503441428144673"
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/app/app.controller.spec.ts",
+          "hash": "6537865310234024087"
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/app/app.controller.ts",
+          "hash": "1985507593609489686",
+          "deps": [
+            "backend-api-auth",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/app/app.service.spec.ts",
+          "hash": "5365125754310831951"
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/app/app.service.ts",
+          "hash": "6121449389270758729",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/comptes-backend.module.ts",
+          "hash": "13289896602640433288",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/environments/environment.prod.ts",
+          "hash": "9208584334693946869",
+          "deps": [
+            "backend-shared"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/environments/environment.ts",
+          "hash": "16671405646331420598",
+          "deps": [
+            "backend-shared",
+            "npm:dotenv"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/login-selector/login-selector.controller.spec.ts",
+          "hash": "7704603783634504901"
+        },
+        {
+          "file": "libs/comptes/backend/src/lib/login-selector/login-selector.controller.ts",
+          "hash": "17554855870579908528",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/profiles/dispatch.service.spec.ts",
+          "hash": "11752603250653692080",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/profiles/dispatch.service.ts",
+          "hash": "188465016285028502",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/profiles/profiles-repository.service.spec.ts",
+          "hash": "375609036341675164"
+        },
+        {
+          "file": "libs/comptes/backend/src/profiles/profiles-repository.service.ts",
+          "hash": "11495395209811004423",
+          "deps": [
+            "-backend--izy-exception",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/profiles/profiles.controller.spec.ts",
+          "hash": "2640458189499768324",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/src/profiles/profiles.controller.ts",
+          "hash": "5378350454066086500",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/comptes/backend/tsconfig.json",
+          "hash": "6693614989438379715"
+        },
+        {
+          "file": "libs/comptes/backend/tsconfig.lib.json",
+          "hash": "16536654055117829865"
+        },
+        {
+          "file": "libs/comptes/backend/tsconfig.spec.json",
+          "hash": "2916358175645510760"
+        }
+      ],
+      "authentication-backend": [
+        {
+          "file": "libs/authentication/backend/.eslintrc.json",
+          "hash": "9703569748258640057"
+        },
+        {
+          "file": "libs/authentication/backend/README.md",
+          "hash": "10535716408692655664"
+        },
+        {
+          "file": "libs/authentication/backend/jest.config.ts",
+          "hash": "16741279054631239299"
+        },
+        {
+          "file": "libs/authentication/backend/project.json",
+          "hash": "10043299519576559353"
+        },
+        {
+          "file": "libs/authentication/backend/src/accounts/accounts-client/accounts-client.service.spec.ts",
+          "hash": "14664107390006860483",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/accounts/accounts-client/accounts-client.service.ts",
+          "hash": "13634880453453944101",
+          "deps": [
+            "backend-api-auth",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:axios",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/accounts/accounts/accounts.controller.spec.ts",
+          "hash": "3686622888230686527",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/accounts/accounts/accounts.controller.ts",
+          "hash": "897329818017534698",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/authentication/authentication.controller.spec.ts",
+          "hash": "1063667542537324599",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/authentication/authentication.controller.ts",
+          "hash": "15767089476610773252",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/index.ts",
+          "hash": "4472012702739588585"
+        },
+        {
+          "file": "libs/authentication/backend/src/lib/authentication-backend.module.ts",
+          "hash": "10385005871888570423",
+          "deps": [
+            "backend-api-auth",
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/lib/environments/environment.prod.ts",
+          "hash": "5222822049225803078",
+          "deps": [
+            "npm:dotenv"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/lib/environments/environment.ts",
+          "hash": "15501379186295543989",
+          "deps": [
+            "backend-shared",
+            "npm:dotenv"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/lib/users-repository.service.spec.ts",
+          "hash": "11506816915000340383",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/lib/users-repository.service.ts",
+          "hash": "12048556763014151165",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/mail/mail.controller.spec.ts",
+          "hash": "13879427208875662763",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/mail/mail.controller.ts",
+          "hash": "2652466323590010809",
+          "deps": [
+            "shared-src-lib-models",
+            "webapp-notifications",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/mail/mail.service.spec.ts",
+          "hash": "9399820003793919718",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/mail/mail.service.ts",
+          "hash": "15041649109061810624",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/middlewares/login.middleware.spec.ts",
+          "hash": "5487542156756776759"
+        },
+        {
+          "file": "libs/authentication/backend/src/middlewares/login.middleware.ts",
+          "hash": "12350296777309181907",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/middlewares/password.middleware.spec.ts",
+          "hash": "13421080585601510467"
+        },
+        {
+          "file": "libs/authentication/backend/src/middlewares/password.middleware.ts",
+          "hash": "13767832364723801334",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/password/password.controller.spec.ts",
+          "hash": "1480726191554819306",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/password/password.controller.ts",
+          "hash": "13965833452673945844",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/password/password.service.spec.ts",
+          "hash": "2918811328031156846",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/src/password/password.service.ts",
+          "hash": "1517195771636680641",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:@nestjs/jwt"
+          ]
+        },
+        {
+          "file": "libs/authentication/backend/tsconfig.json",
+          "hash": "6693614989438379715"
+        },
+        {
+          "file": "libs/authentication/backend/tsconfig.lib.json",
+          "hash": "16536654055117829865"
+        },
+        {
+          "file": "libs/authentication/backend/tsconfig.spec.json",
+          "hash": "2916358175645510760"
+        }
+      ],
+      "api-accounts": [
+        {
+          "file": "apps/api-accounts/.eslintrc.json",
+          "hash": "13800677001662881425"
+        },
+        {
+          "file": "apps/api-accounts/dockerfile",
+          "hash": "2312170398724193277"
+        },
+        {
+          "file": "apps/api-accounts/jest.config.ts",
+          "hash": "1954567682361937119"
+        },
+        {
+          "file": "apps/api-accounts/project.json",
+          "hash": "16311381149840040475"
+        },
+        {
+          "file": "apps/api-accounts/src/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-accounts/src/app/app.module.ts",
+          "hash": "5975910980988557644",
+          "deps": [
+            "npm:@nestjs/common",
+            "comptes-backend"
+          ]
+        },
+        {
+          "file": "apps/api-accounts/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-accounts/src/main.ts",
+          "hash": "12913286078172656860",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core",
+            "backend-shared"
+          ]
+        },
+        {
+          "file": "apps/api-accounts/tsconfig.app.json",
+          "hash": "14563161343052823546"
+        },
+        {
+          "file": "apps/api-accounts/tsconfig.json",
+          "hash": "9214820933160915425"
+        },
+        {
+          "file": "apps/api-accounts/tsconfig.spec.json",
+          "hash": "10595040461224341030"
+        }
+      ],
+      "relecture-backend-reviewing": [
+        {
+          "file": "libs/relecture/backend/reviewing/.eslintrc.json",
+          "hash": "15754961097349354736"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/README.md",
+          "hash": "12850774546656954553"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/jest.config.ts",
+          "hash": "14695514573819063387"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/project.json",
+          "hash": "2341943862114713576"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/data-client/data-client.service.spec.ts",
+          "hash": "16246099863792218905",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/data-client/data-client.service.ts",
+          "hash": "9981707919648322971",
+          "deps": [
+            "shared-src-lib-models",
+            "webapp-notifications",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:axios",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/index.ts",
+          "hash": "13194714107895106231"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/lib/relecture-backend-reviewing.module.ts",
+          "hash": "4311129735612442682",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/notification-client/notification-client.service.spec.ts",
+          "hash": "8923120407813389767",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/notification-client/notification-client.service.ts",
+          "hash": "11082950733886930556",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/review/api-review.controller.spec.ts",
+          "hash": "11194576454673654078"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/review/api-review.controller.ts",
+          "hash": "17246063634729191738",
+          "deps": [
+            "shared-src-lib-models",
+            "webapp-notifications",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/reviewable-repository/reviewable-repository.service.spec.ts",
+          "hash": "15072330434277338989"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/src/reviewable-repository/reviewable-repository.service.ts",
+          "hash": "5558676822571222915",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/tsconfig.json",
+          "hash": "157411580919174458"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/tsconfig.lib.json",
+          "hash": "14955604052160211498"
+        },
+        {
+          "file": "libs/relecture/backend/reviewing/tsconfig.spec.json",
+          "hash": "15045361163000427424"
+        }
+      ],
+      "api-training": [
+        {
+          "file": "apps/api-training/.eslintrc.json",
+          "hash": "13800677001662881425"
+        },
+        {
+          "file": "apps/api-training/dockerfile",
+          "hash": "11249654523645333644"
+        },
+        {
+          "file": "apps/api-training/jest.config.ts",
+          "hash": "9617518540802716969"
+        },
+        {
+          "file": "apps/api-training/project.json",
+          "hash": "390966043231257454"
+        },
+        {
+          "file": "apps/api-training/src/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-training/src/app/app.controller.spec.ts",
+          "hash": "8750344330842842626",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "apps/api-training/src/app/app.controller.ts",
+          "hash": "1129733292039805866",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/api-training/src/app/app.module.ts",
+          "hash": "6479605953552534414",
+          "deps": [
+            "npm:@nestjs/common",
+            "-backend--izy-exception",
+            "formations-backend-training-module",
+            "npm:@nestjs/core"
+          ]
+        },
+        {
+          "file": "apps/api-training/src/app/app.service.spec.ts",
+          "hash": "14048585437611295397"
+        },
+        {
+          "file": "apps/api-training/src/app/app.service.ts",
+          "hash": "10566092933609667991",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "apps/api-training/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-training/src/environments/environment.prod.ts",
+          "hash": "8623392428830734237"
+        },
+        {
+          "file": "apps/api-training/src/environments/environment.ts",
+          "hash": "1713553792945336104"
+        },
+        {
+          "file": "apps/api-training/src/main.ts",
+          "hash": "9688251437612991466",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core",
+            "backend-shared"
+          ]
+        },
+        {
+          "file": "apps/api-training/tsconfig.app.json",
+          "hash": "14563161343052823546"
+        },
+        {
+          "file": "apps/api-training/tsconfig.json",
+          "hash": "9214820933160915425"
+        },
+        {
+          "file": "apps/api-training/tsconfig.spec.json",
+          "hash": "2916358175645510760"
+        }
+      ],
+      "authentication": [
+        {
+          "file": "libs/authentication/.eslintrc.json",
+          "hash": "13094577011549233935"
+        },
+        {
+          "file": "libs/authentication/README.md",
+          "hash": "13942167799478644483"
+        },
+        {
+          "file": "libs/authentication/jest.config.ts",
+          "hash": "4591852290295422933"
+        },
+        {
+          "file": "libs/authentication/project.json",
+          "hash": "16936991210727931852"
+        },
+        {
+          "file": "libs/authentication/tsconfig.json",
+          "hash": "12234268620382124197"
+        },
+        {
+          "file": "libs/authentication/tsconfig.lib.json",
+          "hash": "3498717437924944730"
+        },
+        {
+          "file": "libs/authentication/tsconfig.spec.json",
+          "hash": "6658172359945877284"
+        }
+      ],
+      "api-review": [
+        {
+          "file": "apps/api-review/.eslintrc.json",
+          "hash": "13800677001662881425"
+        },
+        {
+          "file": "apps/api-review/jest.config.ts",
+          "hash": "9435092227238963385"
+        },
+        {
+          "file": "apps/api-review/project.json",
+          "hash": "5039532120511244314"
+        },
+        {
+          "file": "apps/api-review/src/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-review/src/app/app.controller.spec.ts",
+          "hash": "13781023038414641629",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "apps/api-review/src/app/app.controller.ts",
+          "hash": "12614674002722923422",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/api-review/src/app/app.module.ts",
+          "hash": "1293549047173809719",
+          "deps": [
+            "relecture-backend-reviewing",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/api-review/src/app/app.service.spec.ts",
+          "hash": "18140817057495186901",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "apps/api-review/src/app/app.service.ts",
+          "hash": "14739236748189287786",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/api-review/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-review/src/environments/environment.prod.ts",
+          "hash": "15193672490511024794"
+        },
+        {
+          "file": "apps/api-review/src/environments/environment.ts",
+          "hash": "6539321562411229586"
+        },
+        {
+          "file": "apps/api-review/src/main.ts",
+          "hash": "4079067073356720782",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core",
+            "backend-shared"
+          ]
+        },
+        {
+          "file": "apps/api-review/tsconfig.app.json",
+          "hash": "14563161343052823546"
+        },
+        {
+          "file": "apps/api-review/tsconfig.json",
+          "hash": "9214820933160915425"
+        },
+        {
+          "file": "apps/api-review/tsconfig.spec.json",
+          "hash": "10595040461224341030"
+        }
+      ],
+      "webapp-widgets": [
+        {
+          "file": "libs/webapp/widgets/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/webapp/widgets/README.md",
+          "hash": "2504130140723148543"
+        },
+        {
+          "file": "libs/webapp/widgets/jest.config.ts",
+          "hash": "11605700664712214141"
+        },
+        {
+          "file": "libs/webapp/widgets/project.json",
+          "hash": "11816516063963197632"
+        },
+        {
+          "file": "libs/webapp/widgets/src/index.ts",
+          "hash": "3236010804459779456"
+        },
+        {
+          "file": "libs/webapp/widgets/src/lib/widget/widget.component.css",
+          "hash": "17538517609453007893"
+        },
+        {
+          "file": "libs/webapp/widgets/src/lib/widget/widget.component.css.map",
+          "hash": "18137450302970301244"
+        },
+        {
+          "file": "libs/webapp/widgets/src/lib/widget/widget.component.html",
+          "hash": "11481419850666676021"
+        },
+        {
+          "file": "libs/webapp/widgets/src/lib/widget/widget.component.scss",
+          "hash": "6924895515097861515"
+        },
+        {
+          "file": "libs/webapp/widgets/src/lib/widget/widget.component.spec.ts",
+          "hash": "3010583939050492303"
+        },
+        {
+          "file": "libs/webapp/widgets/src/lib/widget/widget.component.ts",
+          "hash": "5618682950599641956",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/webapp/widgets/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/webapp/widgets/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/webapp/widgets/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/webapp/widgets/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "api-candidacy": [
+        {
+          "file": "apps/api-candidacy/.eslintrc.json",
+          "hash": "13800677001662881425"
+        },
+        {
+          "file": "apps/api-candidacy/dockerfile",
+          "hash": "4379137649097313751"
+        },
+        {
+          "file": "apps/api-candidacy/jest.config.ts",
+          "hash": "1164346994000666279"
+        },
+        {
+          "file": "apps/api-candidacy/project.json",
+          "hash": "335155929267741641"
+        },
+        {
+          "file": "apps/api-candidacy/src/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-candidacy/src/app/app.controller.spec.ts",
+          "hash": "5308699148864319202",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "apps/api-candidacy/src/app/app.controller.ts",
+          "hash": "15680005003257672565",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/api-candidacy/src/app/app.module.ts",
+          "hash": "16467386567508442735",
+          "deps": [
+            "npm:@nestjs/common",
+            "-backend--izy-exception",
+            "candidacy-backend-candidacy",
+            "npm:@nestjs/core"
+          ]
+        },
+        {
+          "file": "apps/api-candidacy/src/app/app.service.spec.ts",
+          "hash": "458214886255216456",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "apps/api-candidacy/src/app/app.service.ts",
+          "hash": "16393514271995141003",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/api-candidacy/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/api-candidacy/src/environments/environment.prod.ts",
+          "hash": "4959806051656549572"
+        },
+        {
+          "file": "apps/api-candidacy/src/environments/environment.ts",
+          "hash": "15602143841051818658"
+        },
+        {
+          "file": "apps/api-candidacy/src/main.ts",
+          "hash": "10935272958512850374",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core"
+          ]
+        },
+        {
+          "file": "apps/api-candidacy/tsconfig.app.json",
+          "hash": "14563161343052823546"
+        },
+        {
+          "file": "apps/api-candidacy/tsconfig.json",
+          "hash": "9214820933160915425"
+        },
+        {
+          "file": "apps/api-candidacy/tsconfig.spec.json",
+          "hash": "10595040461224341030"
+        }
+      ],
+      "mail": [
+        {
+          "file": "apps/mail/.eslintrc.json",
+          "hash": "13800677001662881425"
+        },
+        {
+          "file": "apps/mail/dockerfile",
+          "hash": "8283020014008190233"
+        },
+        {
+          "file": "apps/mail/jest.config.ts",
+          "hash": "11229245999263522006"
+        },
+        {
+          "file": "apps/mail/project.json",
+          "hash": "1821582039156153546"
+        },
+        {
+          "file": "apps/mail/src/app/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/mail/src/app/app.controller.spec.ts",
+          "hash": "6537865310234024087"
+        },
+        {
+          "file": "apps/mail/src/app/app.controller.ts",
+          "hash": "14708607037952624958",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/mail/src/app/app.module.ts",
+          "hash": "5314179971711148840",
+          "deps": [
+            "npm:@nestjs/common",
+            "mail-backend--mail"
+          ]
+        },
+        {
+          "file": "apps/mail/src/app/app.service.spec.ts",
+          "hash": "4031537988996876148",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "apps/mail/src/app/app.service.ts",
+          "hash": "3277745465661786778",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/mail/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/mail/src/environments/environment.prod.ts",
+          "hash": "11756443922065079761"
+        },
+        {
+          "file": "apps/mail/src/environments/environment.ts",
+          "hash": "11176066105743172224"
+        },
+        {
+          "file": "apps/mail/src/main.ts",
+          "hash": "14536401887992947873",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core"
+          ]
+        },
+        {
+          "file": "apps/mail/tsconfig.app.json",
+          "hash": "14563161343052823546"
+        },
+        {
+          "file": "apps/mail/tsconfig.json",
+          "hash": "9214820933160915425"
+        },
+        {
+          "file": "apps/mail/tsconfig.spec.json",
+          "hash": "10595040461224341030"
+        }
+      ],
+      "website-e2e": [
+        {
+          "file": "apps/website-e2e/.eslintrc.json",
+          "hash": "14060216369337943343"
+        },
+        {
+          "file": "apps/website-e2e/cypress.config.ts",
+          "hash": "16020786795770395701",
+          "deps": [
+            "npm:cypress",
+            "npm:@nx/cypress"
+          ]
+        },
+        {
+          "file": "apps/website-e2e/project.json",
+          "hash": "1911162878475283858"
+        },
+        {
+          "file": "apps/website-e2e/src/e2e/app.cy.ts",
+          "hash": "16067851421794609395"
+        },
+        {
+          "file": "apps/website-e2e/src/fixtures/example.json",
+          "hash": "11614668686582597233"
+        },
+        {
+          "file": "apps/website-e2e/src/support/app.po.ts",
+          "hash": "15050139299431069743"
+        },
+        {
+          "file": "apps/website-e2e/src/support/commands.ts",
+          "hash": "17927658295940677281"
+        },
+        {
+          "file": "apps/website-e2e/src/support/e2e.ts",
+          "hash": "11297821507417933856"
+        },
+        {
+          "file": "apps/website-e2e/tsconfig.json",
+          "hash": "3839629211904585536"
+        }
+      ],
+      "comptes-webapp": [
+        {
+          "file": "libs/comptes/webapp/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/comptes/webapp/README.md",
+          "hash": "8401999654500970987"
+        },
+        {
+          "file": "libs/comptes/webapp/jest.config.ts",
+          "hash": "9774488554236019303"
+        },
+        {
+          "file": "libs/comptes/webapp/project.json",
+          "hash": "16697068383060050915"
+        },
+        {
+          "file": "libs/comptes/webapp/src/index.ts",
+          "hash": "2592702100602587098"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-detail/account-detail.component.html",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-detail/account-detail.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-detail/account-detail.component.spec.ts",
+          "hash": "4944373788601919485",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-detail/account-detail.component.ts",
+          "hash": "12337220364413784136",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-form/account-form.component.css",
+          "hash": "15990059294382067594"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-form/account-form.component.css.map",
+          "hash": "6162546374512025235"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-form/account-form.component.html",
+          "hash": "3261512016607016066"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-form/account-form.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-form/account-form.component.spec.ts",
+          "hash": "6886520700526201978"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-form/account-form.component.ts",
+          "hash": "13695419569454476072",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "shared-src-lib-models",
+            "webapp-repository",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store",
+            "webapp-user-interface"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-list/account-list.component.html",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-list/account-list.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-list/account-list.component.spec.ts",
+          "hash": "3269159906041587317",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/account-list/account-list.component.ts",
+          "hash": "7248589581582769061",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/page-accounts/page-accounts.component.html",
+          "hash": "6300611145509194919"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/page-accounts/page-accounts.component.scss",
+          "hash": "8281338335599795866"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/page-accounts/page-accounts.component.spec.ts",
+          "hash": "15197004237882963227",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/page-accounts/page-accounts.component.ts",
+          "hash": "2703581598163680119",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "shared-src-lib-models",
+            "authentication-webapp",
+            "webapp-repository",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store",
+            "webapp-user-interface"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/profile-form/profile-form.component.html",
+          "hash": "1970917848657154703"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/profile-form/profile-form.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/profile-form/profile-form.component.spec.ts",
+          "hash": "6634314005321415534"
+        },
+        {
+          "file": "libs/comptes/webapp/src/lib/profile-form/profile-form.component.ts",
+          "hash": "4040542693061144289",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "shared-src-lib-models",
+            "webapp-repository",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/comptes/webapp/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/comptes/webapp/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/comptes/webapp/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "authentication-webapp": [
+        {
+          "file": "libs/authentication/webapp/.eslintrc.json",
+          "hash": "8820354096469940797"
+        },
+        {
+          "file": "libs/authentication/webapp/README.md",
+          "hash": "8979565848329452220"
+        },
+        {
+          "file": "libs/authentication/webapp/jest.config.ts",
+          "hash": "12611804739805218889"
+        },
+        {
+          "file": "libs/authentication/webapp/project.json",
+          "hash": "13112121551583619331"
+        },
+        {
+          "file": "libs/authentication/webapp/src/index.ts",
+          "hash": "8033219928166548692"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/authentication-webapp.module.ts",
+          "hash": "13854950691761875722",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/available.guard.spec.ts",
+          "hash": "7580706095117907310",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/available.guard.ts",
+          "hash": "11314731568387016015",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "shared",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/error-unavailable/error-unavailable.component.html",
+          "hash": "5548894002488275084"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/error-unavailable/error-unavailable.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/error-unavailable/error-unavailable.component.spec.ts",
+          "hash": "7907598862414350594",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/error-unavailable/error-unavailable.component.ts",
+          "hash": "16566860673833910307",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/login/login.component.html",
+          "hash": "2554256164036413728"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/login/login.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/login/login.component.spec.ts",
+          "hash": "10737850597980872870",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/login/login.component.ts",
+          "hash": "10123221486964722546",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@nebular/theme",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/pages-account-logged.guard.spec.ts",
+          "hash": "14551583145298739040"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/pages-account-logged.guard.ts",
+          "hash": "12814396089009205990",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/store/auth.actions.ts",
+          "hash": "18154542027367365053",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/store/auth.effects.ts",
+          "hash": "6115357026228600386",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "shared",
+            "shared-src-lib-models",
+            "npm:@ngrx/effects",
+            "npm:@ngrx/operators",
+            "npm:@ngrx/store",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/store/auth.reducer.ts",
+          "hash": "2018564681625597415",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/tokenizer.interceptor.spec.ts",
+          "hash": "18438055030872133623"
+        },
+        {
+          "file": "libs/authentication/webapp/src/lib/tokenizer.interceptor.ts",
+          "hash": "8136302261923308629",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/authentication/webapp/tsconfig.json",
+          "hash": "7739374366769715542"
+        },
+        {
+          "file": "libs/authentication/webapp/tsconfig.lib.json",
+          "hash": "9106836636710724807"
+        },
+        {
+          "file": "libs/authentication/webapp/tsconfig.spec.json",
+          "hash": "916342715649326327"
+        }
+      ],
+      "formations-backend-training-module": [
+        {
+          "file": "libs/formations/backend/training-module/.eslintrc.json",
+          "hash": "15754961097349354736"
+        },
+        {
+          "file": "libs/formations/backend/training-module/README.md",
+          "hash": "15996798439210592900"
+        },
+        {
+          "file": "libs/formations/backend/training-module/jest.config.ts",
+          "hash": "7948965672103321491"
+        },
+        {
+          "file": "libs/formations/backend/training-module/project.json",
+          "hash": "2197362307564068594"
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/api-training-module/api-training-module.controller.ts",
+          "hash": "11854348590153926345",
+          "deps": [
+            "shared-src-lib-models",
+            "backend-api-auth",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/index.ts",
+          "hash": "8749573370268430207"
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/lib/formations-backend-training-module.module.ts",
+          "hash": "2157750572322148627",
+          "deps": [
+            "backend-shared",
+            "shared-src-lib-models",
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/lib/models/models.ts",
+          "hash": "6548644504567416990"
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/training-module-repository/training-module-repository.service.spec.ts",
+          "hash": "12421892392339348300",
+          "deps": [
+            "-backend--izy-exception",
+            "shared-src-lib-models",
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/training-module-repository/training-module-repository.service.ts",
+          "hash": "17922776616701054665",
+          "deps": [
+            "npm:@nestjs/common",
+            "-backend--izy-exception",
+            "backend-shared"
+          ]
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/training-module/training-module.controller.spec.ts",
+          "hash": "17043347431512528696",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/formations/backend/training-module/src/training-module/training-module.controller.ts",
+          "hash": "17103324807636724515",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/formations/backend/training-module/tsconfig.json",
+          "hash": "157411580919174458"
+        },
+        {
+          "file": "libs/formations/backend/training-module/tsconfig.lib.json",
+          "hash": "14955604052160211498"
+        },
+        {
+          "file": "libs/formations/backend/training-module/tsconfig.spec.json",
+          "hash": "15045361163000427424"
+        }
+      ],
+      "website": [
+        {
+          "file": "apps/website/.eslintrc.json",
+          "hash": "13094577011549233935"
+        },
+        {
+          "file": "apps/website/dockerfile",
+          "hash": "9191167176937648387"
+        },
+        {
+          "file": "apps/website/jest.config.ts",
+          "hash": "10025461292368144639"
+        },
+        {
+          "file": "apps/website/project.json",
+          "hash": "12490900939091580074"
+        },
+        {
+          "file": "apps/website/src/app/app.component.css",
+          "hash": "4425643702172340359"
+        },
+        {
+          "file": "apps/website/src/app/app.component.css.map",
+          "hash": "10991459243114162306"
+        },
+        {
+          "file": "apps/website/src/app/app.component.html",
+          "hash": "17816966185630879015"
+        },
+        {
+          "file": "apps/website/src/app/app.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/website/src/app/app.component.spec.ts",
+          "hash": "6923109333370629132",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "apps/website/src/app/app.component.ts",
+          "hash": "5765026367671428722",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/website/src/app/nx-welcome.component.ts",
+          "hash": "2505375560046643340",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "apps/website/src/app/pages/pages-routing.module.ts",
+          "hash": "8408515575783469218",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/website/src/app/pages/pages.module.ts",
+          "hash": "16104090200077258421",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "apps/website/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/website/src/assets/css/material-kit.css",
+          "hash": "12258205038803952318"
+        },
+        {
+          "file": "apps/website/src/assets/css/material-kit.css.map",
+          "hash": "11216665107999425175"
+        },
+        {
+          "file": "apps/website/src/assets/css/material-kit.min.css",
+          "hash": "14621019669936027705"
+        },
+        {
+          "file": "apps/website/src/assets/css/nucleo-icons.css",
+          "hash": "12659727093833860649"
+        },
+        {
+          "file": "apps/website/src/assets/css/nucleo-svg.css",
+          "hash": "12181045596268662837"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo-icons.eot",
+          "hash": "8840703222962625888"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo-icons.svg",
+          "hash": "8155189647184246970"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo-icons.ttf",
+          "hash": "17194007546042266916"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo-icons.woff",
+          "hash": "16872953955652670318"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo-icons.woff2",
+          "hash": "5895755562049641619"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo.eot",
+          "hash": "18348621682379203782"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo.ttf",
+          "hash": "6088441291323957096"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo.woff",
+          "hash": "17883218077339420146"
+        },
+        {
+          "file": "apps/website/src/assets/fonts/nucleo.woff2",
+          "hash": "9387099997648663586"
+        },
+        {
+          "file": "apps/website/src/assets/img/apple-icon.png",
+          "hash": "6878168277183361096"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg.jpg",
+          "hash": "11765512902013094496"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg0.jpg",
+          "hash": "10689074120175442550"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg10.jpg",
+          "hash": "286332935316214121"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg2.jpg",
+          "hash": "12010680718847672798"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg3.jpg",
+          "hash": "14958075483250201993"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg5.jpg",
+          "hash": "15165663124974999813"
+        },
+        {
+          "file": "apps/website/src/assets/img/bg9.jpg",
+          "hash": "7275801423052957634"
+        },
+        {
+          "file": "apps/website/src/assets/img/bruce-mars.jpg",
+          "hash": "4239636981650911826"
+        },
+        {
+          "file": "apps/website/src/assets/img/city-profile.jpg",
+          "hash": "3020792373167663923"
+        },
+        {
+          "file": "apps/website/src/assets/img/down-arrow-dark.svg",
+          "hash": "18090091844988108650"
+        },
+        {
+          "file": "apps/website/src/assets/img/down-arrow-white.svg",
+          "hash": "10550504293939953526"
+        },
+        {
+          "file": "apps/website/src/assets/img/down-arrow.svg",
+          "hash": "2355064128082668279"
+        },
+        {
+          "file": "apps/website/src/assets/img/examples/blog-9-4.jpg",
+          "hash": "12634639120900216995"
+        },
+        {
+          "file": "apps/website/src/assets/img/examples/blog2.jpg",
+          "hash": "3536753746715656074"
+        },
+        {
+          "file": "apps/website/src/assets/img/examples/testimonial-6-2.jpg",
+          "hash": "1733123722992444814"
+        },
+        {
+          "file": "apps/website/src/assets/img/examples/testimonial-6-3.jpg",
+          "hash": "17128988739845059551"
+        },
+        {
+          "file": "apps/website/src/assets/img/favicon.png",
+          "hash": "6878168277183361096"
+        },
+        {
+          "file": "apps/website/src/assets/img/illustrations/illustration-signin.jpg",
+          "hash": "609319564977757718"
+        },
+        {
+          "file": "apps/website/src/assets/img/ivana-square.jpg",
+          "hash": "3206123357405665318"
+        },
+        {
+          "file": "apps/website/src/assets/img/ivana-squares.jpg",
+          "hash": "5412331717496055127"
+        },
+        {
+          "file": "apps/website/src/assets/img/logo-ct-dark.png",
+          "hash": "16582665402739077796"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-apple.svg",
+          "hash": "14053263514368471103"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-coinbase.svg",
+          "hash": "6357986565118069758"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-digitalocean.svg",
+          "hash": "5270128059851206233"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-facebook.svg",
+          "hash": "59915657219264023"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-nasa.svg",
+          "hash": "17715532299395605919"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-netflix.svg",
+          "hash": "12520489123499452267"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-pinterest.svg",
+          "hash": "5138896035637245459"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-spotify.svg",
+          "hash": "16045082853790216401"
+        },
+        {
+          "file": "apps/website/src/assets/img/logos/gray-logos/logo-vodafone.svg",
+          "hash": "15383656694999099355"
+        },
+        {
+          "file": "apps/website/src/assets/img/macbook.png",
+          "hash": "15556779817430285099"
+        },
+        {
+          "file": "apps/website/src/assets/img/shapes/waves-white.svg",
+          "hash": "4679271952338482698"
+        },
+        {
+          "file": "apps/website/src/assets/img/team-1.jpg",
+          "hash": "11474589824272573554"
+        },
+        {
+          "file": "apps/website/src/assets/img/team-2.jpg",
+          "hash": "12687276181743842336"
+        },
+        {
+          "file": "apps/website/src/assets/img/team-3.jpg",
+          "hash": "7736913884483773978"
+        },
+        {
+          "file": "apps/website/src/assets/img/team-4.jpg",
+          "hash": "4397393922608924302"
+        },
+        {
+          "file": "apps/website/src/assets/img/team-5.jpg",
+          "hash": "15194935379902926801"
+        },
+        {
+          "file": "apps/website/src/assets/js/core/bootstrap.bundle.min.js",
+          "hash": "12389012113663813756"
+        },
+        {
+          "file": "apps/website/src/assets/js/core/bootstrap.min.js",
+          "hash": "7561668658109382829"
+        },
+        {
+          "file": "apps/website/src/assets/js/core/popper.min.js",
+          "hash": "5552773314643461741"
+        },
+        {
+          "file": "apps/website/src/assets/js/material-kit.js",
+          "hash": "326268154191178786"
+        },
+        {
+          "file": "apps/website/src/assets/js/material-kit.js.map",
+          "hash": "6149782364192813261"
+        },
+        {
+          "file": "apps/website/src/assets/js/material-kit.min.js",
+          "hash": "8299444472685637924"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/choices.min.js",
+          "hash": "15301033717037832802"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/countup.min.js",
+          "hash": "11452079941453941399"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/flatpickr.min.js",
+          "hash": "176024473666684572"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/highlight.min.js",
+          "hash": "7968947338964331680"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/moment.min.js",
+          "hash": "12387326446900201361"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/parallax.min.js",
+          "hash": "6541652368441939432"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/perfect-scrollbar.min.js",
+          "hash": "13861719932051413878"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/prism.min.js",
+          "hash": "7283536620096041970"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/rellax.min.js",
+          "hash": "14101583300972863334"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/tilt.min.js",
+          "hash": "12625249054476728155"
+        },
+        {
+          "file": "apps/website/src/assets/js/plugins/typedjs.js",
+          "hash": "6257133224347024012"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit.css",
+          "hash": "17147309597112918383"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit.css.map",
+          "hash": "5100004058879303023"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit.scss",
+          "hash": "9853691617721108099"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_alert.scss",
+          "hash": "10622264489712194498"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_avatars.scss",
+          "hash": "4864693002004528623"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_badge.scss",
+          "hash": "4873756513367241577"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_breadcrumbs.scss",
+          "hash": "2808431635140831283"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_buttons.scss",
+          "hash": "16926629818115652033"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_cards.scss",
+          "hash": "8495103402869835917"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_dark-version.scss",
+          "hash": "16572605479462935576"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_dropdown.scss",
+          "hash": "12429374251149425471"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_dropup.scss",
+          "hash": "9039664939280098022"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_fixed-plugin.scss",
+          "hash": "4744452790775039345"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_footer.scss",
+          "hash": "11250664302912391990"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_forms.scss",
+          "hash": "11544979854090855886"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_gradients.scss",
+          "hash": "16844712084860329920"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_header.scss",
+          "hash": "7148692996819558269"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_icons.scss",
+          "hash": "13664679880167644479"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_info-areas.scss",
+          "hash": "8062899259981718551"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_misc.scss",
+          "hash": "2806054056479657332"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_nav.scss",
+          "hash": "836848848777727003"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_navbar-vertical.scss",
+          "hash": "12378282456019079152"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_navbar.scss",
+          "hash": "12207264376549220265"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_pagination.scss",
+          "hash": "3987151062891895508"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_popovers.scss",
+          "hash": "16894283029444365188"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_progress.scss",
+          "hash": "12859645506852973927"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_ripple.scss",
+          "hash": "520821061379734966"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_rtl.scss",
+          "hash": "8548349793678609560"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_social-buttons.scss",
+          "hash": "12837712052901200584"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_tables.scss",
+          "hash": "3320541488555626200"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_tilt.scss",
+          "hash": "13242323974587572046"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_timeline.scss",
+          "hash": "16126378564335402698"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_tooltips.scss",
+          "hash": "15508247698668385180"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_typography.scss",
+          "hash": "17277150569203948791"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_utilities-extend.scss",
+          "hash": "7640148416716033632"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_utilities.scss",
+          "hash": "15982155989513164232"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/_variables.scss",
+          "hash": "4929482275060375878"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_accordion.scss",
+          "hash": "8089715282652268896"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_alert.scss",
+          "hash": "13299774823817079286"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_badge.scss",
+          "hash": "4214551124779696622"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_breadcrumb.scss",
+          "hash": "7057908989718884562"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_button-group.scss",
+          "hash": "15372889700517139713"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_buttons.scss",
+          "hash": "6265797805555297422"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_card.scss",
+          "hash": "1834633879907482157"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_carousel.scss",
+          "hash": "16877707853038734179"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_close.scss",
+          "hash": "8314449705105977477"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_containers.scss",
+          "hash": "1788307046327497716"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_dropdown.scss",
+          "hash": "7835610665752550408"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_forms.scss",
+          "hash": "11558489909389098791"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_functions.scss",
+          "hash": "12908469451435577883"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_grid.scss",
+          "hash": "13950774481051181181"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_helpers.scss",
+          "hash": "15764848128767626129"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_images.scss",
+          "hash": "4982170733423706710"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_list-group.scss",
+          "hash": "8384372662829699312"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_maps.scss",
+          "hash": "15490237936567896607"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_mixins.scss",
+          "hash": "11196649198116320049"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_modal.scss",
+          "hash": "8591374971298680128"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_nav.scss",
+          "hash": "6746723248076649824"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_navbar.scss",
+          "hash": "853040524133607003"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_offcanvas.scss",
+          "hash": "8688431707568035229"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_pagination.scss",
+          "hash": "8515162082571046724"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_placeholders.scss",
+          "hash": "11347557082796933105"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_popover.scss",
+          "hash": "8921076115161517577"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_progress.scss",
+          "hash": "2016122302241996938"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_reboot.scss",
+          "hash": "7649685090859931963"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_root.scss",
+          "hash": "6864979155880012917"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_spinners.scss",
+          "hash": "13522178650511599879"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_tables.scss",
+          "hash": "11914767645466454208"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_toasts.scss",
+          "hash": "9463523449662318480"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_tooltip.scss",
+          "hash": "3010710542629419294"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_transitions.scss",
+          "hash": "7101400571290183336"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_type.scss",
+          "hash": "10045267818688190942"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_utilities.scss",
+          "hash": "3545391569928756436"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/_variables.scss",
+          "hash": "11795333292555614796"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-grid.css",
+          "hash": "15950367352317274599"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-grid.css.map",
+          "hash": "10721307418461387099"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-grid.scss",
+          "hash": "4557922729029680568"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-reboot.css",
+          "hash": "13807894725514433352"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-reboot.css.map",
+          "hash": "4225549741493831463"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-reboot.scss",
+          "hash": "4328551300200722600"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-utilities.css",
+          "hash": "13509297274909656075"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-utilities.css.map",
+          "hash": "3837320967894028385"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap-utilities.scss",
+          "hash": "3302291784139628930"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap.css",
+          "hash": "1523230578921487934"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap.css.map",
+          "hash": "7108310796321845986"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/bootstrap.scss",
+          "hash": "10906926182883193419"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_floating-labels.scss",
+          "hash": "8425962366410803783"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_form-check.scss",
+          "hash": "5357312981652230486"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_form-control.scss",
+          "hash": "2741229559084983118"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_form-range.scss",
+          "hash": "5452140434602961749"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_form-select.scss",
+          "hash": "18278499100521982018"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_form-text.scss",
+          "hash": "4579554377243947949"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_input-group.scss",
+          "hash": "17293456652227698999"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_labels.scss",
+          "hash": "8636358195804018548"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/forms/_validation.scss",
+          "hash": "16722523635152407671"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_clearfix.scss",
+          "hash": "6016794454409036601"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_color-bg.scss",
+          "hash": "17246884600143897672"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_colored-links.scss",
+          "hash": "7570884378566800303"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_position.scss",
+          "hash": "12017510904472805258"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_ratio.scss",
+          "hash": "17396332309574117702"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_stacks.scss",
+          "hash": "2237806523893904244"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_stretched-link.scss",
+          "hash": "6563802264522303940"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_text-truncation.scss",
+          "hash": "6148272565950195087"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_visually-hidden.scss",
+          "hash": "8994652425147521918"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/helpers/_vr.scss",
+          "hash": "2884185939989096883"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_alert.scss",
+          "hash": "13348790061427099572"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_backdrop.scss",
+          "hash": "1221827715013267058"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_border-radius.scss",
+          "hash": "18439781542629247250"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_box-shadow.scss",
+          "hash": "16977987387404589821"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_breakpoints.scss",
+          "hash": "7805341877681996418"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_buttons.scss",
+          "hash": "14324729501640070322"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_caret.scss",
+          "hash": "18226310186040093559"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_clearfix.scss",
+          "hash": "1824316376767279788"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_color-scheme.scss",
+          "hash": "10297598550345095193"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_container.scss",
+          "hash": "15009446410627322331"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_deprecate.scss",
+          "hash": "6097440034223031436"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_forms.scss",
+          "hash": "8638332249178674524"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_gradients.scss",
+          "hash": "16610039445602312696"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_grid.scss",
+          "hash": "11658227340676049172"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_image.scss",
+          "hash": "14339722891433994406"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_list-group.scss",
+          "hash": "5548844650898769841"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_lists.scss",
+          "hash": "11538079641341320320"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_pagination.scss",
+          "hash": "14683095570191817015"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_reset-text.scss",
+          "hash": "13892530751291500534"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_resize.scss",
+          "hash": "8774235214685530994"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_table-variants.scss",
+          "hash": "15348737883062660156"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_text-truncate.scss",
+          "hash": "35621397401141793"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_transition.scss",
+          "hash": "4804125585489023896"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_utilities.scss",
+          "hash": "3997912340835347423"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/mixins/_visually-hidden.scss",
+          "hash": "10454508823788898196"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/utilities/_api.scss",
+          "hash": "3789365283697039723"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/bootstrap/vendor/_rfs.scss",
+          "hash": "800997434622931571"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/cards/card-background.scss",
+          "hash": "18278253430163000517"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/cards/card-rotate.scss",
+          "hash": "7714636586905044533"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/custom/_styles.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/custom/_variables.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_form-check.scss",
+          "hash": "1554058755442274763"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_form-select.scss",
+          "hash": "14219955256961657858"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_form-switch.scss",
+          "hash": "12698097426992988100"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_forms.scss",
+          "hash": "17660385270659488944"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_input-group.scss",
+          "hash": "5102757294263205462"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_inputs.scss",
+          "hash": "8028322478731708639"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/forms/_labels.scss",
+          "hash": "16697049057422262387"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/_badge.scss",
+          "hash": "17953150364232052067"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/_buttons.scss",
+          "hash": "6144127170076751853"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/_colored-shadows.scss",
+          "hash": "16270796172943069290"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/_hover.scss",
+          "hash": "12791586401587722295"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/_social-buttons.scss",
+          "hash": "11563385595791133556"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/_vendor.scss",
+          "hash": "14879658172798399623"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/mixins.css",
+          "hash": "10288110990838522820"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/mixins.css.map",
+          "hash": "1311884622660254266"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/mixins/mixins.scss",
+          "hash": "4086654225817539739"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/plugins/free/_flatpickr.scss",
+          "hash": "17120817948327809873"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/plugins/free/_nouislider.scss",
+          "hash": "15891576663210240552"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/plugins/free/_perfect-scrollbar.scss",
+          "hash": "13844897120556811059"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/plugins/free/_prism.scss",
+          "hash": "13057929819688848042"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/plugins/free/plugins.scss",
+          "hash": "7716176252111505092"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/theme.scss",
+          "hash": "9251429620549196055"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_animations.scss",
+          "hash": "11490203402219920532"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_avatars.scss",
+          "hash": "17007405300581323222"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_badge.scss",
+          "hash": "6157838080141146048"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_breadcrumb.scss",
+          "hash": "2580029694496115261"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_cards-extend.scss",
+          "hash": "3720735486061506031"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_cards.scss",
+          "hash": "17005232490072121357"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_choices.scss",
+          "hash": "13127883637527565155"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_dark-version.scss",
+          "hash": "12979777585886088653"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_dropdowns.scss",
+          "hash": "6714191926387715117"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_fixed-plugin.scss",
+          "hash": "8209245279082763334"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_form-switch.scss",
+          "hash": "12374017563206871839"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_full-calendar.scss",
+          "hash": "2896571489894633169"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_header.scss",
+          "hash": "17455314262206638573"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_info-areas.scss",
+          "hash": "10756104895220122675"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_misc-extend.scss",
+          "hash": "11044666402445479093"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_misc.scss",
+          "hash": "17592679810317988194"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_navbar-vertical.scss",
+          "hash": "2783817894398993112"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_navbar.scss",
+          "hash": "13523552733601122324"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_pagination.scss",
+          "hash": "3878125032071801677"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_ripple.scss",
+          "hash": "16815483753347542158"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_rtl.scss",
+          "hash": "11880665104106060703"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_social-buttons.scss",
+          "hash": "5810707505622186764"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_table.scss",
+          "hash": "17159886987152115601"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_timeline.scss",
+          "hash": "11787611780714505290"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_utilities-extend.scss",
+          "hash": "9146020697824699359"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_utilities.scss",
+          "hash": "17634664737715714064"
+        },
+        {
+          "file": "apps/website/src/assets/scss/material-kit/variables/_virtual-reality.scss",
+          "hash": "1864804173945763010"
+        },
+        {
+          "file": "apps/website/src/environments/environment.prod.ts",
+          "hash": "15106955887976715217"
+        },
+        {
+          "file": "apps/website/src/environments/environment.ts",
+          "hash": "493921579355744319"
+        },
+        {
+          "file": "apps/website/src/favicon.ico",
+          "hash": "9303420814833116677"
+        },
+        {
+          "file": "apps/website/src/index.html",
+          "hash": "17538513708452787262"
+        },
+        {
+          "file": "apps/website/src/main.ts",
+          "hash": "16627950172384144243",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/platform-browser",
+            "npm:@angular/router",
+            "shared",
+            "website-pages",
+            "npm:@ngrx/effects",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "apps/website/src/polyfills.ts",
+          "hash": "7472459615016317984",
+          "deps": [
+            "npm:zone.js"
+          ]
+        },
+        {
+          "file": "apps/website/src/styles.css",
+          "hash": "13760883828630565473"
+        },
+        {
+          "file": "apps/website/src/styles.css.map",
+          "hash": "18098887118257581124"
+        },
+        {
+          "file": "apps/website/src/styles.scss",
+          "hash": "5195668842064076916"
+        },
+        {
+          "file": "apps/website/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "apps/website/tsconfig.app.json",
+          "hash": "843825367431694819"
+        },
+        {
+          "file": "apps/website/tsconfig.editor.json",
+          "hash": "6367495026318685054"
+        },
+        {
+          "file": "apps/website/tsconfig.json",
+          "hash": "17981161305287108769"
+        },
+        {
+          "file": "apps/website/tsconfig.spec.json",
+          "hash": "6658172359945877284"
+        }
+      ],
+      "backend-shared": [
+        {
+          "file": "libs/backend/shared/.eslintrc.json",
+          "hash": "9703569748258640057"
+        },
+        {
+          "file": "libs/backend/shared/README.md",
+          "hash": "18266324689787938043"
+        },
+        {
+          "file": "libs/backend/shared/environments/environment.prod.ts",
+          "hash": "16642191523012929550"
+        },
+        {
+          "file": "libs/backend/shared/environments/environment.ts",
+          "hash": "8518270927201196774",
+          "deps": [
+            "npm:dotenv"
+          ]
+        },
+        {
+          "file": "libs/backend/shared/jest.config.ts",
+          "hash": "17541786312692212410"
+        },
+        {
+          "file": "libs/backend/shared/project.json",
+          "hash": "17386845646491073466"
+        },
+        {
+          "file": "libs/backend/shared/src/index.ts",
+          "hash": "2925624165988595291"
+        },
+        {
+          "file": "libs/backend/shared/src/lib/backend-shared.module.ts",
+          "hash": "14546892503592215188",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/shared/src/lib/data-access-layer/persistence.service.spec.ts",
+          "hash": "16366358156392633726",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "libs/backend/shared/src/lib/data-access-layer/persistence.service.ts",
+          "hash": "10402134596503331949",
+          "deps": [
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "libs/backend/shared/src/lib/data-access-layer/repository.interface.ts",
+          "hash": "1607828537250257927",
+          "deps": [
+            "shared-src-lib-models"
+          ]
+        },
+        {
+          "file": "libs/backend/shared/src/lib/models.ts",
+          "hash": "14649614922374370752",
+          "deps": [
+            "webapp-notifications"
+          ]
+        },
+        {
+          "file": "libs/backend/shared/tsconfig.json",
+          "hash": "6693614989438379715"
+        },
+        {
+          "file": "libs/backend/shared/tsconfig.lib.json",
+          "hash": "16536654055117829865"
+        },
+        {
+          "file": "libs/backend/shared/tsconfig.spec.json",
+          "hash": "2916358175645510760"
+        }
+      ],
+      "shared-src-lib-models": [
+        {
+          "file": "libs/shared/src/lib/models/.eslintrc.json",
+          "hash": "9415835497208577123"
+        },
+        {
+          "file": "libs/shared/src/lib/models/README.md",
+          "hash": "5018349583054020819"
+        },
+        {
+          "file": "libs/shared/src/lib/models/jest.config.ts",
+          "hash": "15576211776831860789"
+        },
+        {
+          "file": "libs/shared/src/lib/models/project.json",
+          "hash": "9847752358468759459"
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/index.ts",
+          "hash": "18138706879511234057"
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/account.ts",
+          "hash": "12386337989833597887",
+          "deps": [
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/candidacy.ts",
+          "hash": "8019963774761689121"
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/deprecated-models.ts",
+          "hash": "9788913039210079516",
+          "deps": [
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/profiles.ts",
+          "hash": "4930853032462198980",
+          "deps": [
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/reviewing.ts",
+          "hash": "4456423903309948166"
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/trainings.ts",
+          "hash": "1645639874842519092",
+          "deps": [
+            "npm:uuid"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/lib/users.ts",
+          "hash": "8282510156095642956"
+        },
+        {
+          "file": "libs/shared/src/lib/models/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/tsconfig.json",
+          "hash": "16259194420737281264"
+        },
+        {
+          "file": "libs/shared/src/lib/models/tsconfig.lib.json",
+          "hash": "17896772159452494026"
+        },
+        {
+          "file": "libs/shared/src/lib/models/tsconfig.spec.json",
+          "hash": "459621581731998297"
+        }
+      ],
+      "-backend--izy-exception": [
+        {
+          "file": "libs/backend/izy-exception/.eslintrc.json",
+          "hash": "9703569748258640057"
+        },
+        {
+          "file": "libs/backend/izy-exception/README.md",
+          "hash": "8835021566602181372"
+        },
+        {
+          "file": "libs/backend/izy-exception/jest.config.ts",
+          "hash": "17910307071669034191"
+        },
+        {
+          "file": "libs/backend/izy-exception/project.json",
+          "hash": "5276585904057803007"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-english-exception.spec.ts",
+          "hash": "7653918771867854076"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-english-exception.ts",
+          "hash": "6781414091406186348",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-exception.spec.ts",
+          "hash": "2190456619189045853"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-exception.ts",
+          "hash": "80882929743547608",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-forbidden-exception.spec.ts",
+          "hash": "8375367312836006666"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-forbidden-exception.ts",
+          "hash": "15177515705673891844",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-incorrect-data-exception.spec.ts",
+          "hash": "18794316518373806"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-incorrect-data-exception.ts",
+          "hash": "7395810117050597503",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-create-exception.spec.ts",
+          "hash": "1510864516613519198"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-create-exception.ts",
+          "hash": "7945623825955973307",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-delete-exception.spec.ts",
+          "hash": "11994045400404761247"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-delete-exception.ts",
+          "hash": "14620816774896986442",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-found-exception.spec.ts",
+          "hash": "8190727320573120048"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-found-exception.ts",
+          "hash": "1240805836620346149",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-update-exception.spec.ts",
+          "hash": "16880776012721001601"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-not-update-exception.ts",
+          "hash": "14456270781564245076",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-unauthorized-exception.spec.ts",
+          "hash": "4409596626137924503"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/exception/izy-unauthorized-exception.ts",
+          "hash": "8319596644465583176",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/filter/axios-exception.filter.spec.ts",
+          "hash": "18114111597926830046"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/filter/axios-exception.filter.ts",
+          "hash": "13518914225900690461",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:axios",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/filter/izy-exceptions.filter.spec.ts",
+          "hash": "12847054541433471417"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/filter/izy-exceptions.filter.ts",
+          "hash": "11985843313344936823",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/src/index.ts",
+          "hash": "2881454585424435448"
+        },
+        {
+          "file": "libs/backend/izy-exception/src/lib/izy-exception.module.ts",
+          "hash": "13943807449830966081",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/izy-exception/tsconfig.json",
+          "hash": "6693614989438379715"
+        },
+        {
+          "file": "libs/backend/izy-exception/tsconfig.lib.json",
+          "hash": "16536654055117829865"
+        },
+        {
+          "file": "libs/backend/izy-exception/tsconfig.spec.json",
+          "hash": "2916358175645510760"
+        }
+      ],
+      "candidacy-webapp-candidacy": [
+        {
+          "file": "libs/candidacy/webapp/candidacy/.eslintrc.json",
+          "hash": "12275948937820601531"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/README.md",
+          "hash": "14971807562468123061"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/jest.config.ts",
+          "hash": "9376242057731238936"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/project.json",
+          "hash": "1623172317365470746"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/index.ts",
+          "hash": "14475852734292299062"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/lib/create-password/create-password.component.html",
+          "hash": "10712543386140289859"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/lib/create-password/create-password.component.scss",
+          "hash": "7729045934379589696"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/lib/create-password/create-password.component.spec.ts",
+          "hash": "9454702377954266683"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/lib/create-password/create-password.component.ts",
+          "hash": "14923188797018083200",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@nebular/theme",
+            "webapp-user-interface"
+          ]
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/lib/create-password/register-validation.service.ts",
+          "hash": "5102328236166107950",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "shared",
+            "shared-src-lib-models",
+            "webapp-notifications",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/tsconfig.json",
+          "hash": "8437624626968268972"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/tsconfig.lib.json",
+          "hash": "9212655189575798366"
+        },
+        {
+          "file": "libs/candidacy/webapp/candidacy/tsconfig.spec.json",
+          "hash": "11015122191017681620"
+        }
+      ],
+      "shared": [
+        {
+          "file": "libs/shared/.eslintrc.json",
+          "hash": "13094577011549233935"
+        },
+        {
+          "file": "libs/shared/README.md",
+          "hash": "18321119346861532697"
+        },
+        {
+          "file": "libs/shared/jest.config.ts",
+          "hash": "6670901614297575290"
+        },
+        {
+          "file": "libs/shared/project.json",
+          "hash": "16313384193641876422"
+        },
+        {
+          "file": "libs/shared/src/lib/app-config/index.ts",
+          "hash": "3523116066525120802",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/pipes/account-icon.pipe.spec.ts",
+          "hash": "6398241736393485697"
+        },
+        {
+          "file": "libs/shared/src/lib/pipes/account-icon.pipe.ts",
+          "hash": "6061665198204971790",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/test-setup.ts",
+          "hash": "17711435995618823417",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/shared/tsconfig.json",
+          "hash": "12234268620382124197"
+        },
+        {
+          "file": "libs/shared/tsconfig.lib.json",
+          "hash": "3498717437924944730"
+        },
+        {
+          "file": "libs/shared/tsconfig.spec.json",
+          "hash": "6658172359945877284"
+        }
+      ],
+      "backend-api-auth": [
+        {
+          "file": "libs/backend/api-auth/.eslintrc.json",
+          "hash": "9703569748258640057"
+        },
+        {
+          "file": "libs/backend/api-auth/README.md",
+          "hash": "17545667762471303077"
+        },
+        {
+          "file": "libs/backend/api-auth/jest.config.ts",
+          "hash": "6909359403680826643"
+        },
+        {
+          "file": "libs/backend/api-auth/project.json",
+          "hash": "14537767971980609583"
+        },
+        {
+          "file": "libs/backend/api-auth/src/api-auth-config/api-auth-config.service.spec.ts",
+          "hash": "15676054617481458829"
+        },
+        {
+          "file": "libs/backend/api-auth/src/api-auth-config/api-auth-config.service.ts",
+          "hash": "6627622928822408941",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/api-auth/src/authorization.guard.spec.ts",
+          "hash": "7185052217751597008"
+        },
+        {
+          "file": "libs/backend/api-auth/src/authorization.guard.ts",
+          "hash": "12969157923276168462",
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:axios",
+            "npm:express",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/backend/api-auth/src/environments/environment.prod.ts",
+          "hash": "996155213719720157"
+        },
+        {
+          "file": "libs/backend/api-auth/src/environments/environment.ts",
+          "hash": "5646869940361700822"
+        },
+        {
+          "file": "libs/backend/api-auth/src/index.ts",
+          "hash": "3102098813362588790"
+        },
+        {
+          "file": "libs/backend/api-auth/src/lib/backend-api-auth.module.ts",
+          "hash": "12208141201351142874",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "libs/backend/api-auth/tsconfig.json",
+          "hash": "6693614989438379715"
+        },
+        {
+          "file": "libs/backend/api-auth/tsconfig.lib.json",
+          "hash": "16536654055117829865"
+        },
+        {
+          "file": "libs/backend/api-auth/tsconfig.spec.json",
+          "hash": "2916358175645510760"
+        }
+      ],
+      "izylearn-e2e": [
+        {
+          "file": "apps/izylearn-e2e/.eslintrc.json",
+          "hash": "15523834149352881398"
+        },
+        {
+          "file": "apps/izylearn-e2e/cypress.config.ts",
+          "hash": "16020786795770395701",
+          "deps": [
+            "npm:cypress",
+            "npm:@nx/cypress"
+          ]
+        },
+        {
+          "file": "apps/izylearn-e2e/project.json",
+          "hash": "15485655002184153355"
+        },
+        {
+          "file": "apps/izylearn-e2e/src/e2e/app.cy.ts",
+          "hash": "4509611644675956094"
+        },
+        {
+          "file": "apps/izylearn-e2e/src/fixtures/example.json",
+          "hash": "11614668686582597233"
+        },
+        {
+          "file": "apps/izylearn-e2e/src/support/app.po.ts",
+          "hash": "11157016311132186162"
+        },
+        {
+          "file": "apps/izylearn-e2e/src/support/commands.ts",
+          "hash": "7314691991044890572"
+        },
+        {
+          "file": "apps/izylearn-e2e/src/support/e2e.ts",
+          "hash": "3666078656922506009"
+        },
+        {
+          "file": "apps/izylearn-e2e/tsconfig.json",
+          "hash": "3839629211904585536"
+        }
+      ],
+      "formations-webapp-training-module": [
+        {
+          "file": "libs/formations/webapp/training-module/.eslintrc.json",
+          "hash": "12275948937820601531"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/README.md",
+          "hash": "8583476137094193247"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/jest.config.ts",
+          "hash": "16465492334658852211"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/project.json",
+          "hash": "5003504642063138574"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/index.ts",
+          "hash": "1092966106144873343"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/form-training-module/form-training-module.component.css",
+          "hash": "465309265115592564"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/form-training-module/form-training-module.component.css.map",
+          "hash": "2944265214214223328"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/form-training-module/form-training-module.component.html",
+          "hash": "2719650065996560483"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/form-training-module/form-training-module.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/form-training-module/form-training-module.component.spec.ts",
+          "hash": "2568610189155191211"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/form-training-module/form-training-module.component.ts",
+          "hash": "15796660810047073043",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@nebular/theme",
+            "npm:@ngrx/effects",
+            "npm:@ngrx/store",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/formations-webapp-training-module.module.ts",
+          "hash": "3247175843269400424",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@nebular/theme"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/store/modules.actions.ts",
+          "hash": "11030744414538251903",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/store/modules.effects.ts",
+          "hash": "12178378507785586670",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared",
+            "shared-src-lib-models",
+            "authentication-webapp",
+            "npm:@ngrx/effects",
+            "npm:@ngrx/operators",
+            "npm:@ngrx/store",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/store/modules.reducer.ts",
+          "hash": "5177014172094402164",
+          "deps": [
+            "shared-src-lib-models",
+            "npm:@ngrx/store"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/training-module.service.spec.ts",
+          "hash": "15318831021230068717"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/lib/training-module.service.ts",
+          "hash": "5686529147222087278",
+          "deps": [
+            "npm:@angular/core",
+            "shared-src-lib-models"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/src/test-setup.ts",
+          "hash": "10230766297440920453",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/formations/webapp/training-module/tsconfig.json",
+          "hash": "8437624626968268972"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/tsconfig.lib.json",
+          "hash": "9212655189575798366"
+        },
+        {
+          "file": "libs/formations/webapp/training-module/tsconfig.spec.json",
+          "hash": "11015122191017681620"
+        }
+      ]
+    }
+  }
+}

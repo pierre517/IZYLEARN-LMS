@@ -15,13 +15,12 @@ import { Store } from '@ngrx/store'
     selector: 'izylearn-template-navigation',
     templateUrl: './navigation.component.html',
     styleUrls: ['./navigation.component.scss'],
-    standalone: true,
     imports: [
-      NgIf,
+        NgIf,
         NbActionsModule,
         NbContextMenuModule,
         NbUserModule,
-    ],
+    ]
 })
 export class NavigationComponent implements OnInit {
   private store = inject(Store)

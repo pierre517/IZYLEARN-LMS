@@ -6,8 +6,7 @@ import { NavbarComponent } from '../../../../sections/src/lib/navbar/navbar.comp
     selector: 'izylearn-inscription-page',
     templateUrl: './inscription-page.component.html',
     styleUrls: ['./inscription-page.component.scss'],
-    standalone: true,
-    imports: [NavbarComponent, FormInscriptionComponent],
+    imports: [NavbarComponent, FormInscriptionComponent]
 })
 export class InscriptionPageComponent{
 

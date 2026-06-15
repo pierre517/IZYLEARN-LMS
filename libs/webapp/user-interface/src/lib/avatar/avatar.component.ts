@@ -10,14 +10,13 @@ import { NbTooltipModule } from '@nebular/theme';
     selector: 'izylearn-avatar',
     templateUrl: './avatar.component.html',
     styleUrls: ['./avatar.component.scss'],
-    standalone: true,
     imports: [
         NbTooltipModule,
         NgFor,
         NgIf,
         NgStyle,
         AccountIconPipe,
-    ],
+    ]
 })
 export class AvatarComponent implements OnInit {
   @Input() avatar: Avatar | undefined

@@ -71,14 +71,13 @@ const PROFILES_CONTROLS: IzyPageControls = [
     selector: 'izylearn-template-page-controls',
     templateUrl: './page-controls.component.html',
     styleUrls: ['./page-controls.component.scss'],
-    standalone: true,
     imports: [
         NgFor,
         NbButtonModule,
         NbTooltipModule,
         NgIf,
         NbIconModule,
-    ],
+    ]
 })
 export class PageControlsComponent {
   private router = inject(Router)

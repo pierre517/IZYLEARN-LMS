@@ -5,7 +5,6 @@ import { NbCardModule } from '@nebular/theme';
     selector: 'izylearn-page-formations',
     templateUrl: './formations.component.html',
     styleUrls: ['./formations.component.scss'],
-    standalone: true,
-    imports: [NbCardModule],
+    imports: [NbCardModule]
 })
 export class FormationsComponent {}

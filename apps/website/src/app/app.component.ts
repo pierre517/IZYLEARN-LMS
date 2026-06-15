@@ -6,8 +6,7 @@ import { RouterOutlet } from '@angular/router';
     selector: 'izylearn-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
-    standalone: true,
-    imports: [RouterOutlet],
+    imports: [RouterOutlet]
 })
 export class AppComponent {
   constructor(private http: HttpClient) {

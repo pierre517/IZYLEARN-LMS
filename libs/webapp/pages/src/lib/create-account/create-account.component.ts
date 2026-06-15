@@ -5,8 +5,7 @@ import { NbLayoutModule } from '@nebular/theme'
     selector: 'izylearn-create-account',
     templateUrl: './create-account.component.html',
     styleUrls: ['./create-account.component.scss'],
-    standalone: true,
-    imports: [NbLayoutModule],
+    imports: [NbLayoutModule]
 })
 export class CreateAccountComponent implements OnInit {
 
