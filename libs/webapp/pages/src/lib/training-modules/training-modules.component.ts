@@ -14,16 +14,15 @@ import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format
     selector: 'izylearn-training-modules',
     templateUrl: './training-modules.component.html',
     styleUrls: ['./training-modules.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NbButtonModule,
         NbPopoverModule,
         NbIconModule,
         NgFor,
-      NbTooltipModule,
+        NbTooltipModule,
         DateFormatFRPipe,
-    ],
+    ]
 })
 export class TrainingModulesComponent {
   private store = inject(Store)

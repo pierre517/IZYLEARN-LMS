@@ -8,8 +8,7 @@ import { CreatePasswordComponent } from '../../../../../candidacy/webapp/candida
     selector: 'izylearn-register-validation-page',
     templateUrl: './register-validation-page.component.html',
     styleUrls: ['./register-validation-page.component.scss'],
-    standalone: true,
-    imports: [NbLayoutModule, CreatePasswordComponent],
+    imports: [NbLayoutModule, CreatePasswordComponent]
 })
 export class RegisterValidationPageComponent {
   private router = inject(ActivatedRoute)

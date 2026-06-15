@@ -9,8 +9,7 @@ import { Store } from '@ngrx/store'
     selector: 'izylearn-template-sidebar-controls',
     templateUrl: './sidebar-controls.component.html',
     styleUrls: ['./sidebar-controls.component.scss'],
-    standalone: true,
-    imports: [NbMenuModule],
+    imports: [NbMenuModule]
 })
 export class SidebarControlsComponent {
   private store = inject(Store)

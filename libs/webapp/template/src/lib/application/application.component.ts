@@ -9,7 +9,6 @@ import { NgClass } from '@angular/common';
     selector: 'izylearn-template-app',
     templateUrl: './application.component.html',
     styleUrls: ['./application.component.scss'],
-    standalone: true,
     imports: [
         NbLayoutModule,
         NgClass,
@@ -19,7 +18,7 @@ import { NgClass } from '@angular/common';
         NbIconModule,
         SidebarControlsComponent,
         RouterOutlet,
-    ],
+    ]
 })
 export class ApplicationComponent {
   menuCollapse: NbSidebarState = 'compacted'

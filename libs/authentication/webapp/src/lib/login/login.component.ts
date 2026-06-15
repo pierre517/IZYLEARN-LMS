@@ -10,15 +10,14 @@ import { authFeature } from '../store/auth.reducer'
     selector: 'izylearn-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NbInputModule,
         FormsModule,
         NgClass,
         NbButtonModule,
-      NbListModule,
-    ],
+        NbListModule,
+    ]
 })
 export class LoginComponent {
   private store = inject(Store)

@@ -5,7 +5,6 @@ import { NbCardModule } from '@nebular/theme';
     selector: 'izylearn-page-config-application',
     templateUrl: './config-application.component.html',
     styleUrls: ['./config-application.component.scss'],
-    standalone: true,
-    imports: [NbCardModule],
+    imports: [NbCardModule]
 })
 export class ConfigApplicationComponent {}

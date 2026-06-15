@@ -13,7 +13,6 @@ import { TrainingModuleService } from '../training-module.service'
     selector: 'izylearn-form-training-module',
     templateUrl: './form-training-module.component.html',
     styleUrls: ['./form-training-module.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NgClass,
@@ -28,8 +27,8 @@ import { TrainingModuleService } from '../training-module.service'
         NbTagModule,
         NbCheckboxModule,
         NgIf,
-      NbButtonModule,
-    ],
+        NbButtonModule,
+    ]
 })
 export class FormTrainingModuleComponent {
   private s_module = inject(TrainingModuleService)

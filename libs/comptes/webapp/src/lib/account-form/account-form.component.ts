@@ -11,7 +11,6 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
     selector: 'izylearn-account-form',
     templateUrl: './account-form.component.html',
     styleUrls: ['./account-form.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NgClass,
@@ -25,7 +24,7 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
         NbCheckboxModule,
         AvatarComponent,
         NbInputModule,
-    ],
+    ]
 })
 export class AccountFormComponent {
   protected dialog = inject<NbDialogRef<any>>(NbDialogRef)

@@ -5,7 +5,6 @@ import { NbCardModule } from '@nebular/theme';
     selector: 'izylearn-page-user-profile',
     templateUrl: './user-profile.component.html',
     styleUrls: ['./user-profile.component.scss'],
-    standalone: true,
-    imports: [NbCardModule],
+    imports: [NbCardModule]
 })
 export class UserProfileComponent {}

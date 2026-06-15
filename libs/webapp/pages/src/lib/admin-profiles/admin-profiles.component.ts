@@ -14,7 +14,6 @@ import { Store } from '@ngrx/store'
     selector: 'izylearn-admin-profiles',
     templateUrl: './admin-profiles.component.html',
     styleUrls: ['./admin-profiles.component.scss'],
-    standalone: true,
     imports: [
         NbCardModule,
         NbAccordionModule,
@@ -26,7 +25,7 @@ import { Store } from '@ngrx/store'
         NgIf,
         NbButtonModule,
         NbTooltipModule,
-    ],
+    ]
 })
 export class AdminProfilesComponent {
   private store = inject(Store)

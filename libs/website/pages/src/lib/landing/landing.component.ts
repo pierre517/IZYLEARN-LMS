@@ -7,12 +7,11 @@ import { NavbarComponent } from '../../../../sections/src/lib/navbar/navbar.comp
     selector: 'izylearn-landing',
     templateUrl: './landing.component.html',
     styleUrls: ['./landing.component.scss'],
-    standalone: true,
     imports: [
         NavbarComponent,
         StatsComponent,
         AbstractFeaturesComponent,
-    ],
+    ]
 })
 export class LandingComponent implements OnInit {
   date = new Date().getFullYear()
