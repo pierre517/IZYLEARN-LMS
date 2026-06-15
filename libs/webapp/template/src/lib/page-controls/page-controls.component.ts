@@ -1,5 +1,5 @@
 import { ComponentType } from '@angular/cdk/overlay'
-import { NgFor, NgIf } from '@angular/common'
+
 import { Component, inject } from '@angular/core'
 import { ResolveEnd, Router } from '@angular/router'
 import {
@@ -72,12 +72,10 @@ const PROFILES_CONTROLS: IzyPageControls = [
     templateUrl: './page-controls.component.html',
     styleUrls: ['./page-controls.component.scss'],
     imports: [
-        NgFor,
-        NbButtonModule,
-        NbTooltipModule,
-        NgIf,
-        NbIconModule,
-    ]
+    NbButtonModule,
+    NbTooltipModule,
+    NbIconModule
+]
 })
 export class PageControlsComponent {
   private router = inject(Router)

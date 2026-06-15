@@ -1,29 +1,37 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light w-100">
   <div class="container-fluid">
     <div class="d-flex">
-      <div *ngFor="let control of controls">
-        <button
-          nbButton
-          [nbTooltip]="control.tooltip || ''"
-          ghost="true"
-          (click)="open(control.container)"
-        >
-          <nb-icon
-            *ngIf="control.icon && control.icon.position === 0"
-            icon="{{ control.icon.tag }}"
-          ></nb-icon>
-          <span *ngIf="!control.icon">{{ control.title }}</span>
-          <span *ngIf="control.icon">{{ control.icon.text }}</span>
-          <nb-icon
-            *ngIf="
+      @for (control of controls; track control) {
+        <div>
+          <button
+            nbButton
+            [nbTooltip]="control.tooltip || ''"
+            ghost="true"
+            (click)="open(control.container)"
+            >
+            @if (control.icon && control.icon.position === 0) {
+              <nb-icon
+                icon="{{ control.icon.tag }}"
+              ></nb-icon>
+            }
+            @if (!control.icon) {
+              <span>{{ control.title }}</span>
+            }
+            @if (control.icon) {
+              <span>{{ control.icon.text }}</span>
+            }
+            @if (
               control.icon &&
               (control.icon.position === 1 ||
-                control.icon.position === undefined)
-            "
-            icon="{{ control.icon.tag }}"
-          ></nb-icon>
-        </button>
-      </div>
+              control.icon.position === undefined)
+              ) {
+              <nb-icon
+                icon="{{ control.icon.tag }}"
+              ></nb-icon>
+            }
+          </button>
+        </div>
+      }
     </div>
     <div>
       <button nbButton ghost>

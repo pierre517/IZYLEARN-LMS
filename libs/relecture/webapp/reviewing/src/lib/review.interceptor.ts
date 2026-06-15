@@ -12,7 +12,7 @@ export class ReviewInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
     if (
-      request.method === ('POST' || 'PUT' || 'DELETE' || 'PATCH') &&
+      ['POST', 'PUT', 'DELETE', 'PATCH'].includes(request.method) &&
       request.body !== undefined &&
       isReviewable(request.body as AbstractReviewable<any>)
     ) {

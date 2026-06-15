@@ -1,4 +1,4 @@
-import { NgClass, NgFor } from '@angular/common'
+import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { Feature, Profile } from '@izylearn/shared/models'
@@ -11,15 +11,14 @@ import { Store } from '@ngrx/store'
     templateUrl: './profile-form.component.html',
     styleUrls: ['./profile-form.component.scss'],
     imports: [
-        NbCardModule,
-        NgClass,
-        NbInputModule,
-        FormsModule,
-        NgFor,
-        NbCheckboxModule,
-        NbButtonModule,
-        NbTooltipModule,
-    ]
+    NbCardModule,
+    NgClass,
+    NbInputModule,
+    FormsModule,
+    NbCheckboxModule,
+    NbButtonModule,
+    NbTooltipModule
+]
 })
 export class ProfileFormComponent {
   private store = inject(Store)

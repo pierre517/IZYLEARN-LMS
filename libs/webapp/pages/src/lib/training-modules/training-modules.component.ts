@@ -1,4 +1,4 @@
-import { NgFor } from '@angular/common'
+
 import { Component, inject, signal } from '@angular/core'
 import { TrainingModule } from '@izylearn/shared/models'
 import {
@@ -15,14 +15,13 @@ import { DateFormatFRPipe } from '../../../../user-interface/src/lib/date-format
     templateUrl: './training-modules.component.html',
     styleUrls: ['./training-modules.component.scss'],
     imports: [
-        NbCardModule,
-        NbButtonModule,
-        NbPopoverModule,
-        NbIconModule,
-        NgFor,
-        NbTooltipModule,
-        DateFormatFRPipe,
-    ]
+    NbCardModule,
+    NbButtonModule,
+    NbPopoverModule,
+    NbIconModule,
+    NbTooltipModule,
+    DateFormatFRPipe
+]
 })
 export class TrainingModulesComponent {
   private store = inject(Store)

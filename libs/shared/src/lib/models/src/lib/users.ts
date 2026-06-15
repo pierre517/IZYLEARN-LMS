@@ -33,7 +33,7 @@ export function isAbstractUser(value: any): value is AbstractUser {
   const obj = value as AbstractUser
   let flag = false
   Object.keys(obj).map((k) => {
-    if (k === ('uuid' || 'password' || 'username')) flag = true
+    if (k === 'uuid' || k === 'password' || k === 'username') flag = true
   })
   return flag
 }

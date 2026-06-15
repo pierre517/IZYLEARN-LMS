@@ -1,4 +1,4 @@
-import { NgClass, NgFor, NgIf, NgStyle } from '@angular/common'
+import { NgClass, NgStyle } from '@angular/common';
 import { Component, computed, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
@@ -18,25 +18,23 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
     templateUrl: './page-accounts.component.html',
     styleUrls: ['./page-accounts.component.scss'],
     imports: [
-        NbCardModule,
-        NgClass,
-        NbFormFieldModule,
-        NbInputModule,
-        FormsModule,
-        NbIconModule,
-        NbActionsModule,
-        NbButtonModule,
-        NbTooltipModule,
-        NbContextMenuModule,
-        NbCheckboxModule,
-        NgFor,
-        NbTagModule,
-        NgStyle,
-        NgIf,
-        AvatarComponent,
-        NbSelectModule,
-        NbOptionModule,
-    ]
+    NbCardModule,
+    NgClass,
+    NbFormFieldModule,
+    NbInputModule,
+    FormsModule,
+    NbIconModule,
+    NbActionsModule,
+    NbButtonModule,
+    NbTooltipModule,
+    NbContextMenuModule,
+    NbCheckboxModule,
+    NbTagModule,
+    NgStyle,
+    AvatarComponent,
+    NbSelectModule,
+    NbOptionModule
+]
 })
 export class PageAccountsComponent {
 

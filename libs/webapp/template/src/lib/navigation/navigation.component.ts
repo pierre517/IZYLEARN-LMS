@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common'
+
 import { Component, effect, inject, OnInit } from '@angular/core'
 import { Router } from '@angular/router'
 import {
@@ -16,11 +16,10 @@ import { Store } from '@ngrx/store'
     templateUrl: './navigation.component.html',
     styleUrls: ['./navigation.component.scss'],
     imports: [
-        NgIf,
-        NbActionsModule,
-        NbContextMenuModule,
-        NbUserModule,
-    ]
+    NbActionsModule,
+    NbContextMenuModule,
+    NbUserModule
+]
 })
 export class NavigationComponent implements OnInit {
   private store = inject(Store)

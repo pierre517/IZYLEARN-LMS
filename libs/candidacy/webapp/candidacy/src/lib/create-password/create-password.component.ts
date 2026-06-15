@@ -1,4 +1,4 @@
-import { NgClass, NgIf } from '@angular/common'
+import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbInputModule } from '@nebular/theme'
@@ -10,14 +10,13 @@ import { RegisterValidationService } from './register-validation.service'
     templateUrl: './create-password.component.html',
     styleUrls: ['./create-password.component.scss'],
     imports: [
-        NbCardModule,
-        NgIf,
-        NgClass,
-        NbInputModule,
-        FormsModule,
-        AvatarComponent,
-        NbButtonModule,
-    ]
+    NbCardModule,
+    NgClass,
+    NbInputModule,
+    FormsModule,
+    AvatarComponent,
+    NbButtonModule
+]
 })
 export class CreatePasswordComponent {
   private validationService = inject(RegisterValidationService)

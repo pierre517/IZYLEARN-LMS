@@ -1,4 +1,4 @@
-import { NgClass, NgFor, NgIf } from '@angular/common'
+import { NgClass } from '@angular/common';
 import { Component, Input, inject } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NbButtonModule, NbCardModule, NbCheckboxModule, NbDialogRef, NbIconModule, NbInputModule, NbOptionModule, NbSelectModule, NbTabsetModule, NbTagComponent, NbTagInputAddEvent, NbTagModule, NbTooltipModule } from '@nebular/theme'
@@ -14,21 +14,19 @@ import { TrainingModuleService } from '../training-module.service'
     templateUrl: './form-training-module.component.html',
     styleUrls: ['./form-training-module.component.scss'],
     imports: [
-        NbCardModule,
-        NgClass,
-        NbIconModule,
-        NbTooltipModule,
-        NbTabsetModule,
-        NbInputModule,
-        FormsModule,
-        NbSelectModule,
-        NgFor,
-        NbOptionModule,
-        NbTagModule,
-        NbCheckboxModule,
-        NgIf,
-        NbButtonModule,
-    ]
+    NbCardModule,
+    NgClass,
+    NbIconModule,
+    NbTooltipModule,
+    NbTabsetModule,
+    NbInputModule,
+    FormsModule,
+    NbSelectModule,
+    NbOptionModule,
+    NbTagModule,
+    NbCheckboxModule,
+    NbButtonModule
+]
 })
 export class FormTrainingModuleComponent {
   private s_module = inject(TrainingModuleService)

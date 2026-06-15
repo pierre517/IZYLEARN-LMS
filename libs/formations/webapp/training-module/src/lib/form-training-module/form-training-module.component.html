@@ -5,216 +5,221 @@
         <nb-icon
           icon="info-outline"
           nbTooltip="Au format csv , permet de remplir les champs avec les informations d'un compte"
-        ></nb-icon
-        >ajouter un module de formation
+          ></nb-icon
+          >ajouter un module de formation
+        </div>
       </div>
-    </div>
-  </nb-card-header>
-  <nb-card-body>
-    <nb-tabset>
-      <nb-tab tabTitle="module">
-        <div class="container">
-          <div class="row">
-            <div class="col-8">
-              <input
-                type="text"
-                nbInput
-                fullWidth
-                placeholder="titre du module"
-                [(ngModel)]="module.designation"
-                name="designation"
-                ngClass="mt-2 mb-2"
-              />
-            </div>
-            <div class="col-4">
-              <input
-                type="number"
-                nbInput
-                fullWidth
-                placeholder="durée en centièmes "
-                [(ngModel)]="module.duration"
-                name="duration"
-                ngClass="mt-2 mb-2"
-              />
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-12">
-              <textarea
-                fieldSize="large"
-                style="min-height: 250px"
-                nbInput
-                fullWidth
-                placeholder="description du module de formation"
-                [(ngModel)]="module.description"
-                name="description"
-                ngClass="mt-2 mb-2"
-              ></textarea>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-12">
-              <nb-select
-                multiple
-                fullWidth
-                placeholder="liste des modules validés pour acceder au module"
-                [(ngModel)]="module.blockedBy"
-                ngClass="mt-2 mb-2"
-                name="blockedBy"
-              >
-                <nb-option
-                  *ngFor="let m of modules()"
-                  [value]="{ uuid: m.uuid }"
-                  >{{ m.designation }}</nb-option
-                >
-              </nb-select>
-            </div>
-            <div class="col-12">
-              <nb-tag-list ngClass="mt-2 mb-2" (tagRemove)="removeTag($event)">
-                <nb-tag
-                  *ngFor="let tag of module.tags"
-                  [text]="tag"
-                  removable
-                ></nb-tag>
+    </nb-card-header>
+    <nb-card-body>
+      <nb-tabset>
+        <nb-tab tabTitle="module">
+          <div class="container">
+            <div class="row">
+              <div class="col-8">
                 <input
                   type="text"
-                  nbTagInput
+                  nbInput
                   fullWidth
-                  placeholder="liste des tags pour la recherche de modules"
-                  (tagAdd)="addTag($event)"
-                />
-              </nb-tag-list>
-            </div>
-            <nb-checkbox [(checked)]="autovalidate">
-              autovalidation de la relecture
-            </nb-checkbox>
-            <span *ngIf="!autovalidate"
-              >(il faut au moins un relecteur pour valider le module)</span
-            >
-          </div>
-        </div>
-      </nb-tab>
-      <nb-tab tabTitle="objectifs">
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <textarea
-                fieldSize="large"
-                [(ngModel)]="module.aims"
-                style="min-height: 250px"
-                nbInput
-                fullWidth
-                placeholder="Objectifs du module de formation"
-                name="description"
-                ngClass="mt-2 mb-2"
-              ></textarea>
-            </div>
-          </div>
-        </div>
-      </nb-tab>
-      <nb-tab tabTitle="moyens">
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <textarea
-                fieldSize="large"
-                [(ngModel)]="module.means"
-                style="min-height: 250px"
-                nbInput
-                fullWidth
-                placeholder="les moyens mis en oeuvre pour acquerir les compétences: supports de cours, urls documentations..."
-                name="description"
-                ngClass="mt-2 mb-2"
-              ></textarea>
-            </div>
-          </div>
-        </div>
-      </nb-tab>
-      <nb-tab tabTitle="compétences">
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <textarea
-                fieldSize="large"
-                [(ngModel)]="module.qualifications"
-                style="min-height: 250px"
-                nbInput
-                fullWidth
-                placeholder="compéntences acquises à la fin du module"
-                name="description"
-                ngClass="mt-2 mb-2"
-              ></textarea>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-12">
-              <nb-tag-list
-                ngClass="mt-2 mb-2"
-                (tagRemove)="removeSkill($event)"
-              >
-                <nb-tag
-                  *ngFor="let skill of module.skills"
-                  [text]="skill"
-                  removable
-                ></nb-tag>
-                <input
-                  type="text"
-                  nbTagInput
-                  fullWidth
-                  placeholder="liste des compétences à valider"
+                  placeholder="titre du module"
+                  [(ngModel)]="module.designation"
+                  name="designation"
                   ngClass="mt-2 mb-2"
-                  (tagAdd)="addSkill($event)"
-                />
-              </nb-tag-list>
+                  />
+              </div>
+              <div class="col-4">
+                <input
+                  type="number"
+                  nbInput
+                  fullWidth
+                  placeholder="durée en centièmes "
+                  [(ngModel)]="module.duration"
+                  name="duration"
+                  ngClass="mt-2 mb-2"
+                  />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <textarea
+                  fieldSize="large"
+                  style="min-height: 250px"
+                  nbInput
+                  fullWidth
+                  placeholder="description du module de formation"
+                  [(ngModel)]="module.description"
+                  name="description"
+                  ngClass="mt-2 mb-2"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <nb-select
+                  multiple
+                  fullWidth
+                  placeholder="liste des modules validés pour acceder au module"
+                  [(ngModel)]="module.blockedBy"
+                  ngClass="mt-2 mb-2"
+                  name="blockedBy"
+                  >
+                  @for (m of modules(); track m) {
+                    <nb-option
+                      [value]="{ uuid: m.uuid }"
+                      >{{ m.designation }}</nb-option
+                      >
+                    }
+                  </nb-select>
+                </div>
+                <div class="col-12">
+                  <nb-tag-list ngClass="mt-2 mb-2" (tagRemove)="removeTag($event)">
+                    @for (tag of module.tags; track tag) {
+                      <nb-tag
+                        [text]="tag"
+                        removable
+                      ></nb-tag>
+                    }
+                    <input
+                      type="text"
+                      nbTagInput
+                      fullWidth
+                      placeholder="liste des tags pour la recherche de modules"
+                      (tagAdd)="addTag($event)"
+                      />
+                  </nb-tag-list>
+                </div>
+                <nb-checkbox [(checked)]="autovalidate">
+                  autovalidation de la relecture
+                </nb-checkbox>
+                @if (!autovalidate) {
+                  <span
+                    >(il faut au moins un relecteur pour valider le module)</span
+                    >
+                  }
+                </div>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="objectifs">
+              <div class="container">
+                <div class="row">
+                  <div class="col-12">
+                    <textarea
+                      fieldSize="large"
+                      [(ngModel)]="module.aims"
+                      style="min-height: 250px"
+                      nbInput
+                      fullWidth
+                      placeholder="Objectifs du module de formation"
+                      name="description"
+                      ngClass="mt-2 mb-2"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="moyens">
+              <div class="container">
+                <div class="row">
+                  <div class="col-12">
+                    <textarea
+                      fieldSize="large"
+                      [(ngModel)]="module.means"
+                      style="min-height: 250px"
+                      nbInput
+                      fullWidth
+                      placeholder="les moyens mis en oeuvre pour acquerir les compétences: supports de cours, urls documentations..."
+                      name="description"
+                      ngClass="mt-2 mb-2"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="compétences">
+              <div class="container">
+                <div class="row">
+                  <div class="col-12">
+                    <textarea
+                      fieldSize="large"
+                      [(ngModel)]="module.qualifications"
+                      style="min-height: 250px"
+                      nbInput
+                      fullWidth
+                      placeholder="compéntences acquises à la fin du module"
+                      name="description"
+                      ngClass="mt-2 mb-2"
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                    <nb-tag-list
+                      ngClass="mt-2 mb-2"
+                      (tagRemove)="removeSkill($event)"
+                      >
+                      @for (skill of module.skills; track skill) {
+                        <nb-tag
+                          [text]="skill"
+                          removable
+                        ></nb-tag>
+                      }
+                      <input
+                        type="text"
+                        nbTagInput
+                        fullWidth
+                        placeholder="liste des compétences à valider"
+                        ngClass="mt-2 mb-2"
+                        (tagAdd)="addSkill($event)"
+                        />
+                    </nb-tag-list>
+                  </div>
+                </div>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="documents">
+              <div class="container">
+                <div class="row">
+                  <div class="col-12">
+                    <input
+                      type="file"
+                      nbInput
+                      fullWidth
+                      placeholder="documents"
+                      name="designation"
+                      ngClass="mt-2 mb-2"
+                      />
+                  </div>
+                </div>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="relecteurs" [disabled]="autovalidate"></nb-tab>
+          </nb-tabset>
+        </nb-card-body>
+        <nb-card-footer>
+          <div class="row center">
+            <div class="col">
+              <button nbButton (click)="clear()">Annuler la création</button>
+            </div>
+            <div class="col">
+              <button
+                nbButton
+                [disabled]="!isFormValid()"
+                (click)="create()"
+                nbTooltip="Passer le module en relecture, la notfication est envoyé à tous les relecteurs"
+                >
+                passer en validation
+              </button>
+            </div>
+            <div class="col">
+              <button
+                nbButton
+                [disabled]="!isFormValid()"
+                nbTooltip="passe ce module en relecture et vous permet de créer un autre module immédiatement"
+                >
+                créer un autre module
+              </button>
             </div>
           </div>
-        </div>
-      </nb-tab>
-      <nb-tab tabTitle="documents">
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <input
-                type="file"
-                nbInput
-                fullWidth
-                placeholder="documents"
-                name="designation"
-                ngClass="mt-2 mb-2"
-              />
-            </div>
-          </div>
-        </div>
-      </nb-tab>
-      <nb-tab tabTitle="relecteurs" [disabled]="autovalidate"></nb-tab>
-    </nb-tabset>
-  </nb-card-body>
-  <nb-card-footer>
-    <div class="row center">
-      <div class="col">
-        <button nbButton (click)="clear()">Annuler la création</button>
-      </div>
-      <div class="col">
-        <button
-          nbButton
-          [disabled]="!isFormValid()"
-          (click)="create()"
-          nbTooltip="Passer le module en relecture, la notfication est envoyé à tous les relecteurs"
-        >
-          passer en validation
-        </button>
-      </div>
-      <div class="col">
-        <button
-          nbButton
-          [disabled]="!isFormValid()"
-          nbTooltip="passe ce module en relecture et vous permet de créer un autre module immédiatement"
-        >
-          créer un autre module
-        </button>
-      </div>
-    </div>
-  </nb-card-footer>
-</nb-card>
+        </nb-card-footer>
+      </nb-card>

@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:20-alpine
 
 COPY ./dist/apps/mail /root/dist/apps/mail
 RUN mkdir /root/datas

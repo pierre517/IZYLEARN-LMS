@@ -10,7 +10,7 @@
       "options": {
         "target": "node",
         "compiler": "tsc",
-        "isolatedConfig": false,
+        "webpackConfig": "apps/api-auth/webpack.config.js",
         "outputPath": "dist/apps/api-auth",
         "main": "apps/api-auth/src/main.ts",
         "tsConfig": "apps/api-auth/tsconfig.app.json",

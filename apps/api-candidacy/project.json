@@ -10,7 +10,7 @@
       "options": {
         "target": "node",
         "compiler": "tsc",
-        "isolatedConfig": false,
+        "webpackConfig": "apps/api-candidacy/webpack.config.js",
         "outputPath": "dist/apps/api-candidacy",
         "main": "apps/api-candidacy/src/main.ts",
         "tsConfig": "apps/api-candidacy/tsconfig.app.json",

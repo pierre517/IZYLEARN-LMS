@@ -11,7 +11,7 @@
                 ghost
                 [nbPopover]="information"
                 nbPopoverTrigger="hover"
-              >
+                >
                 <nb-icon icon="alert-circle-outline"></nb-icon>
               </button>
               <ng-template #information>
@@ -21,82 +21,83 @@
                     <span
                       >Un module intégré dans un parcours de formation ne peux
                       pas être supprimé.</span
-                    ><br />
-                    <span>Un module relu et validé ne peux plus être édité</span
-                    ><br />
-                    <span
-                      >Une nouvelle version du module s'appuie sur la version
-                      selectionnée</span
-                    >
-                  </nb-card-body>
-                </nb-card>
-              </ng-template>
-            </td>
-            <td>titre</td>
-            <td>durée</td>
-            <td>création</td>
-            <td>version</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let module of modules()">
-            <td>
-              <button
-                nbButton
-                ghost
-                size="tiny"
-                [hidden]="module.reviewedAt !== (undefined || null)"
-                nbTooltip="editer le module"
-                (click)="edit(module)"
-              >
-                <nb-icon icon="edit-2-outline"></nb-icon>
-              </button>
-              <button
-                nbButton
-                ghost
-                [hidden]="module.reviewedAt !== (undefined || null)"
-                size="tiny"
-                nbTooltip="supprimer le module "
-                (click)="remove(module)"
-              >
-                <nb-icon icon="trash-2-outline"></nb-icon>
-              </button>
-
-              <button
-                nbButton
-                ghost
-                [hidden]="module.reviewedAt === (undefined || null)"
-                size="tiny"
-                nbTooltip="créer une nouvelle version du module"
-                (click)="switchVersion(module)"
-              >
-                <nb-icon icon="trending-up-outline"></nb-icon>
-              </button>
-              <button
-                nbButton
-                ghost
-                [hidden]="module.reviewedAt === (undefined || null)"
-                size="tiny"
-                nbTooltip="archiver le module "
-                (click)="archive(module)"
-              >
-                <nb-icon icon="trash-2-outline"></nb-icon>
-              </button>
-            </td>
-            <td>
-              {{ module.designation }}
-            </td>
-            <td>{{ module.duration }} heures</td>
-            <td>
-              {{ module.createdAt | dateFormatFR }}
-            </td>
-            <td>
-              {{ module.version }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </nb-card-body>
-    <nb-card-footer></nb-card-footer>
-  </nb-card>
-</div>
+                      ><br />
+                      <span>Un module relu et validé ne peux plus être édité</span
+                        ><br />
+                        <span
+                          >Une nouvelle version du module s'appuie sur la version
+                          selectionnée</span
+                          >
+                        </nb-card-body>
+                      </nb-card>
+                    </ng-template>
+                  </td>
+                  <td>titre</td>
+                  <td>durée</td>
+                  <td>création</td>
+                  <td>version</td>
+                </tr>
+              </thead>
+              <tbody>
+                @for (module of modules(); track module) {
+                  <tr>
+                    <td>
+                      <button
+                        nbButton
+                        ghost
+                        size="tiny"
+                        [hidden]="module.reviewedAt !== null"
+                        nbTooltip="editer le module"
+                        (click)="edit(module)"
+                        >
+                        <nb-icon icon="edit-2-outline"></nb-icon>
+                      </button>
+                      <button
+                        nbButton
+                        ghost
+                        [hidden]="module.reviewedAt !== null"
+                        size="tiny"
+                        nbTooltip="supprimer le module "
+                        (click)="remove(module)"
+                        >
+                        <nb-icon icon="trash-2-outline"></nb-icon>
+                      </button>
+                      <button
+                        nbButton
+                        ghost
+                        [hidden]="module.reviewedAt === null"
+                        size="tiny"
+                        nbTooltip="créer une nouvelle version du module"
+                        (click)="switchVersion(module)"
+                        >
+                        <nb-icon icon="trending-up-outline"></nb-icon>
+                      </button>
+                      <button
+                        nbButton
+                        ghost
+                        [hidden]="module.reviewedAt === null"
+                        size="tiny"
+                        nbTooltip="archiver le module "
+                        (click)="archive(module)"
+                        >
+                        <nb-icon icon="trash-2-outline"></nb-icon>
+                      </button>
+                    </td>
+                    <td>
+                      {{ module.designation }}
+                    </td>
+                    <td>{{ module.duration }} heures</td>
+                    <td>
+                      {{ module.createdAt | dateFormatFR }}
+                    </td>
+                    <td>
+                      {{ module.version }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </nb-card-body>
+          <nb-card-footer></nb-card-footer>
+        </nb-card>
+      </div>
