@@ -1,4 +1,4 @@
-import { NgFor, NgIf, NgStyle } from '@angular/common'
+import { NgStyle } from '@angular/common';
 import { Component, inject } from '@angular/core'
 import {
   DefaultProfile,
@@ -15,17 +15,15 @@ import { Store } from '@ngrx/store'
     templateUrl: './admin-profiles.component.html',
     styleUrls: ['./admin-profiles.component.scss'],
     imports: [
-        NbCardModule,
-        NbAccordionModule,
-        NgFor,
-        NbIconModule,
-        NgStyle,
-        NbCheckboxModule,
-        NbPopoverModule,
-        NgIf,
-        NbButtonModule,
-        NbTooltipModule,
-    ]
+    NbCardModule,
+    NbAccordionModule,
+    NbIconModule,
+    NgStyle,
+    NbCheckboxModule,
+    NbPopoverModule,
+    NbButtonModule,
+    NbTooltipModule
+]
 })
 export class AdminProfilesComponent {
   private store = inject(Store)

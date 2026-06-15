@@ -10,7 +10,7 @@
       "options": {
         "target": "node",
         "compiler": "tsc",
-        "isolatedConfig": false,
+        "webpackConfig": "apps/api-review/webpack.config.js",
         "outputPath": "dist/apps/api-review",
         "main": "apps/api-review/src/main.ts",
         "tsConfig": "apps/api-review/tsconfig.app.json",

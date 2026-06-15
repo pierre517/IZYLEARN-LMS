@@ -1,4 +1,4 @@
-import { NgClass, NgFor } from '@angular/common'
+import { NgClass } from '@angular/common';
 import { Component, inject, Input } from '@angular/core' // ← Signal supprimé
 import { FormsModule } from '@angular/forms'
 import { Account, createClearAccount } from '@izylearn/shared/models'
@@ -12,19 +12,18 @@ import { AvatarComponent } from '../../../../../webapp/user-interface/src/lib/av
     templateUrl: './account-form.component.html',
     styleUrls: ['./account-form.component.scss'],
     imports: [
-        NbCardModule,
-        NgClass,
-        NbIconModule,
-        NbTooltipModule,
-        NbButtonModule,
-        NbSelectModule,
-        FormsModule,
-        NgFor,
-        NbOptionModule,
-        NbCheckboxModule,
-        AvatarComponent,
-        NbInputModule,
-    ]
+    NbCardModule,
+    NgClass,
+    NbIconModule,
+    NbTooltipModule,
+    NbButtonModule,
+    NbSelectModule,
+    FormsModule,
+    NbOptionModule,
+    NbCheckboxModule,
+    AvatarComponent,
+    NbInputModule
+]
 })
 export class AccountFormComponent {
   protected dialog = inject<NbDialogRef<any>>(NbDialogRef)

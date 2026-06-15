@@ -3,56 +3,59 @@
     <nb-card-header>PROFILS / ROLES DE L'APPLICATION IZYLEARN</nb-card-header>
     <nb-card-body>
       <nb-accordion multi exp>
-        <nb-accordion-item *ngFor="let profile of profiles()">
-          <nb-accordion-item-header>
-            <div class="d-flex">
-              <div>
-                <nb-icon
-                  icon="droplet"
-                  [ngStyle]="{ color: profile.color }"
-                ></nb-icon>
-                {{ profile.designation }}
+        @for (profile of profiles(); track profile) {
+          <nb-accordion-item>
+            <nb-accordion-item-header>
+              <div class="d-flex">
+                <div>
+                  <nb-icon
+                    icon="droplet"
+                    [ngStyle]="{ color: profile.color }"
+                  ></nb-icon>
+                  {{ profile.designation }}
+                </div>
               </div>
-            </div>
-          </nb-accordion-item-header>
-          <nb-accordion-item-body>
-            <div class="row">
-              <p class="label">Fonctionnalités :</p>
-
-              <div class="col-4" *ngFor="let feature of features()">
-                <nb-checkbox
-                  [nbPopover]="featureDescription"
-                  nbPopoverTrigger="hover"
+            </nb-accordion-item-header>
+            <nb-accordion-item-body>
+              <div class="row">
+                <p class="label">Fonctionnalités :</p>
+                @for (feature of features(); track feature) {
+                  <div class="col-4">
+                    <nb-checkbox
+                      [nbPopover]="featureDescription"
+                      nbPopoverTrigger="hover"
                   [disabled]="
                     profile.designation === 'administrateur' ||
                     profile.designation === 'relecteur'
                   "
-                  (checkedChange)="toggle(feature, profile)"
+                      (checkedChange)="toggle(feature, profile)"
                   [checked]="
                     isExist(feature, profile) ||
                     profile.designation === 'administrateur'
                   "
-                  >{{ feature.designation }}</nb-checkbox
-                >
-                <ng-template #featureDescription>
-                  <span>{{ feature.description }}</span>
-                </ng-template>
-              </div>
-
-              <button
-                class="mt-2"
-                *ngIf="profile.designation !== 'administrateur'"
-                nbButton
-                nbTooltip="supprime le profil {{ profile.designation }}"
-                (click)="remove(profile)"
-              >
-                supprimer le profil {{ profile.designation }}
-              </button>
-            </div>
-          </nb-accordion-item-body>
-        </nb-accordion-item>
-      </nb-accordion>
-    </nb-card-body>
-    <nb-card-footer> </nb-card-footer>
-  </nb-card>
-</div>
+                      >{{ feature.designation }}</nb-checkbox
+                      >
+                      <ng-template #featureDescription>
+                        <span>{{ feature.description }}</span>
+                      </ng-template>
+                    </div>
+                  }
+                  @if (profile.designation !== 'administrateur') {
+                    <button
+                      class="mt-2"
+                      nbButton
+                      nbTooltip="supprime le profil {{ profile.designation }}"
+                      (click)="remove(profile)"
+                      >
+                      supprimer le profil {{ profile.designation }}
+                    </button>
+                  }
+                </div>
+              </nb-accordion-item-body>
+            </nb-accordion-item>
+          }
+        </nb-accordion>
+      </nb-card-body>
+      <nb-card-footer> </nb-card-footer>
+    </nb-card>
+  </div>

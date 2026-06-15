@@ -14,7 +14,7 @@ export function isReviewable(
   try {
     let flag = false
     Object.keys(reviewable).map((k) => {
-      if (k === ('author' || 'reviewable' || 'reviewers')) flag = true
+      if (k === 'author' || k === 'reviewable' || k === 'reviewers') flag = true
     })
     return flag
   } catch {

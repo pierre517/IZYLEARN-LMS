@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:20-alpine
 
 COPY ./dist/apps/api-auth /root/dist/apps/api-auth
 RUN mkdir /root/datas

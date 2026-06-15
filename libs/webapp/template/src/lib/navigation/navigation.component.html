@@ -17,7 +17,7 @@
           badgeText="1"
           badgeStatus="danger"
           badgePosition="top right"
-        >
+          >
         </nb-action>
         <nb-action
           icon="email-outline"
@@ -26,24 +26,25 @@
           badgeText="1"
           badgeStatus="danger"
           badgePosition="top right"
-        >
+          >
         </nb-action>
       </nb-actions>
     </div>
 
     <div class="col">
       <nb-actions class="justify-content-end" style="margin-right: 1.15em">
-        <nb-action
-          *ngIf="profiles.length > 0"
-          [nbContextMenu]="profiles"
-          nbContextMenuTag="switchProfiles"
-          icon="people-outline"
-          title="Changer de compte"
-          badgeDot
-          badgeText=""
-          badgeStatus="info"
-          badgePosition="bottom right"
-        ></nb-action>
+        @if (profiles.length > 0) {
+          <nb-action
+            [nbContextMenu]="profiles"
+            nbContextMenuTag="switchProfiles"
+            icon="people-outline"
+            title="Changer de compte"
+            badgeDot
+            badgeText=""
+            badgeStatus="info"
+            badgePosition="bottom right"
+          ></nb-action>
+        }
       </nb-actions>
     </div>
 
@@ -54,7 +55,7 @@
       [showTitle]="true"
       [nbContextMenu]="menu"
       nbContextMenuTag="userProfile"
-    >
+      >
     </nb-user>
   </div>
 </nav>

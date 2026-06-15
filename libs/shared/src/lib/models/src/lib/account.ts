@@ -30,7 +30,7 @@ export function isAccount(value: Account | Accounts): value is Account {
   const obj = value as Account
   let flag = false
   Object.keys(obj).map((k) => {
-    if (k === ('avatar' || 'email' || 'username' || 'profiles')) flag = true
+    if (k === 'avatar' || k === 'email' || k === 'username' || k === 'profiles') flag = true
   })
   return flag
 }
@@ -44,7 +44,7 @@ export function isAccounts(value: Account | Accounts): value is Accounts {
     const o = list[0]
     const keys = Object.keys(o)
     keys.map((k) => {
-      if (k === ('avatar' || 'email' || 'username' || 'profiles')) {
+      if (k === 'avatar' || k === 'email' || k === 'username' || k === 'profiles') {
         flag = true
       }
     })

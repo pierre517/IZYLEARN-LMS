@@ -47,5 +47,6 @@
     }
   },
   "defaultProject": "izylearn",
-  "nxCloudAccessToken": "NjNjYzgxZjMtNmQxOS00MDM1LWJmNDUtMmRiNDdiMDQyNjM1fHJlYWQtd3JpdGU="
+  "nxCloudAccessToken": "NjNjYzgxZjMtNmQxOS00MDM1LWJmNDUtMmRiNDdiMDQyNjM1fHJlYWQtd3JpdGU=",
+  "useLegacyCache": true
 }

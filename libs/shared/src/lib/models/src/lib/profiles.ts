@@ -94,7 +94,7 @@ export function isProfile(value: Profile | Profiles): value is Profile {
   const obj = value as Profile
   let flag = false
   Object.keys(obj).map((k) => {
-    if (k === ('designation' || 'features' || 'color')) flag = true
+    if (k === 'designation' || k === 'features' || k === 'color') flag = true
   })
   return flag
 }
@@ -112,7 +112,7 @@ export function isProfiles(value: Profile | Profiles): value is Profiles {
 
   if (list.length > 0) {
     Object.keys(list[0]).map((k) => {
-      if (k === ('designation' || 'features' || 'color')) flag = true
+      if (k === 'designation' || k === 'features' || k === 'color') flag = true
     })
   }
   return flag
@@ -122,7 +122,7 @@ export function isFeature(value: Feature | Features): value is Feature {
   const obj = value as Feature
   let flag = false
   Object.keys(obj).map((k) => {
-    if (k === ('designation' || 'version' || 'description')) flag = true
+    if (k === 'designation' || k === 'version' || k === 'description') flag = true
   })
   return flag
 }
@@ -134,7 +134,7 @@ export function isFeatures(value: Feature | Features): value is Features {
 
   if (list.length > 0) {
     Object.keys(list[0]).map((k) => {
-      if (k === ('designation' || 'version' || 'description')) flag = true
+      if (k === 'designation' || k === 'version' || k === 'description') flag = true
     })
   }
   return flag

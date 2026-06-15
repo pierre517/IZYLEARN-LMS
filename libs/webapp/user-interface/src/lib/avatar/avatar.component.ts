@@ -3,7 +3,7 @@ import { Avatar, getAvatar } from '@izylearn/shared/models'
 import domtoimage from 'dom-to-image'
 import produce from 'immer'
 import { AccountIconPipe } from '../../../../../shared/src/lib/pipes/account-icon.pipe';
-import { NgFor, NgIf, NgStyle } from '@angular/common';
+import { NgStyle } from '@angular/common';
 import { NbTooltipModule } from '@nebular/theme';
 
 @Component({
@@ -11,12 +11,10 @@ import { NbTooltipModule } from '@nebular/theme';
     templateUrl: './avatar.component.html',
     styleUrls: ['./avatar.component.scss'],
     imports: [
-        NbTooltipModule,
-        NgFor,
-        NgIf,
-        NgStyle,
-        AccountIconPipe,
-    ]
+    NbTooltipModule,
+    NgStyle,
+    AccountIconPipe
+]
 })
 export class AvatarComponent implements OnInit {
   @Input() avatar: Avatar | undefined

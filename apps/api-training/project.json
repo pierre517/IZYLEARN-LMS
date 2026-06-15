@@ -10,7 +10,7 @@
       "options": {
         "target": "node",
         "compiler": "tsc",
-        "isolatedConfig": false,
+        "webpackConfig": "apps/api-training/webpack.config.js",
         "outputPath": "dist/apps/api-training",
         "main": "apps/api-training/src/main.ts",
         "tsConfig": "apps/api-training/tsconfig.app.json",

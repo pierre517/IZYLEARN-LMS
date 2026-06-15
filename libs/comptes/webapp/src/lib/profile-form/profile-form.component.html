@@ -11,7 +11,7 @@
       name="designation"
       [(ngModel)]="profile.designation"
       ngClass="mt-2 mb-2"
-    />
+      />
     <input
       type="text"
       nbInput
@@ -20,42 +20,44 @@
       placeholder="couleur au formats : #hexa | rgb() | rgba() | name"
       name="color"
       ngClass="mt-2 mb-2"
-    />
+      />
     <textarea nbInput fullWidth placeholder="Description du rôle"></textarea>
     <hr />
     <p>Fonctionnalités</p>
     <div class="row">
-      <div class="col-4" *ngFor="let feature of features()">
-        <nb-checkbox (checkedChange)="toggle(feature)">
-          {{ feature.designation }}</nb-checkbox
-        >
+      @for (feature of features(); track feature) {
+        <div class="col-4">
+          <nb-checkbox (checkedChange)="toggle(feature)">
+            {{ feature.designation }}</nb-checkbox
+            >
+          </div>
+        }
       </div>
-    </div>
-  </nb-card-body>
-  <nb-card-footer>
-    <div class="row center">
-      <div class="col">
-        <button nbButton (click)="clear()">Annuler la création</button>
+    </nb-card-body>
+    <nb-card-footer>
+      <div class="row center">
+        <div class="col">
+          <button nbButton (click)="clear()">Annuler la création</button>
+        </div>
+        <div class="col">
+          <button
+            nbButton
+            (click)="addProfile(false)"
+            [disabled]="!isFormValid()"
+            >
+            sauvegarder le profil
+          </button>
+        </div>
+        <div class="col">
+          <button
+            nbButton
+            nbTooltip="ajoute ce compte et permet de créer le compte suivant"
+            (click)="addProfile(true)"
+            [disabled]="!isFormValid()"
+            >
+            ajouter un autre profil
+          </button>
+        </div>
       </div>
-      <div class="col">
-        <button
-          nbButton
-          (click)="addProfile(false)"
-          [disabled]="!isFormValid()"
-        >
-          sauvegarder le profil
-        </button>
-      </div>
-      <div class="col">
-        <button
-          nbButton
-          nbTooltip="ajoute ce compte et permet de créer le compte suivant"
-          (click)="addProfile(true)"
-          [disabled]="!isFormValid()"
-        >
-          ajouter un autre profil
-        </button>
-      </div>
-    </div>
-  </nb-card-footer>
-</nb-card>
+    </nb-card-footer>
+  </nb-card>

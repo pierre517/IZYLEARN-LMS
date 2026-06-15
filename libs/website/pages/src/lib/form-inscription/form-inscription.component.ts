@@ -10,6 +10,7 @@ import { inscriptionFeature } from '../store/inscription.reducer'
     selector: 'izylearn-form-inscription',
     templateUrl: './form-inscription.component.html',
     styleUrls: ['./form-inscription.component.scss'],
+    standalone: true,
     imports: [CommonModule, FormsModule]
 })
 export class FormInscriptionComponent {
